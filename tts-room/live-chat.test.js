@@ -154,16 +154,17 @@ test("session speaks setup, then audio, video, and text, and stops cleanly", asy
   sock.onmessage({
     data: JSON.stringify({
       serverContent: {
-        inputTranscription: { text: "Hello", finished: true },
-        outputTranscription: { text: "Hi", finished: false },
+        inputTranscription: { text: "Hello" },
+        outputTranscription: { text: "Hi" },
         modelTurn: { parts: [{ inlineData: { mimeType: "audio/pcm;rate=24000", data: tone } }] }
       }
     })
   });
   assert.equal(lines[0].who, "you");
   assert.equal(lines[0].text, "Hello");
-  assert.equal(lines[0].final, true);
+  assert.equal(lines[0].final, false);
   assert.equal(lines[1].who, "eve");
+  assert.equal(lines[1].final, false);
   assert.equal(played.length, 1);
 
   sock.onmessage({

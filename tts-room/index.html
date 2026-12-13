@@ -110,6 +110,10 @@
   var liveSession = null;
   var playback = null;
   var starting = false;
+  var startGen = 0;
+  var camGen = 0;
+  var camPending = false;
+  var saveGen = 0;
   var draft = { you: null, eve: null };
 
   fetch(base + "index.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (list) {
@@ -142,31 +146,38 @@
     $("liveLog").textContent = "";
   }
 
+  function pushLine(who, text, final) {
+    var p = document.createElement("p");
+    var name = document.createElement("span");
+    name.className = "who";
+    name.textContent = who === "you" ? "You" : "Eve";
+    var body = document.createElement("span");
+    body.textContent = text;
+    p.appendChild(name);
+    p.appendChild(document.createTextNode(" "));
+    p.appendChild(body);
+    $("liveLog").appendChild(p);
+    draft[who] = { body: body, text: text, final: !!final };
+    $("liveLog").scrollTop = $("liveLog").scrollHeight;
+  }
+
   function appendTranscript(ev) {
     if (!ev || !ev.text) {
       if (ev && ev.final) closeSpeaker(ev.who, false);
       return;
     }
     var who = ev.who === "you" ? "you" : "eve";
-    var other = who === "you" ? "eve" : "you";
-    if (draft[other] && !draft[other].final) draft[other].final = true;
+    if (ev.typed) {
+      pushLine(who, ev.text, true);
+      return;
+    }
     var line = draft[who];
     if (!line || line.final) {
-      var p = document.createElement("p");
-      var name = document.createElement("span");
-      name.className = "who";
-      name.textContent = who === "you" ? "You" : "Eve";
-      var body = document.createElement("span");
-      p.appendChild(name);
-      p.appendChild(document.createTextNode(" "));
-      p.appendChild(body);
-      $("liveLog").appendChild(p);
-      line = { body: body, text: "", final: false };
-      draft[who] = line;
+      pushLine(who, ev.text, false);
+      return;
     }
     line.text += ev.text;
     line.body.textContent = line.text;
-    if (ev.final) line.final = true;
     $("liveLog").scrollTop = $("liveLog").scrollHeight;
   }
 
@@ -178,13 +189,19 @@
   }
 
   async function saveKey(plain) {
-    if (!wrapKey || !plain || !window.TtsLive) return;
+    var gen = saveGen;
+    var key = wrapKey;
+    var file = wrapFile;
+    if (!key || !plain || !window.TtsLive || !$("liveRemember").checked) return false;
     try {
-      var sealed = await TtsLive.sealString(wrapKey, plain);
-      sealed.file = wrapFile;
+      var sealed = await TtsLive.sealString(key, plain);
+      if (gen !== saveGen || !$("liveRemember").checked) return false;
+      sealed.file = file;
       localStorage.setItem(STORAGE, JSON.stringify(sealed));
+      return true;
     } catch (e) {
-      setStatus("This browser could not store the key.");
+      if (gen === saveGen) setStatus("This browser could not store the key.");
+      return false;
     }
   }
 
@@ -205,6 +222,7 @@
   }
 
   function showLive(key, file) {
+    stopLive();
     wrapKey = key;
     wrapFile = file;
     $("live").hidden = false;
@@ -234,6 +252,8 @@
   }
 
   function cameraOff(silent) {
+    camGen += 1;
+    camPending = false;
     camOn = false;
     grabbing = false;
     if (camTimer) { clearInterval(camTimer); camTimer = null; }
@@ -252,6 +272,7 @@
   }
 
   function stopLive() {
+    startGen += 1;
     starting = false;
     if (liveSession) {
       var session = liveSession;
@@ -384,8 +405,22 @@
     }, 1000);
   }
 
-  async function beginSession(key, resumeP, micP) {
-    starting = true;
+  function dropAttempt(stream, session, graph) {
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    if (graph) {
+      try { graph.source.disconnect(); } catch (e1) {}
+      try { if (graph.node) graph.node.disconnect(); } catch (e2) {}
+      try { if (graph.mute) graph.mute.disconnect(); } catch (e3) {}
+    }
+    if (session && liveSession === session) {
+      liveSession = null;
+      try { session.stop(); } catch (e4) {}
+    } else if (session) {
+      try { session.stop(); } catch (e5) {}
+    }
+  }
+
+  async function beginSession(key, resumeP, micP, gen) {
     $("liveStart").disabled = true;
     $("liveStop").disabled = false;
     setStatus("Requesting microphone…");
@@ -400,14 +435,15 @@
         try { await audioCtx.resume(); } catch (e) {}
       }
     } catch (e) {
+      if (gen !== startGen) return;
       starting = false;
       $("liveStart").disabled = false;
       $("liveStop").disabled = true;
       setStatus(mediaError(e, "Microphone"));
       return;
     }
-    if (!starting) {
-      stream.getTracks().forEach(function (t) { t.stop(); });
+    if (gen !== startGen) {
+      if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
       return;
     }
     if (!audioCtx || audioCtx.state === "suspended") {
@@ -424,20 +460,23 @@
       apiKey: key,
       playback: playback,
       onStatus: function (text) {
+        if (gen !== startGen) return;
         if (liveSession === session || starting) setStatus(text);
       },
       onTranscript: appendTranscript,
-      onInterrupted: function () { closeSpeaker("eve", true); },
+      onInterrupted: function () { if (gen === startGen) closeSpeaker("eve", true); },
       onTurnComplete: function () {
+        if (gen !== startGen) return;
         closeSpeaker("you", false);
         closeSpeaker("eve", false);
       },
       onReady: function () {
+        if (gen !== startGen) return;
         if ($("liveRemember").checked) saveKey($("liveKey").value.trim());
         if (camOn) startFrameLoop();
       },
       onClose: function () {
-        if (liveSession !== session) return;
+        if (gen !== startGen || liveSession !== session) return;
         liveSession = null;
         starting = false;
         teardownMic();
@@ -447,25 +486,31 @@
         $("liveStop").disabled = true;
       }
     });
+    if (gen !== startGen) {
+      dropAttempt(stream, null, null);
+      return;
+    }
     liveSession = session;
     if (camOn) session.setCamera(true);
     try {
       if (audioCtx.state === "suspended") await audioCtx.resume();
       session.start();
       var graph = await attachMic(audioCtx, stream, session);
-      if (liveSession !== session) {
-        try { graph.source.disconnect(); } catch (e1) {}
-        try { graph.node.disconnect(); } catch (e2) {}
-        try { graph.mute.disconnect(); } catch (e3) {}
-        stream.getTracks().forEach(function (t) { t.stop(); });
+      if (gen !== startGen || liveSession !== session) {
+        dropAttempt(stream, session, graph);
         return;
       }
       micGraph = graph;
     } catch (e) {
+      if (gen !== startGen) {
+        dropAttempt(stream, session, null);
+        return;
+      }
       stopLive();
       setStatus("Could not start the microphone path.");
       return;
     }
+    if (gen !== startGen) return;
     starting = false;
     if ($("liveRemember").checked) saveKey(key);
   }
@@ -499,6 +544,7 @@
   });
 
   $("liveForget").addEventListener("click", function () {
+    saveGen += 1;
     try { localStorage.removeItem(STORAGE); } catch (e) {}
     $("liveKey").value = "";
     $("liveRemember").checked = false;
@@ -507,6 +553,7 @@
 
   $("liveRemember").addEventListener("change", function () {
     if (!this.checked) {
+      saveGen += 1;
       try { localStorage.removeItem(STORAGE); } catch (e) {}
       setStatus("Saved key removed. The field still has it until you lock the room.");
       return;
@@ -516,8 +563,8 @@
       setStatus("Paste a key, then choose to keep it.");
       return;
     }
-    saveKey(value).then(function () {
-      setStatus("Key saved on this browser, sealed with your passcode.");
+    saveKey(value).then(function (ok) {
+      if (ok) setStatus("Key saved on this browser, sealed with your passcode.");
     });
   });
 
@@ -537,29 +584,39 @@
       try { audioCtx = new AC({ latencyHint: "interactive" }); }
       catch (e) { audioCtx = new AC(); }
     }
+    startGen += 1;
+    var gen = startGen;
+    starting = true;
     var resumeP = audioCtx.resume();
     primeAudio(audioCtx);
     var micP = navigator.mediaDevices.getUserMedia({
       audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       video: false
     });
-    beginSession(key, resumeP, micP);
+    beginSession(key, resumeP, micP, gen);
   });
 
   $("liveStop").addEventListener("click", function () { stopLive(); });
 
   $("liveCam").addEventListener("click", async function () {
-    if (camOn) { cameraOff(false); return; }
+    if (camOn || camPending) { cameraOff(false); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       setStatus("This browser has no camera API.");
       return;
     }
+    camGen += 1;
+    var gen = camGen;
+    camPending = true;
     setStatus("Requesting camera…");
     try {
       var stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
         video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }
       });
+      if (gen !== camGen || $("live").hidden) {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        return;
+      }
       camStream = stream;
       var video = $("livePreview");
       video.muted = true;
@@ -567,6 +624,13 @@
       video.srcObject = stream;
       video.hidden = false;
       try { await video.play(); } catch (e) {}
+      if (gen !== camGen || $("live").hidden) {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        video.srcObject = null;
+        video.hidden = true;
+        return;
+      }
+      camPending = false;
       camOn = true;
       if (liveSession) liveSession.setCamera(true);
       $("liveCam").setAttribute("aria-pressed", "true");
@@ -574,6 +638,8 @@
       startFrameLoop();
       setStatus(liveSession && liveSession.isReady() ? "Camera on. Eve can see frames once a second." : "Camera on. Frames go out after you start.");
     } catch (e) {
+      if (gen !== camGen) return;
+      camPending = false;
       cameraOff(true);
       setStatus(mediaError(e, "Camera"));
     }
@@ -588,7 +654,7 @@
       return;
     }
     if (liveSession.sendText(text)) {
-      appendTranscript({ who: "you", text: text, final: true });
+      appendTranscript({ who: "you", text: text, typed: true });
       $("liveText").value = "";
     }
   });

@@ -233,18 +233,10 @@
         say("Listening");
       }
       if (sc.inputTranscription && sc.inputTranscription.text) {
-        onTranscript({
-          who: "you",
-          text: sc.inputTranscription.text,
-          final: !!sc.inputTranscription.finished
-        });
+        onTranscript({ who: "you", text: sc.inputTranscription.text, final: false });
       }
       if (sc.outputTranscription && sc.outputTranscription.text) {
-        onTranscript({
-          who: "eve",
-          text: sc.outputTranscription.text,
-          final: !!sc.outputTranscription.finished
-        });
+        onTranscript({ who: "eve", text: sc.outputTranscription.text, final: false });
       }
       var parts = sc.modelTurn && sc.modelTurn.parts;
       if (parts && parts.length && !sc.interrupted) {
