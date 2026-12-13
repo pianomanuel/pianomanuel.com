@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="color-scheme" content="dark" />
+<title>TTS Room</title>
+<style>
+  :root { --black:#07090f; --gold:#e3b93e; --gold-soft:#f2d67e; --text:#f4efe0; --muted:#c6bda3; --line:#3a3320; --danger:#c0503f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--black); color:var(--text); font-family:Georgia,"Source Serif 4",serif; line-height:1.6; }
+  main { max-width:42rem; margin:0 auto; padding:2rem 1.25rem 4rem; }
+  h1 { color:var(--gold); font-weight:400; letter-spacing:.2em; text-transform:uppercase; font-size:1.5rem; text-align:center; }
+  .nsfw { border:1px solid var(--danger); background:#160b09; color:#f0d9d4; text-align:center; padding:.6rem .8rem; border-radius:8px; font:.78rem "Helvetica Neue",Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+  .nsfw strong { color:#ff8a7a; }
+  form { display:flex; flex-wrap:wrap; gap:.6rem; margin:1.5rem 0 .5rem; }
+  label { width:100%; color:var(--muted); font-size:.9rem; }
+  input, select { flex:1 1 14rem; background:#0b0e18; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:.65rem .8rem; font:inherit; }
+  button { background:var(--gold); color:#07090f; border:0; border-radius:6px; padding:.65rem 1.2rem; font:inherit; font-weight:600; cursor:pointer; }
+  button:hover { background:var(--gold-soft); }
+  #err { color:#ff8a7a; min-height:1.5rem; }
+  #out { display:none; white-space:pre-wrap; border:1px solid var(--line); border-radius:8px; padding:1.25rem; background:#0b0e18; margin-top:1rem; }
+  #out.show { display:block; }
+  .lock { text-align:center; margin-top:1.5rem; }
+  a { color:var(--gold-soft); }
+</style>
+</head>
+<body>
+<main>
+  <h1>TTS Room</h1>
+  <p class="nsfw" role="note"><strong>NSFW · 18+</strong> &nbsp;Adults only. This room holds mature content. If you are under 18, leave now.</p>
+  <form id="f" autocomplete="off">
+    <label for="entry">Entry</label>
+    <select id="entry"></select>
+    <label for="pc">Passcode</label>
+    <input id="pc" type="password" autocomplete="current-password" required />
+    <button type="submit">Unlock</button>
+  </form>
+  <p id="err" role="alert"></p>
+  <article id="out"></article>
+  <p class="lock"><button type="button" id="lockBtn" hidden>Lock again</button></p>
+  <p class="lock"><a href="../index.html">Back to the ship</a></p>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var b64 = function (s) { var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; };
+  var base = "entries/";
+  fetch(base + "index.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (list) {
+    list.forEach(function (e) { var o = document.createElement("option"); o.value = e.file; o.textContent = e.label; $("entry").appendChild(o); });
+  }).catch(function () { $("err").textContent = "Could not load the entry list."; });
+
+  async function decrypt(env, pass) {
+    var enc = new TextEncoder();
+    var km = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(env.salt), iterations: env.iter }, km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    var pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(env.iv) }, key, b64(env.ct));
+    return new TextDecoder().decode(pt);
+  }
+
+  $("f").addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    $("err").textContent = "";
+    var file = $("entry").value;
+    if (!file) { $("err").textContent = "No entry selected."; return; }
+    try {
+      var env = await (await fetch(base + file, { cache: "no-store" })).json();
+      var text = await decrypt(env, $("pc").value);
+      $("out").textContent = text;
+      $("out").className = "show";
+      $("lockBtn").hidden = false;
+      $("pc").value = "";
+    } catch (e) {
+      $("out").textContent = "";
+      $("out").className = "";
+      $("err").textContent = "Wrong passcode";
+    }
+  });
+  $("lockBtn").addEventListener("click", function () { $("out").textContent = ""; $("out").className = ""; $("lockBtn").hidden = true; });
+})();
+</script>
+</body>
+</html>
