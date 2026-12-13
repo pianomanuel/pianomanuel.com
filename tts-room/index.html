@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="color-scheme" content="dark" />
+<title>TTS Room</title>
+<style>
+  :root { --black:#07090f; --gold:#e3b93e; --gold-soft:#f2d67e; --text:#f4efe0; --muted:#c6bda3; --line:#3a3320; --danger:#c0503f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--black); color:var(--text); font-family:Georgia,"Source Serif 4",serif; line-height:1.6; overflow-x:hidden; }
+  main { max-width:42rem; margin:0 auto; padding:max(2rem, env(safe-area-inset-top)) 1.25rem max(4rem, env(safe-area-inset-bottom)); }
+  h1 { color:var(--gold); font-weight:400; letter-spacing:.2em; text-transform:uppercase; font-size:1.5rem; text-align:center; }
+  h2 { color:var(--gold); font-weight:400; letter-spacing:.16em; text-transform:uppercase; font-size:1.05rem; margin:0 0 .4rem; }
+  .nsfw { border:1px solid var(--danger); background:#160b09; color:#f0d9d4; text-align:center; padding:.6rem .8rem; border-radius:8px; font:.78rem "Helvetica Neue",Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+  .nsfw strong { color:#ff8a7a; }
+  form { display:flex; flex-wrap:wrap; gap:.6rem; margin:1.5rem 0 .5rem; }
+  label { width:100%; color:var(--muted); font-size:.9rem; }
+  input, select { flex:1 1 14rem; background:#0b0e18; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:.65rem .8rem; font:inherit; font-size:16px; min-height:44px; }
+  button { background:var(--gold); color:#07090f; border:0; border-radius:6px; padding:.65rem 1.2rem; font:inherit; font-size:16px; font-weight:600; cursor:pointer; min-height:44px; }
+  button:hover { background:var(--gold-soft); }
+  button.ghost { background:transparent; color:var(--gold); border:1px solid var(--gold); }
+  button.ghost:hover { background:#1a160c; }
+  button:disabled { opacity:.45; cursor:default; }
+  #err { color:#ff8a7a; min-height:1.5rem; }
+  #out { display:none; white-space:pre-wrap; border:1px solid var(--line); border-radius:8px; padding:1.25rem; background:#0b0e18; margin-top:1rem; }
+  #out.show { display:block; }
+  .lock { text-align:center; margin-top:1.5rem; }
+  a { color:var(--gold-soft); }
+  #live[hidden] { display:none !important; }
+  #live { margin-top:1.75rem; border-top:1px solid var(--line); padding-top:1.25rem; }
+  .hint { color:var(--muted); font:.85rem "Helvetica Neue",Arial,sans-serif; margin:.4rem 0 .8rem; }
+  #liveStatus { color:var(--gold-soft); font:.9rem "Helvetica Neue",Arial,sans-serif; min-height:1.4rem; margin:.2rem 0 .8rem; }
+  .field { margin:.4rem 0 .2rem; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .9rem; margin:.2rem 0 .4rem; }
+  .check { width:auto; display:flex; align-items:center; gap:.45rem; font-size:.9rem; }
+  .check input { flex:0 0 auto; min-height:1.1rem; width:1.1rem; height:1.1rem; }
+  .live-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 .8rem; }
+  #livePreview { display:block; width:100%; max-height:240px; background:#000; border:1px solid var(--line); border-radius:8px; object-fit:cover; margin:.2rem 0 .8rem; }
+  #livePreview[hidden] { display:none !important; }
+  #liveLog { max-height:16rem; overflow:auto; border:1px solid var(--line); border-radius:8px; padding:.75rem 1rem; background:#0b0e18; margin-top:.4rem; }
+  #liveLog p { margin:.4rem 0; overflow-wrap:anywhere; }
+  #liveLog .who { color:var(--gold); letter-spacing:.08em; font:.72rem "Helvetica Neue",Arial,sans-serif; text-transform:uppercase; margin-right:.45rem; }
+  #liveTextForm { display:flex; flex-wrap:wrap; gap:.5rem; margin:.7rem 0 0; }
+  #liveTextForm input { flex:1 1 12rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TTS Room</h1>
+  <p class="nsfw" role="note"><strong>NSFW · 18+</strong> &nbsp;Adults only. This room holds mature content. If you are under 18, leave now.</p>
+  <form id="f" autocomplete="off">
+    <label for="entry">Entry</label>
+    <select id="entry"></select>
+    <label for="pc">Passcode</label>
+    <input id="pc" type="password" autocomplete="current-password" required />
+    <button type="submit">Unlock</button>
+  </form>
+  <p id="err" role="alert"></p>
+  <article id="out"></article>
+  <section id="live" hidden aria-hidden="true">
+    <h2>Live chat</h2>
+    <p class="hint">Two-way voice with Eve. You can talk over her. Headphones keep the mic from hearing the speaker.</p>
+    <p id="liveStatus" role="status"></p>
+    <div class="field">
+      <label for="liveKey">Gemini API key</label>
+      <input id="liveKey" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" />
+    </div>
+    <p class="hint">Paste a key from <a href="https://aistudio.google.com/apikey" rel="noopener noreferrer">Google AI Studio</a>. It stays in this browser and can be sealed with your passcode. Free-tier chats are sent to Google.</p>
+    <p class="row">
+      <label class="check"><input id="liveRemember" type="checkbox" /> Keep the key on this browser</label>
+      <button type="button" class="ghost" id="liveForget">Forget key</button>
+    </p>
+    <p class="live-actions">
+      <button type="button" id="liveStart">Start</button>
+      <button type="button" class="ghost" id="liveStop" disabled>Stop</button>
+      <button type="button" class="ghost" id="liveCam" aria-pressed="false">Camera off</button>
+    </p>
+    <video id="livePreview" playsinline webkit-playsinline autoplay muted hidden></video>
+    <canvas id="liveFrame" hidden></canvas>
+    <div id="liveLog"></div>
+    <form id="liveTextForm" autocomplete="off">
+      <label for="liveText" class="hint">Or type a line</label>
+      <input id="liveText" type="text" autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+    <p class="hint">Voice Sulafat · gemini-4-live</p>
+  </section>
+  <p class="lock"><button type="button" id="lockBtn" hidden>Lock again</button></p>
+  <p class="lock"><a href="../index.html">Back to the ship</a></p>
+</main>
+<script src="live-chat.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var STORAGE = "tts-room.geminiKey.v1";
+  var b64 = function (s) { var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; };
+  var base = "entries/";
+  var wrapKey = null;
+  var wrapFile = "";
+  var audioCtx = null;
+  var workletReady = false;
+  var micStream = null;
+  var micGraph = null;
+  var camStream = null;
+  var camTimer = null;
+  var grabbing = false;
+  var camOn = false;
+  var liveSession = null;
+  var playback = null;
+  var starting = false;
+  var startGen = 0;
+  var camGen = 0;
+  var camPending = false;
+  var saveGen = 0;
+  var draft = { you: null, eve: null };
+
+  fetch(base + "index.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (list) {
+    list.forEach(function (e) { var o = document.createElement("option"); o.value = e.file; o.textContent = e.label; $("entry").appendChild(o); });
+  }).catch(function () { $("err").textContent = "Could not load the entry list."; });
+
+  async function openEntry(env, pass) {
+    var enc = new TextEncoder();
+    var km = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", hash: "SHA-256", salt: b64(env.salt), iterations: env.iter },
+      km,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt", "decrypt"]
+    );
+    var pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(env.iv) }, key, b64(env.ct));
+    return { text: new TextDecoder().decode(pt), key: key };
+  }
+
+  function setStatus(text) {
+    var secret = $("liveKey").value.trim();
+    var shown = window.TtsLive ? TtsLive.redact(text, secret) : String(text || "");
+    $("liveStatus").textContent = shown;
+  }
+
+  function resetDrafts() {
+    draft.you = null;
+    draft.eve = null;
+    $("liveLog").textContent = "";
+  }
+
+  function pushLine(who, text, final) {
+    var p = document.createElement("p");
+    var name = document.createElement("span");
+    name.className = "who";
+    name.textContent = who === "you" ? "You" : "Eve";
+    var body = document.createElement("span");
+    body.textContent = text;
+    p.appendChild(name);
+    p.appendChild(document.createTextNode(" "));
+    p.appendChild(body);
+    $("liveLog").appendChild(p);
+    draft[who] = { body: body, text: text, final: !!final };
+    $("liveLog").scrollTop = $("liveLog").scrollHeight;
+  }
+
+  function appendTranscript(ev) {
+    if (!ev || !ev.text) {
+      if (ev && ev.final) closeSpeaker(ev.who, false);
+      return;
+    }
+    var who = ev.who === "you" ? "you" : "eve";
+    if (ev.typed) {
+      pushLine(who, ev.text, true);
+      return;
+    }
+    var line = draft[who];
+    if (!line || line.final) {
+      pushLine(who, ev.text, false);
+      return;
+    }
+    line.text += ev.text;
+    line.body.textContent = line.text;
+    $("liveLog").scrollTop = $("liveLog").scrollHeight;
+  }
+
+  function closeSpeaker(who, cut) {
+    var line = draft[who];
+    if (!line || line.final) return;
+    line.final = true;
+    if (cut && line.text) line.body.textContent = line.text + " …";
+  }
+
+  function closeOpenLines() {
+    closeSpeaker("you", false);
+    closeSpeaker("eve", false);
+  }
+
+  async function saveKey(plain) {
+    var gen = saveGen;
+    var key = wrapKey;
+    var file = wrapFile;
+    if (!key || !plain || !window.TtsLive || !$("liveRemember").checked) return false;
+    try {
+      var sealed = await TtsLive.sealString(key, plain);
+      if (gen !== saveGen || !$("liveRemember").checked) return false;
+      sealed.file = file;
+      localStorage.setItem(STORAGE, JSON.stringify(sealed));
+      return true;
+    } catch (e) {
+      if (gen === saveGen) setStatus("This browser could not store the key.");
+      return false;
+    }
+  }
+
+  async function restoreSavedKey() {
+    if (!wrapKey || !window.TtsLive) return;
+    var raw;
+    try { raw = localStorage.getItem(STORAGE); } catch (e) { return; }
+    if (!raw) return;
+    try {
+      var packed = JSON.parse(raw);
+      if (!packed || packed.v !== 1 || packed.file !== wrapFile) return;
+      var text = await TtsLive.openString(wrapKey, packed);
+      if ($("live").hidden) return;
+      $("liveKey").value = text;
+      $("liveRemember").checked = true;
+      setStatus("Ready. Saved key restored.");
+    } catch (e) { /* stale seal or a different passcode */ }
+  }
+
+  function showLive(key, file) {
+    stopLive();
+    wrapKey = key;
+    wrapFile = file;
+    $("live").hidden = false;
+    $("live").setAttribute("aria-hidden", "false");
+    $("liveStart").disabled = true;
+    setStatus("Ready");
+    Promise.resolve(restoreSavedKey()).then(function () {
+      if (!$("live").hidden) $("liveStart").disabled = false;
+    });
+  }
+
+  function teardownMic() {
+    if (micGraph) {
+      try { micGraph.source.disconnect(); } catch (e) {}
+      try { if (micGraph.node) micGraph.node.disconnect(); } catch (e2) {}
+      if (micGraph.node) {
+        micGraph.node.onaudioprocess = null;
+        if (micGraph.node.port) micGraph.node.port.onmessage = null;
+      }
+      try { if (micGraph.mute) micGraph.mute.disconnect(); } catch (e3) {}
+      micGraph = null;
+    }
+    if (micStream) {
+      micStream.getTracks().forEach(function (t) { t.stop(); });
+      micStream = null;
+    }
+  }
+
+  function cameraOff(silent) {
+    camGen += 1;
+    camPending = false;
+    camOn = false;
+    grabbing = false;
+    if (camTimer) { clearInterval(camTimer); camTimer = null; }
+    if (camStream) {
+      camStream.getTracks().forEach(function (t) { t.stop(); });
+      camStream = null;
+    }
+    var video = $("livePreview");
+    try { video.pause(); } catch (e) {}
+    video.srcObject = null;
+    video.hidden = true;
+    if (liveSession) liveSession.setCamera(false);
+    $("liveCam").setAttribute("aria-pressed", "false");
+    $("liveCam").textContent = "Camera off";
+    if (!silent && !$("live").hidden) setStatus("Camera off.");
+  }
+
+  function stopLive() {
+    closeOpenLines();
+    startGen += 1;
+    starting = false;
+    if (liveSession) {
+      var session = liveSession;
+      liveSession = null;
+      try { session.stop(); } catch (e) {}
+    }
+    cameraOff(true);
+    teardownMic();
+    if (playback) {
+      playback.interrupt();
+      playback = null;
+    }
+    $("liveStart").disabled = false;
+    $("liveStop").disabled = true;
+    if (!$("live").hidden) setStatus("Stopped.");
+  }
+
+  function hideLive() {
+    stopLive();
+    wrapKey = null;
+    wrapFile = "";
+    $("live").hidden = true;
+    $("live").setAttribute("aria-hidden", "true");
+    $("liveKey").value = "";
+    $("liveRemember").checked = false;
+    $("liveText").value = "";
+    resetDrafts();
+    $("liveStatus").textContent = "";
+  }
+
+  function mediaError(err, kind) {
+    var name = err && err.name;
+    if (!window.isSecureContext || name === "SecurityError") return kind + " needs a secure (HTTPS) page.";
+    if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+      return kind + " permission was blocked. On iPhone, allow it under Settings → Safari, then try again.";
+    }
+    if (name === "NotFoundError" || name === "DevicesNotFoundError") return "No " + kind.toLowerCase() + " was found.";
+    if (name === "NotReadableError" || name === "AbortError") return "The " + kind.toLowerCase() + " is busy in another app.";
+    return "Could not open the " + kind.toLowerCase() + ".";
+  }
+
+  function primeAudio(ctx) {
+    var buffer = ctx.createBuffer(1, 1, ctx.sampleRate || 24000);
+    var src = ctx.createBufferSource();
+    src.buffer = buffer;
+    src.connect(ctx.destination);
+    try { src.start(0); } catch (e) {}
+  }
+
+  async function ensureWorklet(ctx) {
+    if (!ctx.audioWorklet) return false;
+    if (workletReady) return true;
+    try {
+      await ctx.audioWorklet.addModule("pcm-worklet.js");
+      workletReady = true;
+      return true;
+    } catch (e) {
+      if (e && /already/i.test(String(e.message || e.name || ""))) {
+        workletReady = true;
+        return true;
+      }
+      return false;
+    }
+  }
+
+  async function attachMic(ctx, stream, session) {
+    var source = ctx.createMediaStreamSource(stream);
+    var mute = ctx.createGain();
+    mute.gain.value = 0;
+    mute.connect(ctx.destination);
+    function onSamples(float32) {
+      if (!float32 || liveSession !== session) return;
+      session.sendAudio(TtsLive.downsampleToPcm16(float32, ctx.sampleRate || TtsLive.INPUT_RATE, TtsLive.INPUT_RATE));
+    }
+    if (await ensureWorklet(ctx)) {
+      try {
+        var node = new AudioWorkletNode(ctx, "pcm-capture");
+        node.port.onmessage = function (ev) { onSamples(ev.data); };
+        source.connect(node);
+        node.connect(mute);
+        return { source: source, node: node, mute: mute };
+      } catch (e) { /* use the script processor below */ }
+    }
+    var proc = ctx.createScriptProcessor(4096, 1, 1);
+    proc.onaudioprocess = function (ev) { onSamples(ev.inputBuffer.getChannelData(0)); };
+    source.connect(proc);
+    proc.connect(mute);
+    return { source: source, node: proc, mute: mute };
+  }
+
+  function dataUrlToBytes(url) {
+    var comma = String(url || "").indexOf(",");
+    if (comma < 0 || !window.TtsLive) return null;
+    try { return TtsLive.base64ToBytes(url.slice(comma + 1)); } catch (e) { return null; }
+  }
+
+  function grabFrame() {
+    var video = $("livePreview");
+    var canvas = $("liveFrame");
+    if (!video.videoWidth || !video.videoHeight) return Promise.resolve(null);
+    var scale = Math.min(1, 480 / video.videoWidth);
+    canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+    canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+    var g = canvas.getContext("2d", { alpha: false });
+    g.drawImage(video, 0, 0, canvas.width, canvas.height);
+    return new Promise(function (resolve) {
+      if (!canvas.toBlob) {
+        resolve(dataUrlToBytes(canvas.toDataURL("image/jpeg", 0.6)));
+        return;
+      }
+      canvas.toBlob(function (blob) {
+        if (!blob) {
+          resolve(dataUrlToBytes(canvas.toDataURL("image/jpeg", 0.6)));
+          return;
+        }
+        blob.arrayBuffer().then(function (buf) { resolve(new Uint8Array(buf)); }, function () { resolve(null); });
+      }, "image/jpeg", 0.6);
+    });
+  }
+
+  function startFrameLoop() {
+    if (camTimer || !camOn) return;
+    camTimer = setInterval(function () {
+      if (!camOn || grabbing || !liveSession || !liveSession.isReady()) return;
+      grabbing = true;
+      grabFrame().then(function (bytes) {
+        grabbing = false;
+        if (bytes && liveSession && camOn) liveSession.sendVideo(bytes);
+      }, function () { grabbing = false; });
+    }, 1000);
+  }
+
+  function dropAttempt(stream, session, graph) {
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    if (graph) {
+      try { graph.source.disconnect(); } catch (e1) {}
+      try { if (graph.node) graph.node.disconnect(); } catch (e2) {}
+      try { if (graph.mute) graph.mute.disconnect(); } catch (e3) {}
+    }
+    if (session && liveSession === session) {
+      liveSession = null;
+      try { session.stop(); } catch (e4) {}
+    } else if (session) {
+      try { session.stop(); } catch (e5) {}
+    }
+  }
+
+  async function beginSession(key, resumeP, micP, gen) {
+    $("liveStart").disabled = true;
+    $("liveStop").disabled = false;
+    setStatus("Requesting microphone…");
+    var stream;
+    try {
+      stream = await micP;
+      await Promise.race([
+        Promise.resolve(resumeP).catch(function () {}),
+        new Promise(function (resolve) { setTimeout(resolve, 1000); })
+      ]);
+      if (audioCtx && audioCtx.state === "suspended") {
+        try { await audioCtx.resume(); } catch (e) {}
+      }
+    } catch (e) {
+      if (gen !== startGen) return;
+      starting = false;
+      $("liveStart").disabled = false;
+      $("liveStop").disabled = true;
+      setStatus(mediaError(e, "Microphone"));
+      return;
+    }
+    if (gen !== startGen) {
+      if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      return;
+    }
+    if (!audioCtx || audioCtx.state === "suspended") {
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      starting = false;
+      $("liveStart").disabled = false;
+      $("liveStop").disabled = true;
+      setStatus("Audio is still locked. Tap Start again so the browser can play sound.");
+      return;
+    }
+    micStream = stream;
+    playback = TtsLive.createPlayback(audioCtx, TtsLive.OUTPUT_RATE);
+    var session = TtsLive.createSession({
+      apiKey: key,
+      playback: playback,
+      onStatus: function (text) {
+        if (gen !== startGen) return;
+        if (liveSession === session || starting) setStatus(text);
+      },
+      onTranscript: appendTranscript,
+      onInterrupted: function () { if (gen === startGen) closeSpeaker("eve", true); },
+      onTurnComplete: function () {
+        if (gen !== startGen) return;
+        closeSpeaker("you", false);
+        closeSpeaker("eve", false);
+      },
+      onReady: function () {
+        if (gen !== startGen) return;
+        if ($("liveRemember").checked) saveKey($("liveKey").value.trim());
+        if (camOn) startFrameLoop();
+      },
+      onClose: function () {
+        if (gen !== startGen || liveSession !== session) return;
+        closeOpenLines();
+        liveSession = null;
+        starting = false;
+        teardownMic();
+        cameraOff(true);
+        if (playback) { playback.interrupt(); playback = null; }
+        $("liveStart").disabled = false;
+        $("liveStop").disabled = true;
+      }
+    });
+    if (gen !== startGen) {
+      dropAttempt(stream, null, null);
+      return;
+    }
+    liveSession = session;
+    if (camOn) session.setCamera(true);
+    try {
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+      session.start();
+      var graph = await attachMic(audioCtx, stream, session);
+      if (gen !== startGen || liveSession !== session) {
+        dropAttempt(stream, session, graph);
+        return;
+      }
+      micGraph = graph;
+    } catch (e) {
+      if (gen !== startGen) {
+        dropAttempt(stream, session, null);
+        return;
+      }
+      stopLive();
+      setStatus("Could not start the microphone path.");
+      return;
+    }
+    if (gen !== startGen) return;
+    starting = false;
+    if ($("liveRemember").checked) saveKey(key);
+  }
+
+  $("f").addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    $("err").textContent = "";
+    var file = $("entry").value;
+    if (!file) { $("err").textContent = "No entry selected."; return; }
+    try {
+      var env = await (await fetch(base + file, { cache: "no-store" })).json();
+      var opened = await openEntry(env, $("pc").value);
+      $("out").textContent = opened.text;
+      $("out").className = "show";
+      $("lockBtn").hidden = false;
+      $("pc").value = "";
+      showLive(opened.key, file);
+    } catch (e) {
+      $("out").textContent = "";
+      $("out").className = "";
+      hideLive();
+      $("err").textContent = "Wrong passcode";
+    }
+  });
+
+  $("lockBtn").addEventListener("click", function () {
+    $("out").textContent = "";
+    $("out").className = "";
+    $("lockBtn").hidden = true;
+    hideLive();
+  });
+
+  $("liveForget").addEventListener("click", function () {
+    saveGen += 1;
+    try { localStorage.removeItem(STORAGE); } catch (e) {}
+    $("liveKey").value = "";
+    $("liveRemember").checked = false;
+    setStatus("Key forgotten on this browser.");
+  });
+
+  $("liveRemember").addEventListener("change", function () {
+    if (!this.checked) {
+      saveGen += 1;
+      try { localStorage.removeItem(STORAGE); } catch (e) {}
+      setStatus("Saved key removed. The field still has it until you lock the room.");
+      return;
+    }
+    var value = $("liveKey").value.trim();
+    if (!value) {
+      setStatus("Paste a key, then choose to keep it.");
+      return;
+    }
+    saveKey(value).then(function (ok) {
+      if (ok) setStatus("Key saved on this browser, sealed with your passcode.");
+    });
+  });
+
+  $("liveStart").addEventListener("click", function () {
+    if (!window.TtsLive) { setStatus("Live chat did not load."); return; }
+    if (starting || (liveSession && liveSession.isReady())) return;
+    var key = $("liveKey").value.trim();
+    if (!key) { setStatus("Paste your Gemini API key first."); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setStatus("This browser has no microphone API. On iPhone, open the page in Safari over HTTPS.");
+      return;
+    }
+    if (!window.isSecureContext) { setStatus("Live audio needs a secure (HTTPS) page."); return; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { setStatus("This browser cannot play live audio."); return; }
+    if (!audioCtx || audioCtx.state === "closed") {
+      try { audioCtx = new AC({ latencyHint: "interactive" }); }
+      catch (e) { audioCtx = new AC(); }
+    }
+    startGen += 1;
+    var gen = startGen;
+    starting = true;
+    var resumeP = audioCtx.resume();
+    primeAudio(audioCtx);
+    var micP = navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      video: false
+    });
+    beginSession(key, resumeP, micP, gen);
+  });
+
+  $("liveStop").addEventListener("click", function () { stopLive(); });
+
+  $("liveCam").addEventListener("click", async function () {
+    if (camOn || camPending) { cameraOff(false); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setStatus("This browser has no camera API.");
+      return;
+    }
+    camGen += 1;
+    var gen = camGen;
+    camPending = true;
+    setStatus("Requesting camera…");
+    try {
+      var stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }
+      });
+      if (gen !== camGen || $("live").hidden) {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        return;
+      }
+      camStream = stream;
+      var video = $("livePreview");
+      video.muted = true;
+      video.playsInline = true;
+      video.srcObject = stream;
+      video.hidden = false;
+      try { await video.play(); } catch (e) {}
+      if (gen !== camGen || $("live").hidden) {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        video.srcObject = null;
+        video.hidden = true;
+        return;
+      }
+      camPending = false;
+      camOn = true;
+      if (liveSession) liveSession.setCamera(true);
+      $("liveCam").setAttribute("aria-pressed", "true");
+      $("liveCam").textContent = "Camera on";
+      startFrameLoop();
+      setStatus(liveSession && liveSession.isReady() ? "Camera on. Eve can see frames once a second." : "Camera on. Frames go out after you start.");
+    } catch (e) {
+      if (gen !== camGen) return;
+      camPending = false;
+      cameraOff(true);
+      setStatus(mediaError(e, "Camera"));
+    }
+  });
+
+  $("liveTextForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var text = $("liveText").value.trim();
+    if (!text) return;
+    if (!liveSession || !liveSession.isReady()) {
+      setStatus("Start the live chat before sending text.");
+      return;
+    }
+    if (liveSession.sendText(text)) {
+      appendTranscript({ who: "you", text: text, typed: true });
+      $("liveText").value = "";
+    }
+  });
+
+  window.addEventListener("pagehide", function () { stopLive(); });
+})();
+</script>
+</body>
+</html>
