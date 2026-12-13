@@ -188,6 +188,11 @@
     if (cut && line.text) line.body.textContent = line.text + " …";
   }
 
+  function closeOpenLines() {
+    closeSpeaker("you", false);
+    closeSpeaker("eve", false);
+  }
+
   async function saveKey(plain) {
     var gen = saveGen;
     var key = wrapKey;
@@ -272,6 +277,7 @@
   }
 
   function stopLive() {
+    closeOpenLines();
     startGen += 1;
     starting = false;
     if (liveSession) {
@@ -477,6 +483,7 @@
       },
       onClose: function () {
         if (gen !== startGen || liveSession !== session) return;
+        closeOpenLines();
         liveSession = null;
         starting = false;
         teardownMic();
