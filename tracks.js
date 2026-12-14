@@ -665,14 +665,12 @@
         });
       });
 
-      /* ---------- Door login + TTS Room passcode (prod parity with the dev fix) ----------
-         One sign-in covers both doors, and setting a new passcode opens
-         the TTS Room directly — the two extra auth asks the dev server
-         had are removed here too.
-         The Captain's passcode format: ONE word, minimum 4 characters,
-         maximum 8 characters (letters only — no spaces, no dashes).
-         Check-only on this page: nothing is sent or stored — the live ship
-         verifies the key against a salted hash before the door opens. */
+      /* ---------- Door dialog ----------
+         The email, code, and word typed here are not checked against an
+         account or a saved secret, and nothing is sent or stored. The
+         bridge and Eve are already on the menu. A word is accepted only
+         when it is one word of 4 to 8 letters. The TTS Room page keeps
+         its own passcode for a locked entry. */
       var PASSCODE_FORMAT_ERROR = "That isn't in the passcode format: one word, 4 to 8 letters — no spaces, no dashes, nothing else.";
       function passcodeFormatOk(raw) {
         return /^[a-z]{4,8}$/.test(raw.trim().toLowerCase());
@@ -683,7 +681,7 @@
       var loginEmail = document.getElementById("loginEmail");
       var lastLoginTrigger = null;
       var doorChoice = "ship";
-      var signedIn = false; /* session-only: one sign-in covers both doors — never sent or stored beyond this page visit */
+      var signedIn = false; /* this visit only: the email form was continued. Not a verified sign-in. */
       var ttsEnrolled = false; /* session-only: this static page holds no passcode record */
       var doorShipBtn = document.getElementById("doorShip");
       var doorTtsBtn = document.getElementById("doorTts");
@@ -696,12 +694,11 @@
         doorShipBtn.classList.toggle("tile-3d-on", d === "ship");
         doorTtsBtn.classList.toggle("tile-3d-on", d === "tts");
         doorHint.textContent = d === "ship"
-          ? "The Ship door opens the bridge and Eve, once verified."
-          : "The TTS Room is private: it needs the same one verified sign-in — no second sign-in — plus the Captain's secret passcode.";
+          ? "The bridge and Eve are already open from the menu. The email and code on this page are not checked."
+          : "The TTS Room is a page on this site. The email and code here are not checked. The room page asks for its own passcode to open a locked entry.";
       }
-      /* One sign-in covers both doors: once signed in (through either door),
-         choosing the TTS Room door goes straight to its passcode — the
-         sign-in form is never asked for a second time. */
+      /* Once the email form has been continued this visit, the TTS door
+         skips it. That is not a sign-in. */
       function goToTtsPasscode(alreadyMsg) {
         if (ttsEnrolled) {
           document.getElementById("passcodeMsg").textContent = alreadyMsg;
@@ -714,7 +711,7 @@
       doorShipBtn.addEventListener("click", function () { setDoor("ship"); });
       doorTtsBtn.addEventListener("click", function () {
         setDoor("tts");
-        if (signedIn) goToTtsPasscode("Already signed in — one sign-in covers both doors. Just the TTS Room's passcode now, no second sign-in.");
+        if (signedIn) goToTtsPasscode("You already continued past the email and code on this visit. They were not checked. The room page still asks for its own passcode.");
       });
 
       function showStep(id) {
@@ -732,15 +729,11 @@
         document.getElementById("passcodeError").textContent = "";
         document.getElementById("enrollMsg").textContent = "";
         document.getElementById("passcodeMsg").textContent = "";
-        /* A trigger for the TTS Room door (e.g. the Bridge menu tile) opens
-           on that door, so the room is only ever reached through its secret
-           passcode — where the NSFW · 18+ notice lives — never directly. */
+        /* A TTS Room trigger opens on that door, where the 18+ notice is. */
         var wantTts = !!(trigger && trigger.getAttribute && trigger.getAttribute("data-door") === "tts");
         setDoor(signedIn || wantTts ? "tts" : "ship");
         loginOverlay.hidden = false;
-        /* Already signed in on this visit: never ask for the sign-in again —
-           go straight to the TTS Room passcode, the room's only other lock. */
-        if (signedIn) goToTtsPasscode("Already signed in — one sign-in covers both doors. Just the TTS Room's passcode now, no second sign-in.");
+        if (signedIn) goToTtsPasscode("You already continued past the email and code on this visit. They were not checked. The room page still asks for its own passcode.");
         else showStep("stepChoose");
       }
       function closeLogin() {
@@ -780,23 +773,22 @@
         var email = loginEmail.value.trim();
         var code = document.getElementById("loginCode").value;
         if (!email || !code) {
-          loginMsg.textContent = "Enter your email and your Captain's code, then sign in.";
+          loginMsg.textContent = "Enter an email and a code to continue. This page will not check them.";
           return;
         }
-        /* One sign-in covers both doors: remember it for this visit only
-           (nothing is sent or stored), so the other door never asks again. */
+        /* Remember only that the form was continued this visit. The values
+           are not checked, sent, or stored. */
         signedIn = true;
         if (doorChoice === "tts") {
           if (ttsEnrolled) {
-            document.getElementById("passcodeMsg").textContent = "Signed in and verified. One more lock on this door: your secret passcode.";
+            document.getElementById("passcodeMsg").textContent = "Nothing was checked. Enter one word of 4 to 8 letters. It is not compared with a saved secret.";
             showStep("stepPasscode");
           } else {
-            document.getElementById("enrollMsg").textContent = "Signed in and verified. This door also needs your secret passcode — and it isn't set yet. Set it below; on the live ship only a scrambled hash is kept, never the word.";
+            document.getElementById("enrollMsg").textContent = "Nothing was checked. Pick a word of 4 to 8 letters. It is not saved on this page.";
             showStep("stepEnroll");
           }
         } else {
-          /* Check-only on this page: nothing is sent or stored — the live ship verifies the key. */
-          loginMsg.textContent = "Signed in for this visit — check only on this page, which doesn't send or store sign-ins; on the live ship this key is verified before the door opens. That one sign-in covers both doors: pick the TTS Room door and you'll go straight to its passcode, with no second sign-in.";
+          loginMsg.textContent = "Nothing was checked. The bridge and Eve are already open from the menu.";
         }
       });
 

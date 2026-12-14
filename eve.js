@@ -157,7 +157,7 @@
           return { text: "The Ship's Log is just above me on this page, Captain — Stardate 146026.11.17, with Ship's Counselor Jim Radant. This week's course: bringing the ship's three homes under one command." };
         }
         if (q.indexOf("tts") !== -1 || q.indexOf("secret") !== -1 || q.indexOf("passcode") !== -1 || q.indexOf("door") !== -1) {
-          return { text: "The TTS Room sits behind its door on the Bridge menu, Captain — one sign-in covers both doors, and the room itself asks for your secret passcode. I can't speak the passcode aloud, and it never appears on this page." };
+          return { text: "The TTS Room is on the Bridge menu, Captain. The door there does not check a sign-in. The room page asks for a passcode to open a locked entry, and I can't speak that passcode." };
         }
         if (q.indexOf("thank") !== -1) {
           return { text: "Always, Captain. That's what I'm here for." };
