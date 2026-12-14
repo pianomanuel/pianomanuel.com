@@ -421,7 +421,10 @@
       }
 
       function playCurrent() {
-        if (loaded !== current) loadCurrent();
+        /* A failed element keeps its error until load() runs again. Pressing
+           play after a connection note has to fetch the file, not sit on
+           "Buffering…" with the same dead source. */
+        if (loaded !== current || audio.error || audio.networkState === 3) loadCurrent();
         if (audio.ended) audio.currentTime = 0;
         wantPlay = true;
         if (hasEnoughBuffer()) {
