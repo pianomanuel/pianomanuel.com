@@ -281,6 +281,85 @@
         width: 100%;
         border-radius: 12px;
       }
+      /* Painted viewport when the ship's private photo store is closed to this browser. */
+      .viewport-scene { display: none; }
+      .viewport-frame.has-missing img { display: none; }
+      .viewport-frame.has-missing .viewport-scene {
+        display: block;
+        position: relative;
+        height: min(46vw, 320px);
+        min-height: 200px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .scene-home {
+        background:
+          radial-gradient(ellipse 40% 28% at 72% 38%, rgba(227, 185, 62, 0.55), transparent 70%),
+          radial-gradient(ellipse 55% 40% at 28% 62%, rgba(95, 212, 196, 0.28), transparent 72%),
+          radial-gradient(ellipse 80% 50% at 50% 100%, rgba(227, 185, 62, 0.18), transparent 60%),
+          linear-gradient(180deg, #070914 0%, #12182c 48%, #1a140c 100%);
+      }
+      .scene-home::before {
+        content: "";
+        position: absolute;
+        left: 46%;
+        bottom: 18%;
+        width: 54px;
+        height: 120px;
+        border-radius: 40px 40px 8px 8px;
+        background: linear-gradient(180deg, #1c1812 0%, #0a0908 100%);
+        box-shadow: -18px 28px 0 -8px #14110c, 22px 36px 0 -16px #14110c;
+      }
+      .scene-bridge {
+        background:
+          linear-gradient(90deg, transparent 0 18%, rgba(125, 184, 232, 0.35) 18.4%, transparent 19%),
+          linear-gradient(90deg, transparent 0 81%, rgba(227, 185, 62, 0.4) 81.4%, transparent 82%),
+          linear-gradient(180deg, #0a0c14 0%, #16141f 55%, #0c0a10 100%);
+        perspective: 400px;
+      }
+      .scene-bridge::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 70%;
+        height: 42%;
+        transform: translateX(-50%) perspective(280px) rotateX(58deg);
+        background:
+          repeating-linear-gradient(90deg, transparent 0 46px, rgba(95, 212, 196, 0.35) 46px 48px),
+          linear-gradient(180deg, rgba(227, 185, 62, 0.05), rgba(227, 185, 62, 0.2));
+        transform-origin: center bottom;
+      }
+      .scene-listen {
+        background:
+          radial-gradient(ellipse 55% 42% at 68% 26%, rgba(125, 184, 232, 0.42), transparent 68%),
+          radial-gradient(ellipse 36% 30% at 22% 48%, rgba(227, 185, 62, 0.22), transparent 72%),
+          linear-gradient(180deg, #0c1018 0%, #14111a 58%, #1c160e 100%);
+      }
+      .scene-listen::before {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        bottom: 14%;
+        height: 28%;
+        border-radius: 8px 8px 4px 4px;
+        background:
+          linear-gradient(#f6f1e4 0 0) 4% 18% / 7% 46% no-repeat,
+          linear-gradient(#1a140c 0 0) 12% 18% / 3% 28% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 16% 18% / 7% 46% no-repeat,
+          linear-gradient(#1a140c 0 0) 24% 18% / 3% 28% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 28% 18% / 7% 46% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 36% 18% / 7% 46% no-repeat,
+          linear-gradient(#1a140c 0 0) 44% 18% / 3% 28% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 48% 18% / 7% 46% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 56% 18% / 7% 46% no-repeat,
+          linear-gradient(#1a140c 0 0) 64% 18% / 3% 28% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 68% 18% / 7% 46% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 76% 18% / 7% 46% no-repeat,
+          linear-gradient(180deg, #3a3122 0%, #16120c 42%, #0c0a08 100%);
+        box-shadow: inset 0 1px 0 rgba(242, 214, 126, 0.35);
+      }
       .viewport-frame::after {
         content: "";
         position: absolute;
@@ -1223,6 +1302,7 @@
 
         <figure class="viewport-frame">
           <img src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/home-viewport.jpg" alt="The Captain standing on the bridge before the main viewport, arms crossed, a nebula spread across the stars beyond the glass and the gold-lit consoles curving around him" />
+          <div class="viewport-scene scene-home" aria-hidden="true"></div>
           <figcaption>The Captain on the bridge · Main viewport</figcaption>
         </figure>
 
@@ -1311,6 +1391,7 @@
 
         <figure class="viewport-frame">
           <img src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/bridge-viewport.jpg" alt="The Captain walking the ship's corridor toward the camera, crew at his back, blue-white light strips running along the deck and bulkheads" />
+          <div class="viewport-scene scene-bridge" aria-hidden="true"></div>
           <figcaption>The Captain on the move · Main corridor</figcaption>
         </figure>
 
@@ -1395,6 +1476,7 @@
 
         <figure class="viewport-frame">
           <img src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/listen-viewport.jpg" alt="The Captain at the grand piano in the ship's rest lounge, sheet music on the stand, a nebula glowing through the wide viewport behind him" />
+          <div class="viewport-scene scene-listen" aria-hidden="true"></div>
           <figcaption>The Captain at the piano · Rest lounge</figcaption>
         </figure>
 

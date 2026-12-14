@@ -119,6 +119,18 @@
 
       /* Fill every other portrait slot on the ship (Ship's Log counselor, …)
          from the same crew list, so a person's picture follows them. */
+      /* Wiki portraits stay when that store is open. Otherwise the frame
+         shows the painted viewport already in the page, not a broken image. */
+      document.querySelectorAll(".viewport-frame img").forEach(function (img) {
+        function markMissing() {
+          img.classList.add("is-missing");
+          var frame = img.closest ? img.closest(".viewport-frame") : img.parentNode;
+          if (frame && frame.classList) frame.classList.add("has-missing");
+        }
+        img.addEventListener("error", markMissing);
+        if (img.complete && img.naturalWidth === 0) markMissing();
+      });
+
       document.querySelectorAll("[data-person-photo]").forEach(function (slot) {
         var person = CREW_BY_ID[slot.getAttribute("data-person-photo")];
         if (!person) return;
@@ -181,6 +193,25 @@
 
       var current = 0;
       var loaded = -1; /* index of the track currently loaded in <audio> */
+      var storeTimer = null;
+
+      function privateStoreNote() {
+        wantPlay = false;
+        stalled = false;
+        if (bufferWaitTimer) { clearTimeout(bufferWaitTimer); bufferWaitTimer = null; }
+        if (storeTimer) { clearTimeout(storeTimer); storeTimer = null; }
+        noteEl.textContent = "That recording stays in the ship's private store, so this browser can't play the file. The track list is still the full index.";
+        renderPlayer();
+      }
+      function armStoreWatch() {
+        if (storeTimer) clearTimeout(storeTimer);
+        storeTimer = setTimeout(function () {
+          storeTimer = null;
+          if (!wantPlay || loaded !== current) return;
+          var dead = audio.error || audio.networkState === 3 || (audio.readyState === 0 && bufferedAhead() <= 0);
+          if (dead) privateStoreNote();
+        }, 6000);
+      }
 
       function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
       function durOf(i) {
@@ -343,6 +374,7 @@
         wantPlay = false;
         stalled = false;
         if (bufferWaitTimer) { clearTimeout(bufferWaitTimer); bufferWaitTimer = null; }
+        if (storeTimer) { clearTimeout(storeTimer); storeTimer = null; }
         audio.preload = "auto";
         audio.src = TRACKS[current].file;
         loaded = current;
@@ -385,6 +417,7 @@
         }
         renderPlayer();
         noteEl.textContent = "Buffering — loading " + fmt(targetBufferSeconds()) + " ahead first, so it plays straight through…";
+        armStoreWatch();
         if (bufferWaitTimer) clearTimeout(bufferWaitTimer);
         bufferWaitTimer = setTimeout(function () {
           bufferWaitTimer = null;
@@ -453,6 +486,7 @@
       audio.addEventListener("canplaythrough", maybeStartBufferedPlay);
       audio.addEventListener("playing", function () {
         stalled = false;
+        if (storeTimer) { clearTimeout(storeTimer); storeTimer = null; }
         preloadNext();
         renderPlayer();
       });
@@ -472,10 +506,7 @@
         renderPlayer();
       });
       audio.addEventListener("error", function () {
-        wantPlay = false;
-        stalled = false;
-        if (loaded >= 0) noteEl.textContent = "That track couldn't be loaded — check your connection and try again.";
-        renderPlayer();
+        if (loaded >= 0) privateStoreNote();
       });
 
       /* Seek: tap or click anywhere on the progress bar. */
