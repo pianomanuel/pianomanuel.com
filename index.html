@@ -281,6 +281,85 @@
         width: 100%;
         border-radius: 12px;
       }
+      /* Painted viewport when the ship's private photo store is closed to this browser. */
+      .viewport-scene { display: none; }
+      .viewport-frame.has-missing img { display: none; }
+      .viewport-frame.has-missing .viewport-scene {
+        display: block;
+        position: relative;
+        height: min(46vw, 320px);
+        min-height: 200px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .scene-home {
+        background:
+          radial-gradient(ellipse 40% 28% at 72% 38%, rgba(227, 185, 62, 0.55), transparent 70%),
+          radial-gradient(ellipse 55% 40% at 28% 62%, rgba(95, 212, 196, 0.28), transparent 72%),
+          radial-gradient(ellipse 80% 50% at 50% 100%, rgba(227, 185, 62, 0.18), transparent 60%),
+          linear-gradient(180deg, #070914 0%, #12182c 48%, #1a140c 100%);
+      }
+      .scene-home::before {
+        content: "";
+        position: absolute;
+        left: 46%;
+        bottom: 18%;
+        width: 54px;
+        height: 120px;
+        border-radius: 40px 40px 8px 8px;
+        background: linear-gradient(180deg, #1c1812 0%, #0a0908 100%);
+        box-shadow: -18px 28px 0 -8px #14110c, 22px 36px 0 -16px #14110c;
+      }
+      .scene-bridge {
+        background:
+          linear-gradient(90deg, transparent 0 18%, rgba(125, 184, 232, 0.35) 18.4%, transparent 19%),
+          linear-gradient(90deg, transparent 0 81%, rgba(227, 185, 62, 0.4) 81.4%, transparent 82%),
+          linear-gradient(180deg, #0a0c14 0%, #16141f 55%, #0c0a10 100%);
+        perspective: 400px;
+      }
+      .scene-bridge::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 70%;
+        height: 42%;
+        transform: translateX(-50%) perspective(280px) rotateX(58deg);
+        background:
+          repeating-linear-gradient(90deg, transparent 0 46px, rgba(95, 212, 196, 0.35) 46px 48px),
+          linear-gradient(180deg, rgba(227, 185, 62, 0.05), rgba(227, 185, 62, 0.2));
+        transform-origin: center bottom;
+      }
+      .scene-listen {
+        background:
+          radial-gradient(ellipse 55% 42% at 68% 26%, rgba(125, 184, 232, 0.42), transparent 68%),
+          radial-gradient(ellipse 36% 30% at 22% 48%, rgba(227, 185, 62, 0.22), transparent 72%),
+          linear-gradient(180deg, #0c1018 0%, #14111a 58%, #1c160e 100%);
+      }
+      .scene-listen::before {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        bottom: 14%;
+        height: 28%;
+        border-radius: 8px 8px 4px 4px;
+        background:
+          linear-gradient(#f6f1e4 0 0) 4% 18% / 7% 46% no-repeat,
+          linear-gradient(#1a140c 0 0) 12% 18% / 3% 28% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 16% 18% / 7% 46% no-repeat,
+          linear-gradient(#1a140c 0 0) 24% 18% / 3% 28% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 28% 18% / 7% 46% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 36% 18% / 7% 46% no-repeat,
+          linear-gradient(#1a140c 0 0) 44% 18% / 3% 28% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 48% 18% / 7% 46% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 56% 18% / 7% 46% no-repeat,
+          linear-gradient(#1a140c 0 0) 64% 18% / 3% 28% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 68% 18% / 7% 46% no-repeat,
+          linear-gradient(#f6f1e4 0 0) 76% 18% / 7% 46% no-repeat,
+          linear-gradient(180deg, #3a3122 0%, #16120c 42%, #0c0a08 100%);
+        box-shadow: inset 0 1px 0 rgba(242, 214, 126, 0.35);
+      }
       .viewport-frame::after {
         content: "";
         position: absolute;
@@ -1223,6 +1302,7 @@
 
         <figure class="viewport-frame">
           <img src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/home-viewport.jpg" alt="The Captain standing on the bridge before the main viewport, arms crossed, a nebula spread across the stars beyond the glass and the gold-lit consoles curving around him" />
+          <div class="viewport-scene scene-home" aria-hidden="true"></div>
           <figcaption>The Captain on the bridge · Main viewport</figcaption>
         </figure>
 
@@ -1311,6 +1391,7 @@
 
         <figure class="viewport-frame">
           <img src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/bridge-viewport.jpg" alt="The Captain walking the ship's corridor toward the camera, crew at his back, blue-white light strips running along the deck and bulkheads" />
+          <div class="viewport-scene scene-bridge" aria-hidden="true"></div>
           <figcaption>The Captain on the move · Main corridor</figcaption>
         </figure>
 
@@ -1323,7 +1404,7 @@
           <button type="button" data-goto="home" data-scroll-after="ship-log" class="tile-3d">Ship's Log</button>
           <button type="button" data-scroll-to="bridge-crew" class="tile-3d">Crew</button>
           <button type="button" data-scroll-to="drive-index" class="tile-3d">Drive Index</button>
-          <button type="button" data-open-login class="tile-3d">Login</button>
+          <button type="button" data-open-login class="tile-3d">Door</button>
         </nav>
 
         <h3 class="bridge3d-title" id="bridge3d-title">The Bridge in 3D — Deck 1</h3>
@@ -1395,6 +1476,7 @@
 
         <figure class="viewport-frame">
           <img src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/listen-viewport.jpg" alt="The Captain at the grand piano in the ship's rest lounge, sheet music on the stand, a nebula glowing through the wide viewport behind him" />
+          <div class="viewport-scene scene-listen" aria-hidden="true"></div>
           <figcaption>The Captain at the piano · Rest lounge</figcaption>
         </figure>
 
@@ -1551,23 +1633,23 @@
     <!-- ================= DOOR LOGIN ================= -->
     <div class="login-overlay" id="loginOverlay" hidden>
       <div class="login-panel panel-3d" role="dialog" aria-modal="true" aria-labelledby="login-title">
-        <h2 id="login-title">Door Login</h2>
+        <h2 id="login-title">Door</h2>
 
         <div class="login-step" id="stepChoose">
-          <p class="door-note">Two doors, one ship. Choose your door, then sign in. One key opens both doors — the Ship and the TTS Room.</p>
+          <p class="door-note">Two doors, one ship. This page does not check your email or code against an account. The bridge and Eve are already open from the menu.</p>
           <label id="doorLabel">Choose your door</label>
           <div class="door-choices" role="group" aria-labelledby="doorLabel">
             <button type="button" id="doorShip" aria-pressed="true" class="tile-3d">Ship door</button>
             <button type="button" id="doorTts" aria-pressed="false" class="tile-3d">TTS Room door</button>
           </div>
-          <p class="door-hint" id="doorHint">The Ship door opens the bridge and Eve, once verified.</p>
+          <p class="door-hint" id="doorHint">The bridge and Eve are already open from the menu. The email and code on this page are not checked.</p>
           <form id="loginForm" novalidate>
             <label for="loginEmail">Email</label>
-            <input class="input-3d" id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@example.com" />
+            <input class="input-3d" id="loginEmail" name="email" type="email" autocomplete="off" placeholder="you@example.com" />
             <label for="loginCode">Captain's code</label>
-            <input class="input-3d" id="loginCode" name="code" type="password" autocomplete="current-password" placeholder="Your secret code" />
+            <input class="input-3d" id="loginCode" name="code" type="password" autocomplete="off" placeholder="Your code" />
             <div class="login-actions">
-              <button class="btn btn-3d-gold" type="submit">Sign in</button>
+              <button class="btn btn-3d-gold" type="submit">Continue</button>
               <button class="btn ghost btn-3d-ghost" type="button" data-close-login>Cancel</button>
             </div>
             <p class="login-msg" id="loginMsg" role="status" aria-live="polite"></p>
@@ -1576,14 +1658,14 @@
 
         <div class="login-step" id="stepEnroll" hidden>
           <p class="nsfw-note" role="note"><strong>NSFW · 18+</strong> &nbsp;Adults only — the room beyond this door contains mature content. If you are under 18, back out now.</p>
-          <p class="door-note">Verified sign-in — the same one sign-in covers both doors, so there is no second sign-in for the TTS Room. Now set the Captain's secret passcode: one word, 4 to 8 letters — no spaces, no dashes, nothing else. You type it here — it is never shown back, and the live ship keeps only a salted hash of it, never the word itself. Setting it opens the room directly — you won't be asked to type it again right away.</p>
+          <p class="door-note">This page does not check an account, and the word you type is not saved. It only has to be one word, 4 to 8 letters. The room page is what opens a locked entry, with its own passcode.</p>
           <form id="enrollForm" novalidate>
-            <label for="passcodeSet">Secret passcode — set it</label>
-            <input class="input-3d" id="passcodeSet" type="password" autocomplete="new-password" placeholder="One word, 4–8 letters" />
-            <label for="passcodeConfirm">Secret passcode — type it again</label>
-            <input class="input-3d" id="passcodeConfirm" type="password" autocomplete="new-password" placeholder="The same word again" />
+            <label for="passcodeSet">Word for this step</label>
+            <input class="input-3d" id="passcodeSet" type="password" autocomplete="off" placeholder="One word, 4–8 letters" />
+            <label for="passcodeConfirm">Type that word again</label>
+            <input class="input-3d" id="passcodeConfirm" type="password" autocomplete="off" placeholder="The same word again" />
             <div class="login-actions">
-              <button class="btn btn-3d-gold" type="submit">Set my passcode</button>
+              <button class="btn btn-3d-gold" type="submit">Continue</button>
               <button class="btn ghost btn-3d-ghost" type="button" data-back-login>Back</button>
               <button class="btn ghost btn-3d-ghost" type="button" data-close-login>Cancel</button>
             </div>
@@ -1594,12 +1676,12 @@
 
         <div class="login-step" id="stepPasscode" hidden>
           <p class="nsfw-note" role="note"><strong>NSFW · 18+</strong> &nbsp;Adults only — the room beyond this door contains mature content. If you are under 18, back out now.</p>
-          <p class="door-note">Verified sign-in — the same one sign-in covers both doors, so there is no second sign-in for the TTS Room. The room is private, so this door asks for one more thing: the Captain's secret passcode — one word, 4 to 8 letters. It is checked on the live ship and never stored or shown.</p>
+          <p class="door-note">This page does not check an account. The word is accepted when it is one word of 4 to 8 letters. It is not compared with a saved secret. The room page opens a locked entry with its own passcode.</p>
           <form id="passcodeForm" novalidate>
-            <label for="passcodeEntry">Secret passcode</label>
-            <input class="input-3d" id="passcodeEntry" type="password" autocomplete="current-password" placeholder="One word, 4–8 letters" />
+            <label for="passcodeEntry">Word for this step</label>
+            <input class="input-3d" id="passcodeEntry" type="password" autocomplete="off" placeholder="One word, 4–8 letters" />
             <div class="login-actions">
-              <button class="btn btn-3d-gold" type="submit">Verify passcode &amp; open the room</button>
+              <button class="btn btn-3d-gold" type="submit">Continue</button>
               <button class="btn ghost btn-3d-ghost" type="button" data-back-login>Back</button>
               <button class="btn ghost btn-3d-ghost" type="button" data-close-login>Cancel</button>
             </div>
@@ -1610,10 +1692,9 @@
 
         <div class="login-step" id="stepOpen" hidden>
           <p class="nsfw-note" role="note"><strong>NSFW · 18+</strong> &nbsp;Adults only — the room beyond this door contains mature content. If you are under 18, back out now.</p>
-          <p class="door-note">Both locks are open: your one verified sign-in — the same sign-in covers the Ship and the TTS Room — and the secret passcode in the right format.</p>
+          <p class="door-note">This dialog did not check an account or a saved passcode. The TTS Room is the next page, and that page asks for its passcode before it opens a locked entry.</p>
           <div class="login-actions">
-            <a class="btn btn-3d-gold" href="https://muse.ai/s/tts-room-vxv6eixpfxi5xjxx/qXHRAi3IQTZgczsZnZTiDuf0JsU0p_NZ3Wa0li9pZpE" target="_blank" rel="noopener">Enter the TTS Room</a>
-            <a class="btn btn-3d-ghost" href="tts-room/index.html">Locked entries</a>
+            <a class="btn btn-3d-gold" href="tts-room/index.html">Enter the TTS Room</a>
             <button class="btn ghost btn-3d-ghost" type="button" data-close-login>Close</button>
           </div>
         </div>
