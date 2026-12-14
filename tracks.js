@@ -203,13 +203,28 @@
         noteEl.textContent = "That recording stays in the ship's private store, so this browser can't play the file. The track list is still the full index.";
         renderPlayer();
       }
+      /* A file that has not started, and that the browser has already
+         refused (unsupported source or no source), stays in the private
+         store. A track that is still loading is left alone. */
+      function sourceRefused() {
+        if (audio.currentTime > 0.05) return false;
+        var code = audio.error ? audio.error.code : 0;
+        return code === 4 || audio.networkState === 3;
+      }
+      function connectionNote() {
+        wantPlay = false;
+        stalled = false;
+        if (bufferWaitTimer) { clearTimeout(bufferWaitTimer); bufferWaitTimer = null; }
+        if (storeTimer) { clearTimeout(storeTimer); storeTimer = null; }
+        noteEl.textContent = "That track couldn't be played — check your connection and press play again.";
+        renderPlayer();
+      }
       function armStoreWatch() {
         if (storeTimer) clearTimeout(storeTimer);
         storeTimer = setTimeout(function () {
           storeTimer = null;
           if (!wantPlay || loaded !== current) return;
-          var dead = audio.error || audio.networkState === 3 || (audio.readyState === 0 && bufferedAhead() <= 0);
-          if (dead) privateStoreNote();
+          if (sourceRefused()) privateStoreNote();
         }, 6000);
       }
 
@@ -384,12 +399,12 @@
 
       function startPlaybackNow() {
         if (bufferWaitTimer) { clearTimeout(bufferWaitTimer); bufferWaitTimer = null; }
+        if (sourceRefused()) { privateStoreNote(); return; }
         var p = audio.play();
         if (p && p.catch) {
           p.catch(function () {
-            wantPlay = false;
-            noteEl.textContent = "That track couldn't be played — check your connection and press play again.";
-            renderPlayer();
+            if (sourceRefused()) privateStoreNote();
+            else connectionNote();
           });
         }
         noteEl.textContent = "Playing — recorded narration by Eve.";
@@ -440,7 +455,9 @@
 
       btnPlay.addEventListener("click", function () {
         if (wantPlay && audio.paused && !audio.ended) {
-          /* Second tap while buffering: stop waiting, start with what's in hand. */
+          /* Second tap while buffering: stop waiting, start with what's in hand.
+             A source the browser already refused stays on the private-store note. */
+          if (sourceRefused()) { privateStoreNote(); return; }
           startPlaybackNow();
           renderPlayer();
         } else if (audio.paused || audio.ended) {
@@ -506,7 +523,9 @@
         renderPlayer();
       });
       audio.addEventListener("error", function () {
-        if (loaded >= 0) privateStoreNote();
+        if (loaded < 0) return;
+        if (sourceRefused()) privateStoreNote();
+        else connectionNote();
       });
 
       /* Seek: tap or click anywhere on the progress bar. */
