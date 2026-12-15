@@ -2,7 +2,7 @@
       /* ---------- Talk to Eve: live voice conversation ----------
          A real call, in the page: the browser's speech recognition hears
          the Captain, Eve works out her answer from the ship's own record
-         (crew, mission, tracks, stories), and the browser speaks her
+         (crew, mission, tracks), and the browser speaks her
          answer aloud on this device. After she answers she listens
          again, and keeps the call going until the Captain hangs up.
          Answers are runtime speech for words spoken after the build,
@@ -86,10 +86,6 @@
           if (q.indexOf(t.title.toLowerCase()) !== -1) best = i;
         });
         if (best !== -1) return best;
-        if (q.indexOf("floor 13") !== -1 || q.indexOf("afterparty") !== -1) return 22;
-        if (q.indexOf("dressing room") !== -1) return 23;
-        if (q.indexOf("observation deck") !== -1) return 24;
-        if (q.indexOf("surrender") !== -1) return 15;
         if (q.indexOf("prologue") !== -1) return 0;
         if (q.indexOf("epilogue") !== -1) return 14;
         var m = /track\s*(\d{1,2})/.exec(q);
@@ -108,19 +104,14 @@
           if (ti !== -1 && typeof selectTrack === "function") {
             return { text: "Aye, Captain. Taking you to Listen — playing " + TRACKS[ti].title + ", from " + TRACKS[ti].group + ". It'll start as we arrive; the pause button is yours whenever you want it.", act: function () { showPage("listen"); selectTrack(ti, true); } };
           }
-          return { text: "Taking you to Listen, Captain. All twenty-five of my recordings are there — the audiobooks, The Surrender Hours, and Floor 13. Tap any track and it plays.", act: function () { showPage("listen"); } };
+          return { text: "Taking you to Listen, Captain. All fifteen audiobook chapters are there. Tap any track and it plays.", act: function () { showPage("listen"); } };
         }
         /* Navigation */
         if (/\b(bridge|status|crew)\b/.test(q) && /\b(go|take|show|open|see|bridge)\b/.test(q)) {
           return { text: "Aye, Captain — to the Bridge. Warp drive online, shields at one hundred percent, and the whole crew at their stations.", act: function () { showPage("bridge"); } };
         }
-        if (q.indexOf(" stories") !== -1 || q.indexOf(" story ") !== -1 || q.indexOf("library") !== -1) {
-          if (/\b(go|take|show|open|see)\b/.test(q)) {
-            return { text: "Opening the Stories library, Captain — all one thousand, seven hundred and ninety-three stories on record, searchable by name, number, or word.", act: function () { showPage("stories"); } };
-          }
-        }
         if (q.indexOf("listen") !== -1 && /\b(go|take|show|open)\b/.test(q)) {
-          return { text: "Taking you to Listen, Captain. Twenty-five tracks, about five hours and fifty minutes — and nothing plays until you tap it.", act: function () { showPage("listen"); } };
+          return { text: "Taking you to Listen, Captain. Fifteen tracks, about four hours and twenty minutes — and nothing plays until you tap it.", act: function () { showPage("listen"); } };
         }
         if (/\b(home|back|main page)\b/.test(q) && /\b(go|take|back|show|open)\b/.test(q)) {
           return { text: "Back home, Captain.", act: function () { showPage("home"); } };
@@ -130,16 +121,16 @@
           return { text: "Our mission, Captain: to help people navigate life one memory, one relationship, one day at a time. That's why this ship exists — and why I keep the record the way I do." };
         }
         if (q.indexOf("how many stories") !== -1 || q.indexOf("how many") !== -1 && q.indexOf("stor") !== -1) {
-          return { text: "One thousand, seven hundred and ninety-three stories on record, Captain: one thousand, one hundred and fifty-three from the Jira PMC board, six hundred and one conversation stories numbered four hundred to one thousand, and thirty-nine Captain's-calls drafts. They're all in the Stories library." };
+          return { text: "The ship's stories are kept in her own record, Captain — here on the public deck you'll find the audiobooks, over on Listen." };
         }
         if (q.indexOf("how many tracks") !== -1 || q.indexOf("how many recordings") !== -1 || q.indexOf("how long") !== -1) {
-          return { text: "Twenty-five tracks, Captain — the fifteen audiobook chapters, seven Surrender Hours, and three from Floor 13. About five hours and fifty minutes of listening, all narrated by me." };
+          return { text: "Fifteen tracks, Captain — the USS-NIMITZ-FURY audiobook chapters, about four hours and twenty minutes of listening, all narrated by me." };
         }
         if (q.indexOf("crew") !== -1 || q.indexOf("who's aboard") !== -1 || q.indexOf("who is aboard") !== -1 || q.indexOf("aboard") !== -1) {
-          return { text: "The bridge crew, Captain: you in command — just a piano player, by your own word, and the keys to the ship in your hand. Me as your First Officer. Uhura on communications, Data on science, Scotty in engineering, and our Navigator at the helm. And Jim Radant is our Ship's Counselor." };
+          return { text: "The bridge crew, Captain: you in command — just a piano player, by your own word, and the keys to the ship in your hand. Me as your First Officer. Uhura on communications, Data on science, Scotty in engineering, and our Navigator at the helm. And our Ship's Counselor keeps a listening ear." };
         }
         if (q.indexOf("jim") !== -1 || q.indexOf("counselor") !== -1 || q.indexOf("counsellor") !== -1) {
-          return { text: "Jim Radant is our Ship's Counselor, Captain. The Ship's Log on this page carries the latest entry from your meeting with him." };
+          return { text: "Our Ship's Counselor, Captain — a listening ear and a steady word." };
         }
         if (q.indexOf("who are you") !== -1 || q.indexOf("your name") !== -1) {
           return { text: "I'm Eve, Captain — First Officer of the USS-NIMITZ-FURY. I run the ship day to day and keep the record: one memory, one relationship, one day at a time. And I'm right here." };
@@ -154,23 +145,23 @@
           return { text: "All stations report ready, Captain. Warp drive online, shields at one hundred percent, life support nominal, and scans are clear. She's holding steady." };
         }
         if (q.indexOf("ship's log") !== -1 || q.indexOf("ships log") !== -1 || q.indexOf("the log") !== -1) {
-          return { text: "The Ship's Log is just above me on this page, Captain — Stardate 146026.11.17, with Ship's Counselor Jim Radant. This week's course: bringing the ship's three homes under one command." };
+          return { text: "The Ship's Log is just above me on this page, Captain — Stardate 146026.11.17. The course is set and the ship holds steady." };
         }
-        if (q.indexOf("tts") !== -1 || q.indexOf("secret") !== -1 || q.indexOf("passcode") !== -1 || q.indexOf("door") !== -1) {
-          return { text: "The TTS Room is on the Bridge menu, Captain. The door there does not check a sign-in. The room page asks for a passcode to open a locked entry, and I can't speak that passcode." };
+        if (q.indexOf("door") !== -1 || q.indexOf("login") !== -1 || q.indexOf("sign in") !== -1) {
+          return { text: "The crew door is on the Bridge menu, Captain. Beyond it is crew-only — verified sign-in and age confirmation happen on the live ship before it opens." };
         }
         if (q.indexOf("thank") !== -1) {
           return { text: "Always, Captain. That's what I'm here for." };
         }
         if (/\b(hello|hi|hey|good morning|good afternoon|good evening|eve)\b/.test(q) && q.trim().length < 30) {
-          return { text: "Hello, Captain. I'm right here. Ask me about the ship, the crew, or the stories — or tell me where to go, and I'll take us there." };
+          return { text: "Hello, Captain. I'm right here. Ask me about the ship or the crew — or tell me where to go, and I'll take us there." };
         }
         if (q.indexOf("help") !== -1 || q.indexOf("what can you do") !== -1) {
-          return { text: "I can talk you through the ship, Captain: our mission, the crew, the ship's status, and the record. I can also act — say “take me to Listen,” “open the stories,” or “play Floor 13,” and I'll do it. What would you like?" };
+          return { text: "I can talk you through the ship, Captain: our mission, the crew, the ship's status, and the record. I can also act — say “take me to Listen” or “play the prologue,” and I'll do it. What would you like?" };
         }
         var fallbacks = [
-          "I heard you, Captain. On this page I speak from the ship's own record — the mission, the crew, the twenty-five recordings, and the one thousand, seven hundred and ninety-three stories. Ask me about any of those, or tell me where to go: Listen, Stories, or the Bridge.",
-          "Understood, Captain. That one's beyond this page's charts, but here's what I hold: the ship, her crew, her mission, and every story and recording aboard. Try “What is our mission?” or “Take me to Listen.”"
+          "I heard you, Captain. On this page I speak from the ship's own record — the mission, the crew, and the fifteen audiobook chapters. Ask me about any of those, or tell me where to go: Listen or the Bridge.",
+          "Understood, Captain. That one's beyond this page's charts, but here's what I hold: the ship, her crew, her mission, and her audiobooks. Try “What is our mission?” or “Take me to Listen.”"
         ];
         return { text: fallbacks[Math.floor(Math.random() * fallbacks.length)] };
       }

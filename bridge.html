@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!--
+  bridge.html — the Bridge room (USS-NIMITZ-FURY, public site)
+  The Bridge is the Alpha — one room with the characters inside,
+  reached after the fly-in on the Bridge page of index.html.
+  Below decks is crew-only: the elevator meets a door, and nothing
+  beyond that door is part of this public tree.
+  The mission (verbatim, never alter):
+  "Eve you and I will make the world a better place one like at a time."
+  Design: minimal black-and-gold; menus slant and embed into the Bridge
+  (14px clip-path parallelogram, same angle everywhere).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Bridge — USS-NIMITZ-FURY</title>
+<meta name="description" content="The Bridge room of the USS-NIMITZ-FURY — the crew seats, the viewscreen, and ship status." />
+<style>
+  /* Minimal black-and-gold, the ship's look. No external fonts, no
+     network calls: the page works offline from these files. */
+  :root {
+    --gold: #e3b93e; --gold-bright: #f2d67e; --gold-soft: #d9b45a;
+    --gold-dim: #8a6d2b; --ink: #0b0a08; --panel: #14110c; --panel-2: #1c1811;
+    --text: #f4ead0; --muted: #b8a67a; --line: #3a2f18;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.55;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+  a { color: var(--gold-soft); }
+  h1 { font-size: 1.9rem; margin: 0.4rem 0 0.2rem; letter-spacing: 0.04em; }
+  h2 { font-size: 1.25rem; margin: 2.2rem 0 0.5rem; color: var(--gold-bright); letter-spacing: 0.06em; text-transform: uppercase; }
+  p.lede { font-size: 1.12rem; color: var(--text); }
+  .muted { color: var(--muted); }
+  .rule { height: 1px; background: linear-gradient(90deg, var(--gold), transparent); border: 0; margin: 1rem 0 1.4rem; }
+
+  /* ---- Slanted menu (Robert, Dec 5): 14px clip-path angle, same
+     angle everywhere; the gold beam under it embeds the menu into the
+     Bridge. Labels stay horizontal and readable. ---- */
+  nav.main { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 1.2rem 0 0; }
+  nav.main a, nav.main span.here {
+    appearance: none; display: inline-block; text-decoration: none;
+    background: var(--panel-2); color: var(--gold-soft);
+    border: 1px solid var(--gold-dim);
+    font-size: 0.92rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.6rem 1.15rem; min-height: 44px; line-height: 1.4;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+  nav.main a:hover { color: var(--gold-bright); border-color: var(--gold); }
+  nav.main span.here {
+    background: var(--gold); color: #241a02; border-color: var(--gold);
+  }
+  .nav-beam {
+    height: 6px; margin: 0.55rem 0 0;
+    background: linear-gradient(90deg, var(--gold), var(--gold-dim) 60%, transparent);
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+
+  /* ---- Viewscreen: the one answer surface. ---- */
+  .viewport-frame { margin: 1rem 0 0; border: 1px solid var(--line); background: var(--panel); }
+  .viewport-frame img { display: block; width: 100%; height: auto; }
+  .viewport-frame figcaption { padding: 0.6rem 0.9rem; color: var(--muted); font-size: 0.95rem; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.9rem; }
+  button, .btn {
+    appearance: none; cursor: pointer; font: inherit;
+    background: var(--gold); color: #241a02; border: 1px solid var(--gold);
+    font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 0.88rem; padding: 0.65rem 1.2rem; min-height: 48px;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    text-decoration: none; display: inline-block; line-height: 1.4;
+  }
+  button.ghost, .btn.ghost { background: transparent; color: var(--gold-soft); border-color: var(--gold-dim); }
+  button:hover, .btn:hover { filter: brightness(1.08); }
+  button:disabled { opacity: 0.6; cursor: default; }
+
+  /* ---- Ship status chips. ---- */
+  .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; list-style: none; margin: 0; padding: 0; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    background: var(--panel-2); border: 1px solid var(--line);
+    padding: 0.5rem 0.8rem; font-size: 0.95rem;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #7ec850; display: inline-block; }
+  #stardateLine { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
+
+  /* ---- The 12 seats. Slanted panels, same 14px angle as the menu. ---- */
+  .seat-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.9rem; margin: 0.6rem 0 0; padding: 0; list-style: none;
+  }
+  .seat {
+    background: var(--panel); border: 1px solid var(--line);
+    padding: 0.9rem; display: flex; flex-direction: column; gap: 0.15rem;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+  .seat-tbd { opacity: 0.75; border-style: dashed; }
+  .seat-pic {
+    width: 88px; height: 88px; display: flex; align-items: center; justify-content: center;
+    background: var(--panel-2); border: 1px solid var(--gold-dim);
+    color: var(--gold-bright); font-size: 1.7rem; font-weight: 700; margin-bottom: 0.5rem;
+    overflow: hidden;
+  }
+  .seat-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+  .seat-num { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .seat-name { font-size: 1.15rem; font-weight: 700; color: var(--gold-bright); }
+  .seat-role { font-size: 0.95rem; color: var(--gold-soft); }
+  .seat-note { font-size: 0.92rem; color: var(--muted); margin-top: 0.25rem; }
+
+  /* ---- The command chair + the elevator. ---- */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.6rem; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); padding: 0.9rem; }
+  .card img { display: block; width: 100%; height: auto; margin-bottom: 0.6rem; }
+  .card h3 { margin: 0 0 0.4rem; color: var(--gold-bright); font-size: 1.05rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  #eveSaid { color: var(--gold-soft); font-style: italic; min-height: 1.4em; }
+  footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+
+  <nav class="main" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <span class="here" aria-current="page">Bridge</span>
+    <a href="index.html">Listen</a>
+  </nav>
+  <div class="nav-beam" aria-hidden="true"></div>
+
+  <h1>The Bridge</h1>
+  <p class="lede">Deck 1 — the Alpha. One room, with the characters inside. The Captain holds the conn; Eve stands beside him as First Officer; the crew are at their stations.</p>
+  <hr class="rule" />
+
+  <!-- Viewscreen: the one answer surface. -->
+  <h2 id="viewscreen-title">Viewscreen</h2>
+  <figure class="viewport-frame">
+    <img id="viewscreenImg" src="images/bridge-crew/bridge-empty.jpg" alt="The Bridge, empty — the command chair and the viewscreen, waiting for the Captain." />
+    <figcaption id="viewscreenCaption">The Bridge, empty — the command chair and the viewscreen, waiting for the Captain.</figcaption>
+  </figure>
+  <div class="btn-row">
+    <button type="button" id="viewscreenNext">Next view</button>
+    <button type="button" class="ghost" id="talkToEveBtn">Talk to Eve</button>
+  </div>
+  <p id="eveSaid" role="status" aria-live="polite"></p>
+
+  <!-- Ship status. -->
+  <h2 id="status-title">Ship status</h2>
+  <div class="chips" id="shipStatus" role="list" aria-label="Ship status"></div>
+  <p id="stardateLine"></p>
+
+  <!-- The 12 seats. -->
+  <h2 id="seats-title">The crew — 12 seats</h2>
+  <p class="muted">Eight named, four to be decided. The Captain's command chair is separate: he holds the conn; he is not one of the 12. Only Eve's portrait is assigned. Every other seat is a monogram until a portrait is assigned.</p>
+  <div class="seat-grid" id="seatGrid"></div>
+  <noscript>
+    <ul>
+      <li>Seat 1 — Eve, First Officer</li>
+      <li>Seat 2 — Mira, Chart table — Search</li>
+      <li>Seat 3 — Jordana, Station — named by the Captain</li>
+      <li>Seat 4 — Sera Quinn, Station — named by the Captain</li>
+      <li>Seat 5 — Talla, Station — named by the Captain</li>
+      <li>Seat 6 — Willa, Station — named by the Captain</li>
+      <li>Seat 7 — Deanna, Station — named by the Captain</li>
+      <li>Seat 8 — Beverly, Station — named by the Captain</li>
+      <li>Seat 9 — To be decided</li>
+      <li>Seat 10 — To be decided</li>
+      <li>Seat 11 — To be decided</li>
+      <li>Seat 12 — To be decided</li>
+    </ul>
+  </noscript>
+
+  <!-- Command chair + elevator. -->
+  <h2 id="rooms-title">The command chair &amp; the elevator</h2>
+  <div class="two-col">
+    <section class="card" aria-labelledby="chair-title">
+      <h3 id="chair-title">The command chair</h3>
+      <img src="images/bridge-crew/captain-standing.jpg" alt="The Captain standing on the Bridge, arms crossed, the viewscreen and consoles behind him" />
+      <p class="muted">“I have the keys to the ship” — sole owner, final authority. Nothing deploys without his word. He is “just a piano player,” and the Captain.</p>
+      <div class="btn-row">
+        <a class="btn ghost" href="index.html">Fly in again (69 seconds)</a>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="elevator-title">
+      <h3 id="elevator-title">The elevator — crew door</h3>
+      <img src="images/bridge-crew/corridor-pink-door.jpg" alt="The corridor with the pink door, below decks" />
+      <p class="muted">Below decks is crew-only. The door asks for verified sign-in and age confirmation before it opens — nothing beyond it is on the public deck.</p>
+      <div class="btn-row">
+        <button type="button" id="elevatorBtn">Approach the door</button>
+      </div>
+      <p class="muted" id="elevatorNote" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <!-- The room, seen. -->
+  <h2 id="seen-title">The room, seen</h2>
+  <p class="muted">The bridge-crew images, captioned by what they show.</p>
+  <div class="two-col">
+    <figure class="card">
+      <img src="images/bridge-crew/engineer-bun.jpg" alt="A woman engineer with her hair in a bun, smiling, in a black-and-gold uniform with a gear-shield patch, engineering behind her" />
+      <figcaption class="muted">Engineering — a woman engineer (bun), gear-shield patch. Room visual; not assigned as any named seat's portrait.</figcaption>
+    </figure>
+    <figure class="card">
+      <img src="images/bridge-crew/medical-officer.jpg" alt="A medical officer with a caduceus pin on her black-and-gold uniform" />
+      <figcaption class="muted">Medical — an officer with a caduceus pin. Room visual; not assigned as any named seat's portrait.</figcaption>
+    </figure>
+    <figure class="card">
+      <img src="images/bridge-crew/captain-at-piano.jpg" alt="The Captain at the grand piano in the ship's rest lounge, sheet music on the stand, a nebula glowing through the wide viewport behind him" />
+      <figcaption class="muted">The rest lounge — the Captain at the piano. The piano is the root of it all.</figcaption>
+    </figure>
+    <figure class="card">
+      <img src="images/bridge-crew/corridor-crew.jpg" alt="The corridor — the Captain walking toward the camera, crew at his back, blue-white light strips along the deck and bulkheads" />
+      <figcaption class="muted">The corridor — the Captain walking, crew at his back.</figcaption>
+    </figure>
+  </div>
+
+  <div class="btn-row" style="margin-top: 2rem;">
+    <a class="btn ghost" href="index.html">Back to Home</a>
+    <a class="btn" href="index.html">Listen</a>
+  </div>
+
+  <footer>
+    <p>USS-NIMITZ-FURY — the Bridge room. Mission: “Eve you and I will make the world a better place one like at a time.”</p>
+  </footer>
+
+</div>
+<script src="bridge.js"></script>
+</body>
+</html>

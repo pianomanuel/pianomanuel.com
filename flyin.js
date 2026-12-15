@@ -1,12 +1,22 @@
 
-      /* ================= THE 3D BRIDGE — FLY-IN (ported from the dev server) =================
+      /* ================= THE 3D BRIDGE — FLY-IN =================
          The full-minute fly-in and the Deck 1 bridge scene it flies through,
-         ported from the dev server's client-side three.js build (v16) into
+         the client-side three.js build, carried into
          this static page. Everything renders on this device from geometry —
          no models, textures, or data are fetched. three.js r160 rides along
          as a classic script (three.js, global THREE); the orbit
          controls and rounded boxes the dev build took from three's addons
-         are implemented here in miniature, with the same behavior. */
+         are implemented here in miniature, with the same behavior.
+
+         Slim site v16.0 (Dec 8, 2026) — this file ships with the v16.0
+         publish (see the version banner at the top of index.html). The
+         v16.0 change in THIS file is the Bridge-after-fly-in: the Bridge
+         room (#bridgeRoom in index.html) stays hidden while the fly-in
+         plays and is revealed the moment the flight lands, by the Skip
+         button, or at once with reduced motion. See the long comment on
+         revealBridgeRoom() below, and the matching "Bridge after the
+         fly-in" comment in index.html — the two tell the same story and
+         must be updated together if this behaviour ever changes. */
       (function () {
         "use strict";
         var mountEl = document.getElementById("bridge3dMount");
@@ -757,7 +767,10 @@
           scene.add(bridge);
 
           /* --- fly-in choreography ---
-             A full minute, the way the Captain asked for it. Three legs:
+             A full minute, the way the Captain asked for it — 69 seconds
+             in total, over his 1-minute minimum (Dec 2, 2026). Three legs,
+             timed by the constants below (EXT_DUR + CROSS_DUR + INT_DUR
+             = 40 + 5 + 24 = 69 s):
                1. Exterior (40s): a long approach out of the stars, then a slow
                   sweep around the ship — stern, port beam, bow — rising over
                   the saucer to the bridge dome.
@@ -768,6 +781,13 @@
                   stations, past the animatron at the tactical rail, by the
                   command chairs, forward between conn and ops to the
                   viewscreen — then a settle back into the Overview.
+             The flight LANDS when the phase becomes "On the bridge —
+             Deck 1". That landing is not just a status line: it is the
+             trigger that reveals the Bridge room (see revealBridgeRoom()
+             below and the onPhase callback in initBridge3D). The room
+             stays hidden for the whole 69 seconds and opens the moment
+             the flight lands, so the Captain arrives on the bridge and
+             THEN finds the menu, the crew and the Drive Index waiting.
              Status lines narrate each leg through opts.onPhase. Reduced motion
              skips the whole flight and lands on the Overview at once. */
           var views = {
@@ -786,6 +806,12 @@
           fadePlane.renderOrder = 999;
           camera.add(fadePlane);
 
+          /* The three leg lengths, in seconds. 40 + 5 + 24 = 69 seconds
+             of flight — over Robert's 1-minute minimum (Dec 2, 2026).
+             Change a leg here and the total changes with it; the copy in
+             index.html ("The fly-in takes a full minute") and the
+             "Bridge after the fly-in" comment there describe this same
+             69-second flight, so update all three places together. */
           var EXT_DUR = 40, CROSS_DUR = 5, INT_DUR = 24;
           var extCurve = new THREE.CatmullRomCurve3([
             new THREE.Vector3(95, 40, 150),
@@ -975,6 +1001,92 @@
         var activeView = "";
         var viewButtons = {};
 
+        /* ==================================================================
+           THE BRIDGE ROOM APPEARS AFTER THE FLY-IN (Robert, Dec 8, 2026)
+           ==================================================================
+           WHAT THIS IS
+           ------------
+           The Bridge room — the Bridge menu, the ship-status chips, the
+           bridge crew roster, the Drive Index, and the Back to Home /
+           Listen buttons — lives inside <div id="bridgeRoom" hidden> in
+           index.html. It starts HIDDEN and is revealed only once the
+           Captain is actually "on the bridge". This function is the
+           single switch that opens it. There is no function that closes
+           it: the room is never re-hidden, by design.
+
+           THE THREE REVEAL TRIGGERS (any one of them opens the room)
+           -----------------------------------------------------------
+           1. LANDING — the fly-in finishes. The onPhase callback in
+              initBridge3D (below) calls revealBridgeRoom() the moment
+              the flight's phase becomes "On the bridge — Deck 1", after
+              the full 69 seconds (40 exterior + 5 crossing + 24
+              interior). This is the normal path.
+           2. SKIP — the "Skip the fly-in — go to the Bridge" button in
+              index.html calls window.revealBridgeRoom() from its inline
+              onclick, so the Captain can step onto the Bridge early
+              instead of waiting out the full minute. That is why the
+              function is exposed on window below: the button in the
+              markup needs a global to call. The button sits OUTSIDE
+              #bridgeRoom in the markup — a button inside the hidden room
+              would be hidden too.
+           3. REDUCED MOTION — when the visitor's system asks for reduced
+              motion (prefers-reduced-motion: reduce), initBridge3D
+              skips the whole flight and calls revealBridgeRoom() at
+              once, with the status set straight to "On the bridge —
+              Deck 1". Nobody is made to wait out a flight they asked
+              not to see.
+
+           WHY THE ROOM STAYS REVEALED
+           ----------------------------
+           The flag bridgeRoomRevealed is the whole mechanism. The first
+           call sets it to true and opens the room; every later call
+           returns at once on the "if (bridgeRoomRevealed) return" guard.
+           So replaying the fly-in with the "Fly in again" button (which
+           calls handle.flyIn() and ends at "On the bridge — Deck 1"
+           again) does NOT hide the room and does NOT replay the reveal
+           animation — once the Captain is on the bridge, he stays on
+           the bridge. The flag is deliberately never reset anywhere in
+           this file.
+
+           WHAT THE REVEAL DOES, STEP BY STEP
+           -----------------------------------
+           * room.hidden = false — removes the "hidden" attribute from
+             #bridgeRoom, so the room joins the page. (The CSS rule
+             #bridgeRoom[hidden] { display: none; } in index.html is
+             what kept it out until now.)
+           * room.classList.add("bridge-room-revealed") — adds the class
+             that plays the bridgeRoomIn animation in index.html: a 0.6 s
+             ease-out fade-and-rise (opacity 0 -> 1, translateY 14px ->
+             0), so the room arrives gently instead of snapping in.
+           * skip.hidden = true — hides the Skip button (#bridgeSkipBtn).
+             It has done its job; leaving it visible after the reveal
+             would offer the Captain a door he has already walked
+             through.
+           Both getElementById lookups are guarded ("if (room)" /
+           "if (skip)"): if the markup ever changes and an element is
+           missing, the reveal degrades quietly instead of throwing.
+           The matching story lives in the "Bridge after the fly-in"
+           comment in index.html — update both together if this
+           behaviour ever changes.
+           ================================================================== */
+        var bridgeRoomRevealed = false;
+        function revealBridgeRoom() {
+          if (bridgeRoomRevealed) return;
+          bridgeRoomRevealed = true;
+          var room = document.getElementById("bridgeRoom");
+          if (room) {
+            room.hidden = false;
+            room.classList.add("bridge-room-revealed");
+          }
+          var skip = document.getElementById("bridgeSkipBtn");
+          if (skip) skip.hidden = true;
+        }
+        /* Exposed on window so the Skip button's inline onclick in
+           index.html can call it (window.revealBridgeRoom). Nothing
+           else in this file calls it through window; the onPhase
+           callback and the reduced-motion path below call it directly. */
+        window.revealBridgeRoom = revealBridgeRoom;
+
         function setActiveView(name) {
           activeView = name;
           Object.keys(viewButtons).forEach(function (k) {
@@ -1018,7 +1130,16 @@
               onPhase: function (p) {
                 statusEl.textContent = p;
                 flying = p !== "On the bridge — Deck 1";
-                if (p === "On the bridge — Deck 1") setActiveView("Overview");
+                /* LANDING = REVEAL. When the flight's phase becomes
+                   "On the bridge — Deck 1" (after the full 69 seconds),
+                   the Captain has arrived — so the Overview viewpoint is
+                   selected AND the Bridge room is revealed, in that
+                   order: first setActiveView("Overview"), then
+                   revealBridgeRoom(). revealBridgeRoom() is guarded by
+                   its flag, so a replayed fly-in landing here again
+                   does nothing. Any other phase only updates the status
+                   line and the flying flag; the room stays hidden. */
+                if (p === "On the bridge — Deck 1") { setActiveView("Overview"); revealBridgeRoom(); }
               }
             });
             Object.keys(handle.views).forEach(function (name) {
@@ -1049,10 +1170,20 @@
               });
               viewsEl.appendChild(flyBtn);
             }
+            /* REDUCED MOTION — no flight at all. The visitor asked not
+               to see motion, so the whole 69-second fly-in is skipped
+               and the Captain lands on the bridge at once: the Overview
+               viewpoint is selected, the status reads "On the bridge —
+               Deck 1" exactly as it would after a landing, flying is
+               false (the orbit controls are live immediately), and
+               revealBridgeRoom() opens the Bridge room right away.
+               This is the third reveal trigger (landing and Skip are
+               the other two — see the revealBridgeRoom() comment). */
             if (reduced) {
               setActiveView("Overview");
               statusEl.textContent = "On the bridge — Deck 1";
               flying = false;
+              revealBridgeRoom();
             }
 
             controls = new MiniOrbitControls(handle.camera, renderer.domElement);

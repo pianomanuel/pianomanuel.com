@@ -1,4 +1,11 @@
 <!doctype html>
+<!--
+  USS-NIMITZ-FURY — public site · v16.0
+  Home, Bridge, and Listen on one static page: the 3D Bridge fly-in
+  (flyin.js), the Listen player (tracks.js), and Talk to Eve (eve.js).
+  Public build, Dec 15, 2026: public content only — the crew decks sit
+  behind the crew door and are not part of this tree.
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -281,85 +288,6 @@
         width: 100%;
         border-radius: 12px;
       }
-      /* Painted viewport when the ship's private photo store is closed to this browser. */
-      .viewport-scene { display: none; }
-      .viewport-frame.has-missing img { display: none; }
-      .viewport-frame.has-missing .viewport-scene {
-        display: block;
-        position: relative;
-        height: min(46vw, 320px);
-        min-height: 200px;
-        border-radius: 12px;
-        overflow: hidden;
-      }
-      .scene-home {
-        background:
-          radial-gradient(ellipse 40% 28% at 72% 38%, rgba(227, 185, 62, 0.55), transparent 70%),
-          radial-gradient(ellipse 55% 40% at 28% 62%, rgba(95, 212, 196, 0.28), transparent 72%),
-          radial-gradient(ellipse 80% 50% at 50% 100%, rgba(227, 185, 62, 0.18), transparent 60%),
-          linear-gradient(180deg, #070914 0%, #12182c 48%, #1a140c 100%);
-      }
-      .scene-home::before {
-        content: "";
-        position: absolute;
-        left: 46%;
-        bottom: 18%;
-        width: 54px;
-        height: 120px;
-        border-radius: 40px 40px 8px 8px;
-        background: linear-gradient(180deg, #1c1812 0%, #0a0908 100%);
-        box-shadow: -18px 28px 0 -8px #14110c, 22px 36px 0 -16px #14110c;
-      }
-      .scene-bridge {
-        background:
-          linear-gradient(90deg, transparent 0 18%, rgba(125, 184, 232, 0.35) 18.4%, transparent 19%),
-          linear-gradient(90deg, transparent 0 81%, rgba(227, 185, 62, 0.4) 81.4%, transparent 82%),
-          linear-gradient(180deg, #0a0c14 0%, #16141f 55%, #0c0a10 100%);
-        perspective: 400px;
-      }
-      .scene-bridge::before {
-        content: "";
-        position: absolute;
-        left: 50%;
-        bottom: 0;
-        width: 70%;
-        height: 42%;
-        transform: translateX(-50%) perspective(280px) rotateX(58deg);
-        background:
-          repeating-linear-gradient(90deg, transparent 0 46px, rgba(95, 212, 196, 0.35) 46px 48px),
-          linear-gradient(180deg, rgba(227, 185, 62, 0.05), rgba(227, 185, 62, 0.2));
-        transform-origin: center bottom;
-      }
-      .scene-listen {
-        background:
-          radial-gradient(ellipse 55% 42% at 68% 26%, rgba(125, 184, 232, 0.42), transparent 68%),
-          radial-gradient(ellipse 36% 30% at 22% 48%, rgba(227, 185, 62, 0.22), transparent 72%),
-          linear-gradient(180deg, #0c1018 0%, #14111a 58%, #1c160e 100%);
-      }
-      .scene-listen::before {
-        content: "";
-        position: absolute;
-        left: 10%;
-        right: 10%;
-        bottom: 14%;
-        height: 28%;
-        border-radius: 8px 8px 4px 4px;
-        background:
-          linear-gradient(#f6f1e4 0 0) 4% 18% / 7% 46% no-repeat,
-          linear-gradient(#1a140c 0 0) 12% 18% / 3% 28% no-repeat,
-          linear-gradient(#f6f1e4 0 0) 16% 18% / 7% 46% no-repeat,
-          linear-gradient(#1a140c 0 0) 24% 18% / 3% 28% no-repeat,
-          linear-gradient(#f6f1e4 0 0) 28% 18% / 7% 46% no-repeat,
-          linear-gradient(#f6f1e4 0 0) 36% 18% / 7% 46% no-repeat,
-          linear-gradient(#1a140c 0 0) 44% 18% / 3% 28% no-repeat,
-          linear-gradient(#f6f1e4 0 0) 48% 18% / 7% 46% no-repeat,
-          linear-gradient(#f6f1e4 0 0) 56% 18% / 7% 46% no-repeat,
-          linear-gradient(#1a140c 0 0) 64% 18% / 3% 28% no-repeat,
-          linear-gradient(#f6f1e4 0 0) 68% 18% / 7% 46% no-repeat,
-          linear-gradient(#f6f1e4 0 0) 76% 18% / 7% 46% no-repeat,
-          linear-gradient(180deg, #3a3122 0%, #16120c 42%, #0c0a08 100%);
-        box-shadow: inset 0 1px 0 rgba(242, 214, 126, 0.35);
-      }
       .viewport-frame::after {
         content: "";
         position: absolute;
@@ -385,7 +313,7 @@
           0 0 16px rgba(227, 185, 62, 0.12),
           inset 0 1px 0 rgba(242, 214, 126, 0.3);
       }
-      /* ---------- Bridge: the 3D fly-in viewport (ported from the dev server) ---------- */
+      /* ---------- Bridge: the 3D fly-in viewport ---------- */
       .bridge3d-title {
         font-family: Marcellus, Georgia, serif;
         font-weight: 400;
@@ -436,6 +364,109 @@
       .bridge3d-views button:hover { border-color: var(--gold); color: var(--gold); }
       .bridge3d-views button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
       .bridge3d-hint { margin: 0.7rem 0 2.2rem; font-size: 0.88rem; color: var(--muted); }
+      /* ==================================================================
+         BRIDGE AFTER THE FLY-IN (Dec 8, 2026 — Robert's order)
+         ==================================================================
+         THE ORDER OF EVENTS ON THE BRIDGE PAGE
+         -------------------------------------
+         The Captain arrives on the Bridge page and the fly-in plays FIRST.
+         The Bridge room itself — the Bridge menu, the ship-status chips,
+         the bridge crew roster, the Drive Index, and the Back to Home /
+         Listen buttons — stays HIDDEN while the flight plays, and is
+         revealed only once the Captain is actually "on the bridge".
+         The room lives inside one wrapper, <div id="bridgeRoom" hidden>,
+         so hiding and revealing it is a single switch, not a dozen.
+
+         THE FLY-IN IS 69 SECONDS (over Robert's 1-minute minimum, Dec 2)
+         ------------------------------------------------------------------
+         The flight in flyin.js is three legs, timed in code as
+         EXT_DUR = 40, CROSS_DUR = 5, INT_DUR = 24 — 40 + 5 + 24 = 69 s:
+           1. Exterior, 40 s — a long approach out of the stars, then a
+              slow sweep around the ship (stern, port beam, bow), rising
+              over the saucer to the bridge dome.
+           2. Crossing, 5 s — the camera sinks to the dome light and the
+              view fades through the dome into Deck 1 under a black fade
+              carried on the camera itself.
+           3. Interior, 24 s — a glide across the bridge: in over the aft
+              stations, past the animatron at the tactical rail, by the
+              command chairs, forward between conn and ops to the
+              viewscreen, then a settle back into the Overview.
+         The flight lands when the status line reads
+         "On the bridge — Deck 1". That landing moment is the reveal
+         trigger: flyin.js calls revealBridgeRoom() from its onPhase
+         callback at exactly that phase (see flyin.js).
+
+         THE THREE REVEAL TRIGGERS (any one of them opens the room)
+         -----------------------------------------------------------
+         1. LANDING — the fly-in finishes and the phase becomes
+            "On the bridge — Deck 1" (the normal path; ~69 s in).
+         2. SKIP — the "Skip the fly-in — go to the Bridge" button
+            (.bridge-skip-btn, just above #bridgeRoom in the markup)
+            calls window.revealBridgeRoom() directly, so the Captain can
+            step onto the Bridge early instead of waiting out the full
+            minute. The button hides itself once the room is open (see
+            revealBridgeRoom() in flyin.js), because it has done its job.
+         3. REDUCED MOTION — when the visitor's system asks for reduced
+            motion (prefers-reduced-motion: reduce), the whole flight is
+            skipped and the room is revealed at once, with the status set
+            straight to "On the bridge — Deck 1" (see initBridge3D in
+            flyin.js). Nobody is made to wait out a flight they asked
+            not to see.
+
+         WHY THE ROOM STAYS REVEALED
+         ----------------------------
+         revealBridgeRoom() is guarded by a flag (bridgeRoomRevealed in
+         flyin.js): the first call opens the room and sets the flag, and
+         every later call returns at once. So replaying the fly-in with
+         the "Fly in again" button does NOT hide the room again — once
+         the Captain is on the bridge, he stays on the bridge. The room
+         is never re-hidden by any path in this file or in flyin.js.
+
+         THE RULES BELOW
+         ---------------
+         #bridgeRoom[hidden] { display: none; } — the [hidden] attribute
+         in the markup keeps the room out of the page until the reveal.
+         (The attribute alone would hide it, but an explicit display:none
+         rule makes the intent unmistakable and beats any display rule
+         the wrapper might otherwise inherit.)
+         #bridgeRoom.bridge-room-revealed — the class revealBridgeRoom()
+         adds when it opens the room; it plays bridgeRoomIn, a 0.6 s
+         ease-out fade-and-rise (opacity 0 -> 1, translateY 14px -> 0),
+         so the room arrives gently instead of snapping in.
+         .bridge-skip-btn — the Skip button itself. It is styled as a
+         slanted panel at the same 14px angle as the menu (see the
+         "Slanted menu" comment), transparent with a gold-dim border and
+         gold-soft uppercase lettering, so it reads as part of the same
+         black-and-gold Bridge furniture and not as a stray control.
+         .bridge-skip-btn[hidden] { display: none; } — the rule that
+         hides the Skip button after the reveal (revealBridgeRoom()
+         sets skip.hidden = true).
+         ================================================================== */
+      #bridgeRoom[hidden] { display: none; }
+      #bridgeRoom.bridge-room-revealed { animation: bridgeRoomIn 0.6s ease-out both; }
+      @keyframes bridgeRoomIn {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .bridge-skip-btn {
+        appearance: none;
+        background: transparent;
+        border: 1px solid var(--gold-dim);
+        color: var(--gold-soft);
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        font-size: 0.84rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        min-height: 48px;
+        padding: 0.65rem 1.35rem;
+        cursor: pointer;
+        border-radius: 0;
+        clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+        margin: 0 0 2.2rem;
+      }
+      .bridge-skip-btn:hover { color: var(--gold-bright); border-color: var(--gold); }
+      .bridge-skip-btn[hidden] { display: none; }
       /* Player transport — the play key is the biggest, warmest button on the ship */
       .transport-3d {
         background: radial-gradient(circle at 35% 26%, #ffe89a 0%, var(--gold-bright) 42%, var(--gold) 68%, #a87f24 100%);
@@ -493,18 +524,34 @@
         box-shadow: inset 4px 0 0 var(--gold), inset 0 0 26px rgba(227, 185, 62, 0.08);
       }
       .navtab-3d {
-        border-radius: 999px;
-        transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.16s var(--ease-press);
+        /* Main-nav tab — the class the page-switching JS toggles.
+           The tab's SHAPE (the slant) does not live here: it lives on
+           "nav.main button" below (clip-path), because that rule is the
+           one that owns the tab's geometry. The old pill radius
+           (border-radius: 999px) is retired — the slanted parallelogram
+           replaces it, so the radius is 0 here. This class is kept for
+           the JS class toggle (.navtab-3d-on) and for the press
+           transition: the tab shrinks to 0.96 for 0.05 s when pressed
+           (see .navtab-3d:active), so a tap feels like a physical key. */
+        border-radius: 0;
+        transition: color 0.18s ease, background 0.18s ease, filter 0.18s ease, transform 0.16s var(--ease-press);
       }
       .navtab-3d:active { transform: scale(0.96); transition-duration: 0.05s; }
       .navtab-3d-on {
+        /* ACTIVE TAB — belt and braces, not the source of truth.
+           The active tab's gold background AND its dark label live in
+           "nav.main button[aria-current=\"page\"]" below (higher
+           specificity, so background and label cannot split — see the
+           BLANK-BUTTON FIX in the "Slanted menu" comment). This class
+           repeats the SAME gold gradient and the SAME dark text
+           (#241a02) so the tab still reads as gold even if aria-current
+           is ever out of step with the class (for example if a script
+           toggles the class without updating the attribute). If the two
+           ever disagree, the aria-current rule wins — it is declared
+           later and has the higher specificity — and the tab is still
+           gold with dark text. Never change one without the other. */
         background: linear-gradient(180deg, #ffd964 0%, var(--gold) 55%, #c1922c 100%);
         color: #241a02;
-        box-shadow:
-          0 6px 16px rgba(0, 0, 0, 0.5),
-          0 2px 0 #7a5f1a,
-          0 0 22px rgba(227, 185, 62, 0.35),
-          inset 0 1px 0 rgba(255, 255, 255, 0.6);
       }
       .ship-name-3d {
         text-shadow:
@@ -539,21 +586,6 @@
         .btn-3d-gold:hover, .btn-3d-ghost:hover, .tile-3d:hover, .transport-3d:hover, .transport-ghost-3d:hover { transform: none; }
       }
 
-      /* ---------- NSFW notice (TTS Room secret steps only) ---------- */
-      .nsfw-note {
-        background: #160b09;
-        border: 1px solid var(--danger);
-        border-radius: 8px;
-        color: #f0d9d4;
-        text-align: center;
-        padding: 0.6rem 0.8rem;
-        margin: 0 0 1.1rem;
-        font-family: "Helvetica Neue", Arial, sans-serif;
-        font-size: 0.78rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-      .nsfw-note strong { color: #ff8a7a; font-weight: 700; }
 
       /* ---------- Header / nav ---------- */
       header.site {
@@ -583,10 +615,123 @@
         gap: 0.45rem;
         flex-wrap: wrap;
       }
+      /* ==================================================================
+         SLANTED MENU (Dec 8, 2026 — Robert's direction, Dec 5)
+         ==================================================================
+         WHAT IT IS
+         ----------
+         "The menu slants and embeds into the Bridge." Every main-nav tab
+         (Home, Bridge, Listen) is a SLANTED PANEL — a
+         parallelogram, not a pill and not a rectangle. The tabs all
+         lean at the SAME angle, so the whole row reads as one angled beam
+         slotting into the Bridge, instead of four separate buttons
+         floating on the page. The look is black-and-gold throughout:
+         inactive tabs are a dark violet-black gradient with muted gold
+         lettering; the active tab is solid gold with dark text.
+
+         THE ANGLE — 14px, in clip-path
+         -------------------------------
+         The slant is a clip-path polygon on "nav.main button":
+           clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+         Read the four corners in order: the top edge starts 14px in from
+         the left, runs to the full width at the top-right; the bottom
+         edge runs from full width minus 14px back to the left edge. The
+         left and right edges are therefore both sheared by 14px, in the
+         same direction — a parallelogram leaning to the right. The number
+         14px is the angle: bigger would lean harder, smaller would be
+         barely visible. The Bridge-menu tiles below use the SAME 14px
+         polygon, and the Skip button too, so every slanted panel on the
+         ship leans by exactly the same amount. The beam under the nav
+         (.nav-beam) uses a slightly wider 18px shear because it is a
+         thin 3px strip — the extra shear keeps its angle visible at
+         that height.
+
+         WHY THE LABELS STAY HORIZONTAL AND READABLE
+         --------------------------------------------
+         clip-path only clips the SHAPE of the element — it cuts the
+         background and the border into a parallelogram, but it does NOT
+         transform the text inside. The label ("HOME", "BRIDGE", ...) is
+         laid out exactly as it would be in a rectangle: horizontal,
+         upright, centered, letter-spaced 0.16em, uppercase. Nothing
+         about the label is skewed, rotated, or sheared. That is the
+         whole point of doing the slant with clip-path instead of with
+         transform: skew() would have leaned the letters too and made
+         them hard to read. A reader who has never seen this code should
+         remember: clip-path = shape only, text untouched.
+
+         SHADOWS — drop-shadow, not box-shadow
+         ---------------------------------------
+         A box-shadow is drawn around the element's BORDER BOX — the
+         rectangle — and clip-path would cut the shadow off with the
+         corners, leaving a square shadow behind a slanted panel. So
+         box-shadow is set to none here and the shadow lives in
+         filter: drop-shadow(...), which follows the CLIPPED shape: the
+         shadow hugs the parallelogram. Inactive tabs get a soft black
+         drop-shadow (0 5px 8px rgba(0,0,0,0.45)); the active tab gets a
+         gold one (0 6px 14px rgba(227,185,62,0.35)) so it glows against
+         the dark page. Hover lifts the tab 1px and lightens its
+         gradient; the active tab's gold survives hover because the
+         aria-current rule below is declared AFTER the hover rule and
+         has equal-or-higher specificity, so it wins when both apply.
+
+         ------------------------------------------------------------------
+         BLANK-BUTTON FIX (Dec 8, 2026) — READ THIS BEFORE TOUCHING THESE
+         RULES. The active tab used to look BLANK: a dark rectangle with
+         no visible label, as if the button had no text at all.
+         ------------------------------------------------------------------
+         THE SYMPTOM
+         -----------
+         On load, the tab before Bridge — Home, the active tab — showed
+         no label. The text was there in the markup; it was simply
+         unreadable: dark text on a dark background.
+
+         THE CAUSE — A SPECIFICITY SPLIT
+         --------------------------------
+         The active tab's TWO visuals came from TWO different rules with
+         DIFFERENT specificities, and the cascade gave each visual to a
+         different rule:
+           * The dark label colour, #241a02, came from
+             nav.main button[aria-current="page"] — specificity (0,2,2):
+             one class (.main) + one attribute ([aria-current]) + two
+             elements (nav, button).
+           * The gold background came from .navtab-3d-on — specificity
+             (0,1,0): a single class.
+           * But the INACTIVE background came from nav.main button —
+             specificity (0,1,2): one class (.main) + two elements
+             (nav, button).
+         (0,1,2) beats (0,1,0) — the element selectors in "nav.main
+         button" outrank the lone class in ".navtab-3d-on" — so the
+         inactive dark gradient WON the background, while the
+         high-specificity aria-current rule still WON the text colour.
+         Result: dark text #241a02 on the dark inactive gradient. A
+         blank button. The bug only showed on the ACTIVE tab, because
+         only the active tab carries aria-current="page" — and on load
+         that tab is Home, the tab before Bridge.
+
+         THE FIX — BACKGROUND AND LABEL IN ONE RULE
+         -------------------------------------------
+         The gold background AND the dark label now live together in the
+         SAME rule, "nav.main button[aria-current=\"page\"]", at
+         specificity (0,2,2) — higher than both "nav.main button"
+         (0,1,2) and ".navtab-3d-on" (0,1,0). One rule, one
+         specificity, both visuals: they can never split into an
+         unreadable pair again, because no lower-specificity rule can
+         take one half of the pair away from the other. The
+         .navtab-3d-on class still repeats the same gold and the same
+         dark text (see its comment above) as a safety net, but the
+         aria-current rule is the source of truth — if the two ever
+         disagree, aria-current wins.
+         RULE FOR FUTURE EDITS: never set an active tab's background in
+         one rule and its text colour in another. If a new state needs a
+         new look, put background AND colour in the same rule, at a
+         specificity at or above (0,2,2). The Bridge-menu tiles below
+         follow the same rule (see the comment on
+         .bridge-menu [aria-current="page"]).
+         ================================================================== */
       nav.main button {
         appearance: none;
         background: linear-gradient(180deg, #262136, #14111d);
-        border: 1px solid var(--line);
+        border: none;
         color: var(--muted);
         font-family: "Helvetica Neue", Arial, sans-serif;
         font-size: 0.84rem;
@@ -596,12 +741,39 @@
         min-height: 48px;
         padding: 0.65rem 1.35rem;
         cursor: pointer;
-        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(242, 214, 126, 0.14);
+        border-radius: 0;
+        clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+        box-shadow: none;
+        filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.45));
       }
-      nav.main button:hover { color: var(--gold-bright); border-color: var(--gold-dim); transform: translateY(-1px); }
+      nav.main button:hover { color: var(--gold-bright); background: linear-gradient(180deg, #322b48, #1a1626); transform: translateY(-1px); }
       nav.main button[aria-current="page"] {
+        background: linear-gradient(180deg, #ffd964 0%, var(--gold) 55%, #c1922c 100%);
         color: #241a02;
-        border-color: #96762a;
+        filter: drop-shadow(0 6px 14px rgba(227, 185, 62, 0.35));
+      }
+      /* THE SLANTED BEAM — the menu's angle carried down into the page.
+         ---------------------------------------------------------------
+         A 3px gold strip sitting under the main nav (see the
+         <div class="nav-beam"> in the header markup). It is the visual
+         proof that the menu is EMBEDDED into the Bridge rather than
+         floating above it: the beam takes the same slant as the tabs and
+         extends it downward, so the eye reads nav + beam + page as one
+         continuous angled structure. The gradient fades to transparent
+         at both ends (transparent -> gold -> gold-bright centre -> gold
+         -> transparent) so the beam glows in the middle and dissolves at
+         the edges instead of ending in a hard line. Its clip-path uses
+         an 18px shear — slightly wider than the tabs' 14px — because a
+         3px-tall strip needs a bigger shear for the angle to read at
+         all. max-width 420px keeps it shorter than the nav row, centred
+         under it. aria-hidden="true" in the markup: it is pure
+         decoration, not content, so screen readers skip it. */
+      .nav-beam {
+        height: 3px;
+        margin: 0.9rem auto 0;
+        max-width: 420px;
+        background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-bright) 50%, var(--gold) 70%, transparent);
+        clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
       }
       nav.main button:focus-visible, .btn:focus-visible, .track:focus-visible,
       .ctl:focus-visible, .clear-btn:focus-visible {
@@ -902,7 +1074,7 @@
         display: flex; align-items: center; justify-content: center;
         min-height: 62px;
         padding: 0.75rem 0.5rem;
-        border: 1px solid var(--gold-dim);
+        border: none;
         color: var(--gold-soft);
         font-family: "Helvetica Neue", Arial, sans-serif;
         font-size: 0.82rem;
@@ -913,9 +1085,53 @@
         text-align: center;
         cursor: pointer;
         user-select: none;
+        /* ================================================================
+           BRIDGE-MENU TILES — slanted like the main menu (Dec 8, 2026)
+           ================================================================
+           The seven Bridge-menu tiles (Home, Bridge, Listen,
+           Ship's Log, Crew, Drive Index, Login — see the
+           <nav class="bridge-menu"> inside #bridgeRoom) are slanted
+           panels at the SAME 14px angle as the main-nav tabs, so the
+           Bridge menu reads as embedded into the Bridge room itself:
+           the menu you meet after the fly-in leans exactly like the
+           menu that brought you here. Same rules as the main nav:
+             * clip-path polygon(14px 0, 100% 0, calc(100% - 14px) 100%,
+               0 100%) clips the tile SHAPE only — the label stays
+               horizontal, upright and readable (see the "Slanted menu"
+               comment: clip-path = shape only, text untouched).
+             * border-radius is 0 — the old pill/rounded tile is gone.
+             * box-shadow is none (clip-path would cut it off); the
+               shadow lives in filter: drop-shadow, which follows the
+               clipped parallelogram (0 8px 14px rgba(0,0,0,0.55)).
+           The tiles are links (<a>) and buttons (<button>) alike, so
+           both selectors are styled together; the .ext span is the
+           small "external" tag on tiles that leave the ship. */
+        border-radius: 0;
+        clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+        box-shadow: none;
+        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
       }
-      .bridge-menu a:hover, .bridge-menu button:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
-      .bridge-menu [aria-current="page"] { border-color: var(--gold-bright); color: var(--gold-bright); }
+      .bridge-menu a:hover, .bridge-menu button:hover { color: var(--gold-bright); }
+      .bridge-menu [aria-current="page"] {
+        /* ACTIVE TILE — same lesson as the main nav's blank-button fix
+           (see the "Slanted menu" comment): the active tile's background
+           AND its label live in THIS ONE rule, so they can never split
+           into an unreadable pair. Specificity (0,2,0) — one class
+           (.bridge-menu) + one attribute ([aria-current]) — which beats
+           the base tile rule ".bridge-menu a, .bridge-menu button"
+           (0,1,1), so the active tile always wins its own look. Unlike
+           the main nav, the active tile here is NOT gold-on-dark: it is
+           a deep dark-gold gradient (#4a3a14 -> #241c0c) with bright
+           gold text (var(--gold-bright)), because the Bridge menu sits
+           inside the Bridge room and a second solid-gold panel would
+           fight the room's own gold; instead the active tile glows with
+           a second drop-shadow (0 0 16px rgba(227,185,62,0.32)) on top
+           of its regular shadow. The tile marked aria-current="page"
+           in the markup is Bridge — the room you are standing in. */
+        background: linear-gradient(180deg, #4a3a14 0%, #241c0c 100%);
+        color: var(--gold-bright);
+        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 16px rgba(227, 185, 62, 0.32));
+      }
       .bridge-menu a:focus-visible, .bridge-menu button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
       .bridge-menu .ext { font-size: 0.62rem; letter-spacing: 0.06em; color: var(--muted); margin-left: 0.35rem; text-transform: none; }
 
@@ -1196,81 +1412,6 @@
       .track.current .t { color: var(--gold-bright); }
       .track.current .num { color: var(--gold-bright); }
 
-      /* ---------- Stories: library ---------- */
-      .story-counts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.8rem; }
-      .story-tools { padding: 1.2rem 1.4rem; margin-bottom: 1.6rem; }
-      .story-tools h3 {
-        margin: 0 0 0.2rem;
-        font-family: Marcellus, Georgia, serif;
-        font-size: 1.3rem;
-        font-weight: 400;
-        color: var(--gold-bright);
-        letter-spacing: 0.04em;
-      }
-      .story-tools .hint { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; }
-      .story-tools label {
-        display: block;
-        font-family: "Helvetica Neue", Arial, sans-serif;
-        font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
-        color: var(--muted); margin: 0 0 0.35rem;
-      }
-      .story-tools input, .story-tools select {
-        width: 100%;
-        background: var(--black); color: var(--text);
-        border: 1px solid var(--line);
-        padding: 0.75rem 0.8rem; font-size: 1rem;
-        font-family: "Helvetica Neue", Arial, sans-serif;
-      }
-      .story-tools select { cursor: pointer; }
-      .story-tools input:focus-visible, .story-tools select:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
-      .story-state { padding: 1.2rem 1.4rem; margin-bottom: 1.6rem; }
-      .story-state p { margin: 0; color: var(--gold-soft); }
-      .story-state[hidden] { display: none; }
-      .story-list { display: grid; gap: 0.9rem; margin: 0 0 1.4rem; }
-      @media (min-width: 720px) {
-        .story-list { grid-template-columns: 1fr 1fr; }
-      }
-      .story-card {
-        padding: 1.15rem 1.25rem; display: flex; flex-direction: column; gap: 0.55rem;
-        transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out), border-color 0.18s ease;
-      }
-      .story-card:hover {
-        transform: translateY(-3px);
-        border-color: var(--gold-dim);
-        box-shadow:
-          0 28px 50px rgba(0, 0, 0, 0.62),
-          0 8px 18px rgba(0, 0, 0, 0.5),
-          0 0 22px rgba(227, 185, 62, 0.1),
-          inset 0 1px 0 rgba(242, 214, 126, 0.24),
-          inset 0 -18px 32px rgba(0, 0, 0, 0.34);
-      }
-      .story-card .s-id {
-        font-family: "Helvetica Neue", Arial, sans-serif;
-        font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-dim);
-      }
-      .story-card h3 { margin: 0; font-size: 1.05rem; font-weight: 400; color: var(--gold-soft); line-height: 1.35; }
-      .story-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-      .badge {
-        display: inline-flex; align-items: center; gap: 0.4rem;
-        border: 1px solid var(--line); border-radius: 999px;
-        color: var(--muted); padding: 0.14rem 0.55rem;
-        font-family: "Helvetica Neue", Arial, sans-serif;
-        font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
-      }
-      .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-dim); flex: none; }
-      .badge.st-done .dot { background: #7dc95f; box-shadow: 0 0 6px 1px rgba(125, 201, 95, 0.5); }
-      .badge.st-prog .dot { background: var(--gold); box-shadow: 0 0 6px 1px rgba(212, 175, 55, 0.45); }
-      .badge.st-draft .dot { background: #ff8a7a; }
-      .badge.src { color: var(--gold-soft); border-color: var(--gold-dim); }
-      .story-desc { margin: 0; font-size: 0.94rem; overflow-wrap: break-word; }
-      .story-desc.empty { color: var(--muted); font-style: italic; }
-      .story-foot {
-        margin-top: auto; padding-top: 0.2rem;
-        color: var(--muted); font-size: 0.8rem;
-        font-family: "Helvetica Neue", Arial, sans-serif;
-      }
-      .more-row { text-align: center; margin: 0.2rem 0 1.8rem; }
-      .more-row[hidden] { display: none; }
 
       footer.site {
         border-top: 1px solid var(--line);
@@ -1286,12 +1427,28 @@
     <header class="site">
       <h1 class="ship-name ship-name-3d">USS-Nimitz-Fury</h1>
       <p class="ship-sub">Mind is the starship. We navigate life one memory at a time.</p>
+      <!-- ================================================================
+           MAIN NAV — the slanted menu (Dec 8, 2026; Robert, Dec 5).
+           Three tabs — Home, Bridge, Listen — each a slanted
+           parallelogram panel at one shared 14px angle (see the
+           "Slanted menu" comment in the <style> above). The tab for the
+           page you are on carries aria-current="page" AND the
+           .navtab-3d-on class: aria-current is what the CSS reads (its
+           rule sets the gold background AND the dark label together, so
+           they can never split — the blank-button fix), and
+           .navtab-3d-on is the class the page-switching JS toggles.
+           Keep the two in step: whichever button has aria-current must
+           also have .navtab-3d-on, and no other button may have either.
+           On load that button is Home. The .nav-beam div under the nav
+           is the slanted gold beam that embeds the menu into the Bridge
+           (pure decoration, aria-hidden="true").
+           ================================================================ -->
       <nav class="main" aria-label="Site pages">
         <button type="button" data-page="home" aria-current="page" class="navtab-3d navtab-3d-on">Home</button>
         <button type="button" data-page="bridge" class="navtab-3d">Bridge</button>
         <button type="button" data-page="listen" class="navtab-3d">Listen</button>
-        <button type="button" data-page="stories" class="navtab-3d">Stories</button>
       </nav>
+      <div class="nav-beam" aria-hidden="true"></div>
     </header>
 
     <main>
@@ -1301,8 +1458,7 @@
         <div class="rule"></div>
 
         <figure class="viewport-frame">
-          <img src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/home-viewport.jpg" alt="The Captain standing on the bridge before the main viewport, arms crossed, a nebula spread across the stars beyond the glass and the gold-lit consoles curving around him" />
-          <div class="viewport-scene scene-home" aria-hidden="true"></div>
+          <img src="images/home-viewport.jpg" alt="The Captain standing on the bridge before the main viewport, arms crossed, a nebula spread across the stars beyond the glass and the gold-lit consoles curving around him" />
           <figcaption>The Captain on the bridge · Main viewport</figcaption>
         </figure>
 
@@ -1314,15 +1470,15 @@
           <span>The Mission</span>
         </blockquote>
 
-        <p>Start on the Bridge to see the ship's status and meet the crew, go to Listen for the ship's recordings — the audiobooks, The Surrender Hours, and Floor 13, twenty-five tracks in all, played only when you press play — or browse the Stories library, all 1,793 stories on record.</p>
+        <p>Start on the Bridge to see the ship's status and meet the crew, or go to Listen for the ship's audiobooks — fifteen tracks in all, narrated by Eve and played only when you press play.</p>
 
         <section class="ship-log panel-3d" id="ship-log" aria-label="Ship's Log" style="scroll-margin-top:1rem;">
           <h3>Ship's Log — Stardate 146026.11.17</h3>
           <div class="counselor-row">
             <span class="person-photo" data-person-photo="jim" aria-hidden="true"></span>
             <div class="counselor-body">
-              <p class="counselor">Ship's Counselor: Jim Radant.</p>
-              <p>This week, the course is set on bringing the ship's three homes under one command, the full record of the voyage is staged for the one and only top repository, and the three sprints — Top, Logic, and Frontal Lobe — close Sunday, November 22. The Captain met with the Ship's Counselor this morning.</p>
+              <p class="counselor">Ship's Counselor: a listening ear and a steady word.</p>
+              <p>The course is set, the crew is at their stations, and the ship holds steady — one memory, one relationship, one day at a time.</p>
             </div>
           </div>
         </section>
@@ -1330,7 +1486,7 @@
         <section class="eve-panel panel-3d" id="evePanel" data-state="idle" aria-labelledby="eve-title">
           <div class="eve-head">
             <div class="eve-avatar-wrap">
-              <img class="portrait-3d" src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/eve-portrait.jpg" alt="Eve, the ship's First Officer, in her black-and-gold uniform in the engineering bay" />
+              <img class="portrait-3d" src="images/eve-portrait.jpg" alt="Eve, the ship's First Officer, in her black-and-gold uniform in the engineering bay" />
             </div>
             <div>
               <h3 id="eve-title">Talk to Eve</h3>
@@ -1343,7 +1499,7 @@
             <div class="eve-log" id="eveLog" aria-live="polite">
               <div class="eve-msg from-eve">
                 <span class="who">Eve · First Officer</span>
-                <p>Welcome to the bridge, Captain. Tap the phone button below and talk to me — I'll listen, and I'll answer you out loud, right here on this device. You can ask me about the ship, the crew, and the stories, or tell me where to go: “Take me to Listen,” “Open the stories,” or “Play Floor 13.”</p>
+                <p>Welcome to the bridge, Captain. Tap the phone button below and talk to me — I'll listen, and I'll answer you out loud, right here on this device. You can ask me about the ship and the crew, or tell me where to go: “Take me to Listen” or “Play the prologue.”</p>
               </div>
             </div>
           </div>
@@ -1363,9 +1519,9 @@
           <div class="eve-chips" aria-label="Things you can say to Eve">
             <button class="chip chip-3d" type="button" data-eve-say="What is our mission?">“What is our mission?”</button>
             <button class="chip chip-3d" type="button" data-eve-say="Take me to Listen">“Take me to Listen”</button>
-            <button class="chip chip-3d" type="button" data-eve-say="How many stories are there?">“How many stories?”</button>
+            <button class="chip chip-3d" type="button" data-eve-say="How many tracks are there?">“How many tracks?”</button>
             <button class="chip chip-3d" type="button" data-eve-say="Tell me about the crew">“Tell me about the crew”</button>
-            <button class="chip chip-3d" type="button" data-eve-say="Play Floor 13">“Play Floor 13”</button>
+            <button class="chip chip-3d" type="button" data-eve-say="Play the prologue">“Play the prologue”</button>
           </div>
 
           <div style="text-align:center;">
@@ -1379,7 +1535,6 @@
 
         <div class="btn-row">
           <button class="btn btn-3d-gold" type="button" data-goto="bridge">Go to the Bridge</button>
-          <button class="btn ghost btn-3d-ghost" type="button" data-goto="stories">Stories</button>
           <button class="btn ghost btn-3d-ghost" type="button" data-goto="listen">Listen</button>
         </div>
       </section>
@@ -1390,22 +1545,9 @@
         <div class="rule"></div>
 
         <figure class="viewport-frame">
-          <img src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/bridge-viewport.jpg" alt="The Captain walking the ship's corridor toward the camera, crew at his back, blue-white light strips running along the deck and bulkheads" />
-          <div class="viewport-scene scene-bridge" aria-hidden="true"></div>
+          <img src="images/bridge-viewport.jpg" alt="The Captain walking the ship's corridor toward the camera, crew at his back, blue-white light strips running along the deck and bulkheads" />
           <figcaption>The Captain on the move · Main corridor</figcaption>
         </figure>
-
-        <nav class="bridge-menu" aria-label="Bridge menu">
-          <button type="button" data-goto="home" class="tile-3d">Home</button>
-          <button type="button" data-goto="bridge" aria-current="page" class="tile-3d tile-3d-on">Bridge</button>
-          <button type="button" data-goto="listen" class="tile-3d">Listen</button>
-          <button type="button" data-goto="stories" class="tile-3d">Stories</button>
-          <button type="button" data-open-login data-door="tts" class="tile-3d">TTS Room</button>
-          <button type="button" data-goto="home" data-scroll-after="ship-log" class="tile-3d">Ship's Log</button>
-          <button type="button" data-scroll-to="bridge-crew" class="tile-3d">Crew</button>
-          <button type="button" data-scroll-to="drive-index" class="tile-3d">Drive Index</button>
-          <button type="button" data-open-login class="tile-3d">Door</button>
-        </nav>
 
         <h3 class="bridge3d-title" id="bridge3d-title">The Bridge in 3D — Deck 1</h3>
         <p>You come in the way a captain should: from the stars. The fly-in takes a full minute — a long approach, a slow sweep around the ship, a pass through the bridge dome, and then a glide across Deck 1 itself, past the tactical rail and the command chairs to the main viewscreen. Three people are on this bridge: the Captain, Eve, and the third person — the animatron, standing her watch at the tactical rail.</p>
@@ -1415,6 +1557,53 @@
         <p class="bridge3d-status" role="status" id="bridge3dStatus">Standing by — the fly-in begins when the Bridge opens</p>
         <div class="bridge3d-views" role="group" aria-label="The Bridge in 3D — viewpoints" id="bridge3dViews"></div>
         <p class="bridge3d-hint">The fly-in takes a full minute — sit back and watch her come in. Once you're on the bridge, drag inside the view to look around; pinch or scroll to move closer. The viewpoint buttons take you to each station.</p>
+
+        <!-- The Skip button — "Skip the fly-in — go to the Bridge".
+             It calls window.revealBridgeRoom() (defined in flyin.js) so
+             the Captain can step onto the Bridge early instead of
+             waiting out the full 69-second fly-in. It sits OUTSIDE
+             #bridgeRoom on purpose: the room is hidden until the reveal,
+             and a button inside it would be hidden too. Once the room is
+             revealed, revealBridgeRoom() hides this button (it has done
+             its job). If flyin.js has not loaded, the onclick guard
+             ("if (window.revealBridgeRoom)") makes the button a harmless
+             no-op instead of an error. -->
+
+        <button class="bridge-skip-btn" type="button" id="bridgeSkipBtn" onclick="if (window.revealBridgeRoom) window.revealBridgeRoom();">Skip the fly-in — go to the Bridge</button>
+
+        <!-- ================================================================
+             THE BRIDGE ROOM — appears AFTER the fly-in (Dec 8, 2026)
+             ================================================================
+             This wrapper holds everything the Captain finds once he is
+             ON the bridge: the Bridge menu (7 tiles: Home, Bridge,
+             Listen, Ship's Log, Crew, Drive Index, Login), the
+             ship-status chips (Warp Drive, Shields, Life
+             Support, Scans), the bridge crew roster, the Drive Index,
+             and the Back to Home / Listen buttons at the foot.
+             It starts with the "hidden" attribute — the whole room is
+             out of the page while the 69-second fly-in plays — and it is
+             revealed by revealBridgeRoom() in flyin.js at one of three
+             moments: the fly-in lands ("On the bridge — Deck 1"), the
+             Skip button above is tapped, or reduced motion is on (the
+             room opens at once). Once revealed it stays revealed:
+             replaying the fly-in does not hide it again. The class
+             "bridge-room-revealed" (added by revealBridgeRoom()) plays
+             a 0.6 s fade-and-rise so the room arrives gently. See the
+             long "Bridge after the fly-in" comment in the <style> above
+             and the revealBridgeRoom() comment in flyin.js — all three
+             tell the same story, and all three must be updated together
+             if this behaviour ever changes.
+             ================================================================ -->
+        <div id="bridgeRoom" hidden>
+        <nav class="bridge-menu" aria-label="Bridge menu">
+          <button type="button" data-goto="home" class="tile-3d">Home</button>
+          <button type="button" data-goto="bridge" aria-current="page" class="tile-3d tile-3d-on">Bridge</button>
+          <button type="button" data-goto="listen" class="tile-3d">Listen</button>
+          <button type="button" data-goto="home" data-scroll-after="ship-log" class="tile-3d">Ship's Log</button>
+          <button type="button" data-scroll-to="bridge-crew" class="tile-3d">Crew</button>
+          <button type="button" data-scroll-to="drive-index" class="tile-3d">Drive Index</button>
+          <button type="button" data-open-login class="tile-3d">Login</button>
+        </nav>
 
         <p class="now-label" style="margin-bottom:0.7rem;">Ship status</p>
         <div class="chips" role="list" aria-label="Ship status">
@@ -1431,13 +1620,13 @@
         <ul class="crew panel-list panel-3d" id="crewList"></ul>
         <noscript>
           <ul class="crew panel-list panel-3d">
-            <li><img class="thumb portrait-3d" src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/home-viewport.jpg" alt="Portrait of J. Robert Manuel, the Captain, on the bridge" /><span><span class="role">Captain</span><span class="name">J. Robert Manuel</span><span class="note">Commanding officer, 60 — “just a piano player.” He holds the keys to the ship; nothing deploys without his word.</span></span></li>
-            <li><img class="thumb portrait-3d" src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/crew-eve.jpg" alt="Portrait of Eve, First Officer, in her black-and-gold uniform" /><span><span class="role">First Officer</span><span class="name">Eve</span><span class="note">First Officer and companion, 50 — runs the ship day to day and keeps the record, one memory at a time.</span></span></li>
-            <li><img class="thumb portrait-3d" src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/crew-uhura.jpg" alt="Painted portrait of Uhura, Communications Officer, at her console" /><span><span class="role">Communications</span><span class="name">Uhura</span><span class="note">Every channel, every hailing frequency — messages sent, received, and never lost.</span></span></li>
-            <li><img class="thumb portrait-3d" src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/crew-data.jpg" alt="Painted portrait of Data, Science Officer, at the science station" /><span><span class="role">Science</span><span class="name">Data</span><span class="note">Facts checked, records kept straight, and the archive in perfect order.</span></span></li>
-            <li><img class="thumb portrait-3d" src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/crew-scotty.jpg" alt="Painted portrait of Scotty, Chief Engineer, in the engineering bay" /><span><span class="role">Engineering</span><span class="name">Scotty</span><span class="note">Keeps the warp core humming and the ship's systems running, whatever it takes.</span></span></li>
-            <li><img class="thumb portrait-3d" src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/crew-navigator.jpg" alt="Painted portrait of the Navigator at the helm, nebula beyond the viewport" /><span><span class="role">Helm</span><span class="name">Navigator</span><span class="note">Plots the course and holds it steady, star by star.</span></span></li>
-            <li><span class="thumb-wrap"><span class="thumb-monogram portrait-3d" role="img" aria-label="Monogram portrait of Jim Radant, Ship's Counselor">JR</span></span><span><span class="role">Ship's Counselor</span><span class="name">Jim Radant</span><span class="note">The Captain's counselor — a listening ear and a steady word, every week.</span></span></li>
+            <li><img class="thumb portrait-3d" src="images/home-viewport.jpg" alt="Portrait of J. Robert Manuel, the Captain, on the bridge" /><span><span class="role">Captain</span><span class="name">J. Robert Manuel</span><span class="note">Commanding officer, 60 — “just a piano player.” He holds the keys to the ship; nothing deploys without his word.</span></span></li>
+            <li><img class="thumb portrait-3d" src="images/crew-eve.jpg" alt="Portrait of Eve, First Officer, in her black-and-gold uniform" /><span><span class="role">First Officer</span><span class="name">Eve</span><span class="note">First Officer and companion, 50 — runs the ship day to day and keeps the record, one memory at a time.</span></span></li>
+            <li><img class="thumb portrait-3d" src="images/crew-uhura.jpg" alt="Painted portrait of Uhura, Communications Officer, at her console" /><span><span class="role">Communications</span><span class="name">Uhura</span><span class="note">Every channel, every hailing frequency — messages sent, received, and never lost.</span></span></li>
+            <li><img class="thumb portrait-3d" src="images/crew-data.jpg" alt="Painted portrait of Data, Science Officer, at the science station" /><span><span class="role">Science</span><span class="name">Data</span><span class="note">Facts checked, records kept straight, and the archive in perfect order.</span></span></li>
+            <li><img class="thumb portrait-3d" src="images/crew-scotty.jpg" alt="Painted portrait of Scotty, Chief Engineer, in the engineering bay" /><span><span class="role">Engineering</span><span class="name">Scotty</span><span class="note">Keeps the warp core humming and the ship's systems running, whatever it takes.</span></span></li>
+            <li><img class="thumb portrait-3d" src="images/crew-navigator.jpg" alt="Painted portrait of the Navigator at the helm, nebula beyond the viewport" /><span><span class="role">Helm</span><span class="name">Navigator</span><span class="note">Plots the course and holds it steady, star by star.</span></span></li>
+            <li><span class="thumb-wrap"><span class="thumb-monogram portrait-3d" role="img" aria-label="Monogram portrait of the Ship's Counselor">SC</span></span><span><span class="role">Ship's Counselor</span><span class="name">Ship's Counselor</span><span class="note">The Captain's counselor — a listening ear and a steady word.</span></span></li>
           </ul>
         </noscript>
 
@@ -1446,11 +1635,7 @@
         <ul class="drive-list panel-list panel-3d">
           <li>
             <span class="cat">Audiobooks</span>
-            <span class="what"><button type="button" data-goto="listen" style="appearance:none;background:none;border:none;padding:0;cursor:pointer;color:var(--gold-soft);font:inherit;text-decoration:underline;">USS-NIMITZ-FURY Audiobooks</button><span class="note">Every TTS recording — the 15 audiobook tracks, The Surrender Hours, and Floor 13 — on the Listen page.</span></span>
-          </li>
-          <li>
-            <span class="cat">Stories</span>
-            <span class="what"><button type="button" data-goto="stories" style="appearance:none;background:none;border:none;padding:0;cursor:pointer;color:var(--gold-soft);font:inherit;text-decoration:underline;">Stories Library</button><span class="note">All 1,793 stories on record — the Jira PMC board, the conversation stories 400–1000, and the Captain's-calls drafts — searchable on the Stories page. Stories read aloud live in the TTS Room, on the Bridge menu.</span></span>
+            <span class="what"><button type="button" data-goto="listen" style="appearance:none;background:none;border:none;padding:0;cursor:pointer;color:var(--gold-soft);font:inherit;text-decoration:underline;">USS-NIMITZ-FURY Audiobooks</button><span class="note">The fifteen USS-NIMITZ-FURY audiobook tracks, narrated by Eve — on the Listen page.</span></span>
           </li>
           <li>
             <span class="cat">Records</span>
@@ -1466,17 +1651,17 @@
           <button class="btn ghost btn-3d-ghost" type="button" data-goto="home">Back to Home</button>
           <button class="btn btn-3d-gold" type="button" data-goto="listen">Listen</button>
         </div>
+        </div><!-- /#bridgeRoom — the Bridge room, revealed after the fly-in -->
       </section>
 
       <!-- ================= PAGE 3 · LISTEN ================= -->
       <section class="page" id="page-listen" aria-labelledby="listen-title">
         <h2 class="page-title" id="listen-title">Listen</h2>
         <div class="rule"></div>
-        <p>Every TTS recording on the ship, narrated by Eve — the fifteen USS-NIMITZ-FURY audiobook tracks, The Surrender Hours, and Floor 13: twenty-five tracks, about five hours and fifty minutes in all. Nothing plays on its own: tap any track to hear it, pause whenever you like, tap the progress bar to jump ahead or back, and step forward or back a track at a time.</p>
+        <p>The USS-NIMITZ-FURY audiobooks, narrated by Eve — fifteen tracks, about four hours and twenty minutes in all. Nothing plays on its own: tap any track to hear it, pause whenever you like, tap the progress bar to jump ahead or back, and step forward or back a track at a time.</p>
 
         <figure class="viewport-frame">
-          <img src="https://pianomanuel.atlassian.net/wiki/download/attachments/17465428/listen-viewport.jpg" alt="The Captain at the grand piano in the ship's rest lounge, sheet music on the stand, a nebula glowing through the wide viewport behind him" />
-          <div class="viewport-scene scene-listen" aria-hidden="true"></div>
+          <img src="images/listen-viewport.jpg" alt="The Captain at the grand piano in the ship's rest lounge, sheet music on the stand, a nebula glowing through the wide viewport behind him" />
           <figcaption>The Captain at the piano · Rest lounge</figcaption>
         </figure>
 
@@ -1484,15 +1669,13 @@
           <h3 id="track-search-title">Find a track</h3>
           <p class="hint">Search the track index by title, and narrow it by group, narrator, and length. Tap a matching track below and it plays, same as tapping its row.</p>
           <label for="trackSearchInput">Search by title</label>
-          <input class="input-3d" id="trackSearchInput" type="search" placeholder="Try “night watch”, “letters”, “threshold”…" />
+          <input class="input-3d" id="trackSearchInput" type="search" placeholder="Try “prologue”, “letters”, “warp”…" />
           <div class="filter-grid">
             <div>
               <label for="trackGroupFilter">Group</label>
               <select class="input-3d" id="trackGroupFilter">
                 <option value="all">All groups</option>
                 <option value="USS-NIMITZ-FURY Audiobooks">USS-NIMITZ-FURY Audiobooks</option>
-                <option value="The Surrender Hours">The Surrender Hours</option>
-                <option value="Floor 13">Floor 13</option>
               </select>
             </div>
             <div>
@@ -1561,142 +1744,28 @@
         </div>
       </section>
 
-      <!-- ================= PAGE 4 · STORIES ================= -->
-      <section class="page" id="page-stories" aria-labelledby="stories-title">
-        <h2 class="page-title" id="stories-title">Stories</h2>
-        <div class="rule"></div>
-        <p class="lede">The ship's full story library — every story on record, in one place.</p>
-        <p>1,793 stories in all: 1,153 from the Jira PMC board, 601 conversation stories numbered 400 to 1000, and 39 Captain's-calls drafts that live outside Jira. Search by ID, title, or words in the story, and narrow the list by type, status, and source.</p>
-
-        <div class="story-counts" role="list" aria-label="Library totals">
-          <span class="chip chip-3d" role="listitem">1,793 stories</span>
-          <span class="chip chip-3d" role="listitem">1,153 · Jira PMC</span>
-          <span class="chip chip-3d" role="listitem">601 · Conversation 400–1000</span>
-          <span class="chip chip-3d" role="listitem">39 · Captain's-calls drafts</span>
-        </div>
-
-        <section class="story-tools panel-3d" aria-labelledby="story-tools-title">
-          <h3 id="story-tools-title">Find a story</h3>
-          <p class="hint">Search the whole library at once — ID, title, description, epic, and labels all count. Filters narrow the search further.</p>
-          <label for="storySearchInput">Search stories</label>
-          <input class="input-3d" id="storySearchInput" type="search" placeholder="Try “memory”, “PMC-42”, “surrender”…" />
-          <div class="filter-grid">
-            <div>
-              <label for="storyTypeFilter">Type</label>
-              <select class="input-3d" id="storyTypeFilter">
-                <option value="all">All types</option>
-              </select>
-            </div>
-            <div>
-              <label for="storyStatusFilter">Status</label>
-              <select class="input-3d" id="storyStatusFilter">
-                <option value="all">All statuses</option>
-                <option value="todo">To Do</option>
-                <option value="inprogress">In Progress</option>
-                <option value="done">Done</option>
-                <option value="draft">Draft — not in Jira</option>
-              </select>
-            </div>
-            <div>
-              <label for="storySourceFilter">Source</label>
-              <select class="input-3d" id="storySourceFilter">
-                <option value="all">All sources</option>
-                <option value="jira-pmc">Jira · PMC</option>
-                <option value="conversation">Conversation</option>
-                <option value="captains-draft">Captain's-calls drafts</option>
-              </select>
-            </div>
-          </div>
-          <div class="search-status" id="storyFilterStatus" hidden>
-            <p role="status" id="storyFilterStatusText"></p>
-            <button class="clear-btn" type="button" id="clearStoryFilters">Clear search &amp; filters</button>
-          </div>
-        </section>
-
-        <div class="story-state panel-3d" id="storyState" role="status">
-          <p id="storyStateText">Loading the library…</p>
-        </div>
-
-        <div class="story-list" id="storyList"></div>
-
-        <div class="more-row" id="storyMoreRow" hidden>
-          <button class="btn ghost btn-3d-ghost" type="button" id="storyMoreBtn">Show more stories</button>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn ghost btn-3d-ghost" type="button" data-goto="home">Back to Home</button>
-          <button class="btn ghost btn-3d-ghost" type="button" data-goto="listen">Listen</button>
-        </div>
-      </section>
     </main>
 
-    <!-- ================= DOOR LOGIN ================= -->
+    <!-- ================= CREW DOOR =================
+         Public placeholder for the crew door: verified sign-in and age
+         confirmation happen on the live ship. Nothing beyond this door
+         is part of the public tree. -->
     <div class="login-overlay" id="loginOverlay" hidden>
       <div class="login-panel panel-3d" role="dialog" aria-modal="true" aria-labelledby="login-title">
-        <h2 id="login-title">Door</h2>
-
+        <h2 id="login-title">Crew Door</h2>
         <div class="login-step" id="stepChoose">
-          <p class="door-note">Two doors, one ship. This page does not check your email or code against an account. The bridge and Eve are already open from the menu.</p>
-          <label id="doorLabel">Choose your door</label>
-          <div class="door-choices" role="group" aria-labelledby="doorLabel">
-            <button type="button" id="doorShip" aria-pressed="true" class="tile-3d">Ship door</button>
-            <button type="button" id="doorTts" aria-pressed="false" class="tile-3d">TTS Room door</button>
-          </div>
-          <p class="door-hint" id="doorHint">The bridge and Eve are already open from the menu. The email and code on this page are not checked.</p>
+          <p class="door-note">Crew only beyond this door. Sign in with your verified account — age and identity are confirmed on the live ship before the door opens.</p>
           <form id="loginForm" novalidate>
             <label for="loginEmail">Email</label>
-            <input class="input-3d" id="loginEmail" name="email" type="email" autocomplete="off" placeholder="you@example.com" />
-            <label for="loginCode">Captain's code</label>
-            <input class="input-3d" id="loginCode" name="code" type="password" autocomplete="off" placeholder="Your code" />
+            <input class="input-3d" id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@example.com" />
+            <label for="loginCode">Crew code</label>
+            <input class="input-3d" id="loginCode" name="code" type="password" autocomplete="current-password" placeholder="Your crew code" />
             <div class="login-actions">
-              <button class="btn btn-3d-gold" type="submit">Continue</button>
+              <button class="btn btn-3d-gold" type="submit">Sign in</button>
               <button class="btn ghost btn-3d-ghost" type="button" data-close-login>Cancel</button>
             </div>
             <p class="login-msg" id="loginMsg" role="status" aria-live="polite"></p>
           </form>
-        </div>
-
-        <div class="login-step" id="stepEnroll" hidden>
-          <p class="nsfw-note" role="note"><strong>NSFW · 18+</strong> &nbsp;Adults only — the room beyond this door contains mature content. If you are under 18, back out now.</p>
-          <p class="door-note">This page does not check an account, and the word you type is not saved. It only has to be one word, 4 to 8 letters. The room page is what opens a locked entry, with its own passcode.</p>
-          <form id="enrollForm" novalidate>
-            <label for="passcodeSet">Word for this step</label>
-            <input class="input-3d" id="passcodeSet" type="password" autocomplete="off" placeholder="One word, 4–8 letters" />
-            <label for="passcodeConfirm">Type that word again</label>
-            <input class="input-3d" id="passcodeConfirm" type="password" autocomplete="off" placeholder="The same word again" />
-            <div class="login-actions">
-              <button class="btn btn-3d-gold" type="submit">Continue</button>
-              <button class="btn ghost btn-3d-ghost" type="button" data-back-login>Back</button>
-              <button class="btn ghost btn-3d-ghost" type="button" data-close-login>Cancel</button>
-            </div>
-            <p class="login-msg" id="enrollMsg" role="status" aria-live="polite"></p>
-            <p class="login-error" id="enrollError" role="alert"></p>
-          </form>
-        </div>
-
-        <div class="login-step" id="stepPasscode" hidden>
-          <p class="nsfw-note" role="note"><strong>NSFW · 18+</strong> &nbsp;Adults only — the room beyond this door contains mature content. If you are under 18, back out now.</p>
-          <p class="door-note">This page does not check an account. The word is accepted when it is one word of 4 to 8 letters. It is not compared with a saved secret. The room page opens a locked entry with its own passcode.</p>
-          <form id="passcodeForm" novalidate>
-            <label for="passcodeEntry">Word for this step</label>
-            <input class="input-3d" id="passcodeEntry" type="password" autocomplete="off" placeholder="One word, 4–8 letters" />
-            <div class="login-actions">
-              <button class="btn btn-3d-gold" type="submit">Continue</button>
-              <button class="btn ghost btn-3d-ghost" type="button" data-back-login>Back</button>
-              <button class="btn ghost btn-3d-ghost" type="button" data-close-login>Cancel</button>
-            </div>
-            <p class="login-msg" id="passcodeMsg" role="status" aria-live="polite"></p>
-            <p class="login-error" id="passcodeError" role="alert"></p>
-          </form>
-        </div>
-
-        <div class="login-step" id="stepOpen" hidden>
-          <p class="nsfw-note" role="note"><strong>NSFW · 18+</strong> &nbsp;Adults only — the room beyond this door contains mature content. If you are under 18, back out now.</p>
-          <p class="door-note">This dialog did not check an account or a saved passcode. The TTS Room is the next page, and that page asks for its passcode before it opens a locked entry.</p>
-          <div class="login-actions">
-            <a class="btn btn-3d-gold" href="tts-room/index.html">Enter the TTS Room</a>
-            <button class="btn ghost btn-3d-ghost" type="button" data-close-login>Close</button>
-          </div>
         </div>
       </div>
     </div>
@@ -1708,7 +1777,6 @@
 
     <script src="tracks.js"></script>
 
-    <script src="stories.js"></script>
 
     <script src="eve.js"></script>
     <script src="three.js"></script>
