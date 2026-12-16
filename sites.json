@@ -1,0 +1,15 @@
+{
+  "top": "pianomanuel.com",
+  "trunk_branch": "USS-NIMITZ-FURY",
+  "dev_branch": "dev-v16-public-2026-12-15",
+  "pattern": "site/<slug>",
+  "sites": [
+    {
+      "slug": "template",
+      "name": "Starter Template",
+      "branch": "site/template",
+      "url": "sites/template/",
+      "status": "template"
+    }
+  ]
+}
