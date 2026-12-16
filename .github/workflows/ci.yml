@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [USS-NIMITZ-FURY]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Site checks and Jira link
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate site files
+        run: |
+          test -f index.html
+          test -f CNAME
+          test -f .github/scripts/jira-link.py
+          python -m py_compile .github/scripts/jira-link.py
+
+      - name: Link Jira issues (USS)
+        if: always()
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL || 'https://pianomanuel.atlassian.net' }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+        run: python .github/scripts/jira-link.py
