@@ -13,18 +13,19 @@ function overlay(){
    +'<h2 style="color:#c9a227;margin-top:0">🔒 Locked — 18+ Only</h2>'
    +'<p>Listen / TTS audio is adults-only and passcode-locked by the Captain.</p>'
    +'<label style="display:block;margin:1rem 0"><input type="checkbox" id="hlAge"> I affirm I am 18 or older</label>'
-   +'<input type="password" id="hlPass" placeholder="Captain passcode" autocomplete="off" style="width:100%;padding:.7rem;background:#111;color:#f5e6c4;border:1px solid #c9a227;box-sizing:border-box">'
+   +'<input type="password" id="hlPass" placeholder="Captain passcode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;padding:.7rem;background:#111;color:#f5e6c4;border:1px solid #c9a227;box-sizing:border-box">'
    +'<p id="hlMsg" style="min-height:1.2em"></p>'
    +'<button id="hlGo" style="background:#c9a227;color:#000;border:0;padding:.8rem 2rem;cursor:pointer;font-weight:bold">Unlock</button> '
    +'<button id="hlBack" style="background:none;color:#c9a227;border:1px solid #c9a227;padding:.8rem 1.4rem;cursor:pointer">Back</button></div>';
   document.body.appendChild(d);
   document.querySelectorAll("audio").forEach(function(a){a.pause();a.removeAttribute("src");a.load&&a.load();});
   document.getElementById("hlBack").onclick=function(){d.remove();location.hash="";};
+  document.getElementById("hlPass").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("hlGo").click();});
   document.getElementById("hlGo").onclick=async function(){
     var msg=document.getElementById("hlMsg");
     if(!document.getElementById("hlAge").checked){msg.textContent="18+ affirmation required.";return;}
     if(!PASSCODE_SHA256){msg.textContent="Locked.";return;}
-    var v=document.getElementById("hlPass").value;
+    var v=document.getElementById("hlPass").value.trim();
     var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));
     var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
     if(hex===PASSCODE_SHA256){unlocked=true;d.remove();sessionStorage.setItem("hlUnlocked","1");}
