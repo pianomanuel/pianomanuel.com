@@ -23,7 +23,7 @@ function overlay(){
   document.getElementById("hlGo").onclick=async function(){
     var msg=document.getElementById("hlMsg");
     if(!document.getElementById("hlAge").checked){msg.textContent="18+ affirmation required.";return;}
-    if(!PASSCODE_SHA256){msg.textContent="Locked. Passcode set by Captain — not yet configured.";return;}
+    if(!PASSCODE_SHA256){msg.textContent="Locked.";return;}
     var v=document.getElementById("hlPass").value;
     var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));
     var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
