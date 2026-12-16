@@ -141,9 +141,27 @@
   .crew-said { color:var(--gold-soft); font-style:italic; font-size:.92rem; min-height:1.3em; margin:.35rem 0 0; }
   .crew-actions button { min-height:44px; padding:.5rem .95rem; }
   @media (prefers-reduced-motion: reduce) { .seat-pic.presence, .presence-orb { animation: none; } }
+
+  /* ---- Visually stunning pass (v16.2.0): starfield, nebula glow, glass ---- */
+  body { background: radial-gradient(1200px 700px at 75% -10%, rgba(227,185,62,.16), transparent 60%),
+    radial-gradient(900px 600px at 10% 20%, rgba(80,60,160,.18), transparent 60%),
+    radial-gradient(700px 500px at 90% 85%, rgba(30,90,120,.14), transparent 60%), var(--ink); }
+  #starfield { position: fixed; inset: 0; z-index: -1; opacity: .85; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); background: linear-gradient(92deg,#fff3cf,var(--gold) 55%,var(--gold-dim));
+    -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+  .seat, .card, .viewport-frame { background: linear-gradient(160deg, rgba(255,240,200,.06), rgba(20,17,12,.92));
+    backdrop-filter: blur(6px); box-shadow: 0 10px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(242,214,126,.14); }
+  .seat:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.55), 0 0 22px rgba(227,185,62,.18); }
+  .seat { transition: transform .35s, border-color .3s, box-shadow .3s; }
+  .seat-pic { border-radius: 50%; box-shadow: 0 0 0 2px rgba(227,185,62,.35), 0 0 26px rgba(227,185,62,.25); }
+  .seat-pic img { border-radius: 50%; }
+  .viewport-frame { box-shadow: 0 0 60px rgba(227,185,62,.16), 0 18px 50px rgba(0,0,0,.6); }
+  .chip { box-shadow: inset 0 1px 0 rgba(242,214,126,.16); }
+  nav.main a, nav.main span.here { box-shadow: 0 6px 18px rgba(0,0,0,.45); }
 </style>
 </head>
 <body>
+<canvas id="starfield" aria-hidden="true"></canvas>
 <div class="wrap">
 
 

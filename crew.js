@@ -95,8 +95,30 @@
       card.appendChild(row);
     });
   }
+
+  /* Starfield: slow drift, gold-white stars, reduced-motion respected. */
+  function starfield() {
+    var cv = document.getElementById("starfield");
+    if (!cv || !cv.getContext) { return; }
+    var ctx = cv.getContext("2d"), stars = [], W, H;
+    function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+    size(); addEventListener("resize", size);
+    for (var i = 0; i < 220; i++) stars.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .3, s: Math.random() * .02 + .004, tw: Math.random() * 6.28 });
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    (function frame(t) {
+      ctx.clearRect(0, 0, W, H);
+      stars.forEach(function (st) {
+        if (!still) { st.y += st.s / 100; if (st.y > 1) st.y = 0; }
+        var a = .45 + .55 * Math.abs(Math.sin(t / 900 + st.tw));
+        ctx.globalAlpha = a; ctx.fillStyle = st.r > 1.3 ? "#f2d67e" : "#fff6dd";
+        ctx.beginPath(); ctx.arc(st.x * W, st.y * H, st.r, 0, 6.29); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      if (!still) requestAnimationFrame(frame);
+    })(0);
+  }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { setTimeout(enhance, 0); });
-  } else { setTimeout(enhance, 0); }
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(enhance, 0); starfield(); });
+  } else { setTimeout(enhance, 0); starfield(); }
   if (typeof window !== "undefined") { window.ShipCrew = { CREW: CREW, enhance: enhance }; }
 })();
