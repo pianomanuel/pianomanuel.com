@@ -1080,6 +1080,9 @@
           }
           var skip = document.getElementById("bridgeSkipBtn");
           if (skip) skip.hidden = true;
+          /* v16.4.0 P1: landing connects to the Bridge — Eve Animate
+             greets here (eve-animate.js listens for this event). */
+          document.dispatchEvent(new CustomEvent("uss:bridge-landed"));
         }
         /* Exposed on window so the Skip button's inline onclick in
            index.html can call it (window.revealBridgeRoom). Nothing
