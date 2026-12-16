@@ -9,18 +9,18 @@
 (function () {
   "use strict";
   var CREW = {
-    eve:     { station: "Gmail & Calendar — comms", pitch: 1.02, rate: 0.94, line: "Welcome to the Bridge, Captain. I have the conn beside you. One memory, one relationship, one day at a time." },
-    mira:    { station: "AI models — search & charts", pitch: 1.08, rate: 0.98, line: "Mira at the chart table, Captain. Tell me what you are looking for and I will search the ship's record." },
-    jordana: { station: "Jira — orders & tickets", pitch: 0.98, rate: 0.96, line: "Jordana at my station, Captain. Ready when you are." },
-    sera:    { station: "Confluence — ship record", pitch: 1.12, rate: 0.92, line: "Sera Quinn here, Captain. The deck is quiet and I am listening." },
-    talla:   { station: "GitHub — shipyard & publish", pitch: 0.94, rate: 1.0,  line: "Talla reporting, Captain. Standing by at my station." },
-    willa:   { station: "Google Drive & Docs — archive", pitch: 1.06, rate: 0.9,  line: "Willa here, Captain. Take your time. I am not going anywhere." },
-    deanna:  { station: "Voice — speaks & listens", pitch: 1.0,  rate: 0.9,  line: "Deanna on the Bridge, Captain. I can sense you have something on your mind." },
-    beverly: { station: "Spotify — music & wellbeing", pitch: 0.96, rate: 0.95, line: "Beverly here, Captain. All stations report well. How are you feeling today?" },
-    aurelia: { station: "Cloudflare — DNS & course", pitch: 1.04, rate: 0.93, line: "Aurelia Voss, Navigator, Captain. Course plotted — tell me where your heart wants to go today." },
-    kaia:    { station: "Desktop Commander — the Mac & systems", pitch: 0.92, rate: 1.02, line: "Kaia Solenne, Chief Engineer. All systems green, Captain — I will keep her humming." },
-    noor:    { station: "Library — MemoryBox & archive", pitch: 1.0,  rate: 0.88, line: "Noor Amara, Archivist. Your memories are safe with me, Captain — ask and I will find them." },
-    celeste: { station: "Talk to Eve — listening & counsel", pitch: 1.1,  rate: 0.86, line: "Celeste Marlowe here, Captain. I am listening — take all the time you need." }
+    eve:     { project: "Product Manager Eve", projectUrl: "https://pianomanuel.atlassian.net/browse/USS-2737", station: "Gmail & Calendar — comms", pitch: 1.02, rate: 0.94, line: "Welcome to the Bridge, Captain. I have the conn beside you. One memory, one relationship, one day at a time." },
+    mira:    { project: "Lookback & Search", projectUrl: "lookback.html", station: "AI models — search & charts", pitch: 1.08, rate: 0.98, line: "Mira at the chart table, Captain. Tell me what you are looking for and I will search the ship's record." },
+    jordana: { project: "Jira USS", projectUrl: "https://pianomanuel.atlassian.net/browse/USS-2736", station: "Jira — orders & tickets", pitch: 0.98, rate: 0.96, line: "Jordana at my station, Captain. Ready when you are." },
+    sera:    { project: "Confluence USS", projectUrl: "https://pianomanuel.atlassian.net/wiki/spaces/USS", station: "Confluence — ship record", pitch: 1.12, rate: 0.92, line: "Sera Quinn here, Captain. The deck is quiet and I am listening." },
+    talla:   { project: "GitHub Projects", projectUrl: "projects.html", station: "GitHub — shipyard & publish", pitch: 0.94, rate: 1.0,  line: "Talla reporting, Captain. Standing by at my station." },
+    willa:   { project: "Sites", projectUrl: "sites.html", station: "Google Drive & Docs — archive", pitch: 1.06, rate: 0.9,  line: "Willa here, Captain. Take your time. I am not going anywhere." },
+    deanna:  { project: "Talk to Eve", projectUrl: "chat.html", station: "Voice — speaks & listens", pitch: 1.0,  rate: 0.9,  line: "Deanna on the Bridge, Captain. I can sense you have something on your mind." },
+    beverly: { project: "Bridge", projectUrl: "bridge.html", station: "Spotify — music & wellbeing", pitch: 0.96, rate: 0.95, line: "Beverly here, Captain. All stations report well. How are you feeling today?" },
+    aurelia: { project: "pianomanuel.com", projectUrl: "https://pianomanuel.com", station: "Cloudflare — DNS & course", pitch: 1.04, rate: 0.93, line: "Aurelia Voss, Navigator, Captain. Course plotted — tell me where your heart wants to go today." },
+    kaia:    { project: "GitHub Projects", projectUrl: "projects.html", station: "Desktop Commander — the Mac & systems", pitch: 0.92, rate: 1.02, line: "Kaia Solenne, Chief Engineer. All systems green, Captain — I will keep her humming." },
+    noor:    { project: "Lookback Archive", projectUrl: "lookback.html", station: "Library — MemoryBox & archive", pitch: 1.0,  rate: 0.88, line: "Noor Amara, Archivist. Your memories are safe with me, Captain — ask and I will find them." },
+    celeste: { project: "Talk to Eve", projectUrl: "chat.html", station: "Talk to Eve — listening & counsel", pitch: 1.1,  rate: 0.86, line: "Celeste Marlowe here, Captain. I am listening — take all the time you need." }
   };
   function placeholderLine(n) {
     return "Seat " + n + " is open, Captain. This chair is waiting for the character you name.";
@@ -101,6 +101,7 @@
       stationBtn.setAttribute("aria-label", name + " reports her connector station");
       stationBtn.addEventListener("click", function(){ var c=CREW[card.getAttribute("data-crew")]; say(card,name,c?("My station is "+c.station+". Connected and crewed, Captain."):"Station reporting, Captain."); });
       row.appendChild(talk); row.appendChild(hear); row.appendChild(stationBtn);
+      if (c0 && c0.projectUrl) { var pl=document.createElement("a"); pl.className="ghost crew-project"; pl.href=c0.projectUrl; pl.textContent="Project: "+c0.project; pl.setAttribute("aria-label", name + " project " + c0.project); row.appendChild(pl); }
       card.appendChild(row);
     });
   }
