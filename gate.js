@@ -2,7 +2,7 @@
    Captain passcode hash set Dec 15 2026; passcode value never in code/chat.
    No audio URLs ship in public pages. */
 (function(){"use strict";
-var PASSCODE_SHA256="03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"; /* Captain passcode SHA-256 set Dec 15 2026. Never the passcode itself. */
+var PASSCODE_SHA256="3ab8fa69d3458631d1a2727253a277c0145f8554e2d82082fa2b5972e9a15576"; /* Captain passcode SHA-256 set Dec 15 2026. Never the passcode itself. */
 var unlocked=false;
 function overlay(){
   if(document.getElementById("hardLock"))return;
