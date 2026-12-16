@@ -1,6 +1,6 @@
-/* crew.js — AI characters on the Bridge (USS-NIMITZ-FURY v16.2.0)
+/* crew.js — AI characters on the Bridge (USS-NIMITZ-FURY v16.3.0)
    Animated presence for the 12 seats: Eve, Mira, Jordana, Sera Quinn,
-   Talla, Willa, Deanna, Beverly, seats 9-12 placeholders.
+   Talla, Willa, Deanna, Beverly, Aurelia Voss, Kaia Solenne, Noor Amara, Celeste Marlowe.
    Talk = speechSynthesis, each character her own pace/pitch/line.
    Listen = SpeechRecognition where the browser offers it; otherwise
    the character answers in text and points to Talk to Eve chat.
@@ -16,7 +16,11 @@
     talla:   { pitch: 0.94, rate: 1.0,  line: "Talla reporting, Captain. Standing by at my station." },
     willa:   { pitch: 1.06, rate: 0.9,  line: "Willa here, Captain. Take your time. I am not going anywhere." },
     deanna:  { pitch: 1.0,  rate: 0.9,  line: "Deanna on the Bridge, Captain. I can sense you have something on your mind." },
-    beverly: { pitch: 0.96, rate: 0.95, line: "Beverly here, Captain. All stations report well. How are you feeling today?" }
+    beverly: { pitch: 0.96, rate: 0.95, line: "Beverly here, Captain. All stations report well. How are you feeling today?" },
+    aurelia: { pitch: 1.04, rate: 0.93, line: "Aurelia Voss, Navigator, Captain. Course plotted — tell me where your heart wants to go today." },
+    kaia:    { pitch: 0.92, rate: 1.02, line: "Kaia Solenne, Chief Engineer. All systems green, Captain — I will keep her humming." },
+    noor:    { pitch: 1.0,  rate: 0.88, line: "Noor Amara, Archivist. Your memories are safe with me, Captain — ask and I will find them." },
+    celeste: { pitch: 1.1,  rate: 0.86, line: "Celeste Marlowe here, Captain. I am listening — take all the time you need." }
   };
   function placeholderLine(n) {
     return "Seat " + n + " is open, Captain. This chair is waiting for the character you name.";
@@ -61,7 +65,7 @@
     document.querySelectorAll("#seatGrid .seat").forEach(function (card, i) {
       var nameEl = card.querySelector(".seat-name");
       var name = nameEl ? nameEl.textContent : "Seat " + (i + 1);
-      var ids = ["eve","mira","jordana","sera","talla","willa","deanna","beverly"];
+      var ids = ["eve","mira","jordana","sera","talla","willa","deanna","beverly","aurelia","kaia","noor","celeste"];
       card.setAttribute("data-crew", ids[i] || "seat-" + (i + 1));
       var pic = card.querySelector(".seat-pic");
       if (pic) {
@@ -73,7 +77,7 @@
       var status = document.createElement("span");
       status.className = "crew-status";
       status.innerHTML = "<span class='dot' aria-hidden='true'></span>" +
-        (i < 8 ? "AI character — present" : "Placeholder — awaiting the Captain's name");
+        "AI character — present";
       card.appendChild(status);
       var said = document.createElement("p");
       said.className = "crew-said"; said.setAttribute("aria-live", "polite");
