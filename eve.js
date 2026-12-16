@@ -23,6 +23,7 @@
       var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
       var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
       var eveInCall = false;
+      var eveCallGen = 0; /* Bugbot PR6 #5: stale turns after hangup */
       var eveListening = false;
       var eveSpeaking = false;
       var eveRec = null;
@@ -167,7 +168,7 @@
       }
 
       /* ----- Speaking ----- */
-      function eveSpeak(text, after) {
+      function eveSpeak(text, after, gen) {
         eveClearInterim();
         eveAddMsg("Eve · First Officer", text, "from-eve");
         if (!synth) {
@@ -186,6 +187,7 @@
         eveSetState("speaking", "Eve is speaking");
         eveCallLabel.textContent = "Eve is speaking…";
         u.onend = u.onerror = function () {
+          if (gen !== undefined && gen !== eveCallGen) return; /* call ended: no act/navigate */
           eveSpeaking = false;
           eveStopBtn.hidden = true;
           if (after) after();
@@ -269,13 +271,15 @@
         eveSetState("thinking", "Eve is thinking");
         eveCallLabel.textContent = "Eve is thinking…";
         var reply = eveBrain(text);
+        var gen = eveCallGen;
         setTimeout(function () {
+          if (gen !== eveCallGen || !eveInCall) return; /* hung up during delay */
           eveSpeak(reply.text, function () {
             if (reply.act) reply.act();
             if (reply.end) { eveEndCall(true); return; }
             if (eveInCall) { eveSetState("listening", "Listening"); eveListen(); }
             else { eveSetState("idle", "Off comms"); eveCallLabel.textContent = "Tap to talk to Eve"; }
-          });
+          }, gen);
         }, 320);
       }
 
@@ -291,6 +295,7 @@
         });
       }
       function eveEndCall(saidGoodbye) {
+        eveCallGen++;
         eveInCall = false;
         eveListening = false;
         if (eveRec) { try { eveRec.abort(); } catch (e) {} }
