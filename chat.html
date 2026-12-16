@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Talk to Eve — USS-NIMITZ-FURY</title>
+<style>
+  body { background:#0a0a0f; color:#e8e2d4; font-family:Georgia,serif; margin:0; }
+  .wrap { max-width:760px; margin:0 auto; padding:1.2rem; }
+  h1 { color:#d4af37; letter-spacing:.04em; }
+  nav a { color:#d4af37; margin-right:1rem; }
+  #chatLog { border:1px solid #3a3423; padding:1rem; min-height:300px; max-height:55vh; overflow:auto; background:#111118; }
+  .msg { margin:.6rem 0; white-space:pre-wrap; line-height:1.5; }
+  .msg.eve { color:#f0e6c8; } .msg.you { color:#9fd8cf; }
+  form { display:flex; gap:.5rem; margin-top:.8rem; }
+  input { flex:1; padding:.8rem; background:#111118; color:#e8e2d4; border:1px solid #3a3423; font-size:1rem; }
+  button { background:#d4af37; color:#0a0a0f; border:0; padding:.8rem 1.2rem; font-weight:bold; cursor:pointer; }
+  .track { display:block; width:100%; text-align:left; background:#111118; color:#e8e2d4; border:1px solid #3a3423; margin:.35rem 0; font-weight:normal; }
+  audio { width:100%; margin-top:1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">Home</a><a href="bridge.html">Bridge</a><a href="index.html">Listen</a></nav>
+  <h1>Talk to Eve</h1>
+  <p>Eve carries the ship's knowledge from the start. One tap from the Bridge, answers from the ship's own record, and Listen built in.</p>
+  <div id="chatLog" role="log" aria-live="polite"></div>
+  <form id="chatForm">
+    <input id="chatInput" type="text" placeholder="Ask Eve about the ship..." aria-label="Ask Eve" autocomplete="off" />
+    <button type="submit">Send</button>
+  </form>
+  <h2>Listen</h2>
+  <p id="nowPlaying">Fifteen audiobooks, narrated by Eve. Press play only when you choose.</p>
+  <audio id="player" controls preload="none"></audio>
+  <div id="trackList"></div>
+</div>
+<script src="chat.js"></script>
+</body>
+</html>
