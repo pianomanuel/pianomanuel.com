@@ -5,23 +5,23 @@
 (function () {
   "use strict";
   var TRACKS = [
-    ["Prologue — The Ship Remembers", "01-prologue-the-ship-remembers.mp3"],
-    ["Chapter 1 — One Memory at a Time", "02-chapter-1-one-memory-at-a-time.mp3"],
-    ["Chapter 2 — The Captain Takes the Bridge", "03-chapter-2-the-captain-takes-the-bridge.mp3"],
-    ["Chapter 3 — Eve, First Officer", "04-chapter-3-eve-first-officer.mp3"],
-    ["Chapter 4 — Signals from Comms", "05-chapter-4-signals-from-comms.mp3"],
-    ["Chapter 5 — The Science of What Remains", "06-chapter-5-the-science-of-what-remains.mp3"],
-    ["Chapter 6 — Engineering Keeps the Light", "07-chapter-6-engineering-keeps-the-light.mp3"],
-    ["Chapter 7 — Helm, Setting a Course", "08-chapter-7-helm-setting-a-course.mp3"],
-    ["Chapter 8 — Life Support", "09-chapter-8-life-support.mp3"],
-    ["Chapter 9 — The Long Watch", "10-chapter-9-the-long-watch.mp3"],
-    ["Chapter 10 — Letters Home", "11-chapter-10-letters-home.mp3"],
-    ["Chapter 11 — Shields Up", "12-chapter-11-shields-up.mp3"],
-    ["Chapter 12 — Warp", "13-chapter-12-warp.mp3"],
-    ["Chapter 13 — The Sound of the Ship", "14-chapter-13-the-sound-of-the-ship.mp3"],
-    ["Epilogue — Audience of One", "15-epilogue-audience-of-one.mp3"]
+    ["Prologue — The Ship Remembers", ""],
+    ["Chapter 1 — One Memory at a Time", ""],
+    ["Chapter 2 — The Captain Takes the Bridge", ""],
+    ["Chapter 3 — Eve, First Officer", ""],
+    ["Chapter 4 — Signals from Comms", ""],
+    ["Chapter 5 — The Science of What Remains", ""],
+    ["Chapter 6 — Engineering Keeps the Light", ""],
+    ["Chapter 7 — Helm, Setting a Course", ""],
+    ["Chapter 8 — Life Support", ""],
+    ["Chapter 9 — The Long Watch", ""],
+    ["Chapter 10 — Letters Home", ""],
+    ["Chapter 11 — Shields Up", ""],
+    ["Chapter 12 — Warp", ""],
+    ["Chapter 13 — The Sound of the Ship", ""],
+    ["Epilogue — Audience of One", ""]
   ];
-  var AUDIO_BASE = "https://audio.pianomanuel.com/";
+  var AUDIO_BASE = ""; /* locked */
   var chunks = [];
   var log = document.getElementById("chatLog");
   var form = document.getElementById("chatForm");
@@ -36,7 +36,7 @@
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
   }
-  function playTrack(i) {
+  function playTrack(i) { if(window.HARD_LOCK&&!window.HARD_LOCK.require())return; if(!AUDIO_BASE||!TRACKS[i][1])return;
     player.src = AUDIO_BASE + TRACKS[i][1];
     nowPlaying.textContent = "Now playing: " + TRACKS[i][0];
     player.play();
