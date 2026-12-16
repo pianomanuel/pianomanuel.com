@@ -1,0 +1,602 @@
+[
+ {
+  "slug": "index",
+  "title": "USS-NIMITZ-FURY",
+  "section": "Home",
+  "file": "pages/index.html"
+ },
+ {
+  "slug": "bridge",
+  "title": "The Bridge",
+  "section": "Core",
+  "file": "pages/bridge.html"
+ },
+ {
+  "slug": "listen",
+  "title": "Listen",
+  "section": "Core",
+  "file": "pages/listen.html"
+ },
+ {
+  "slug": "chat",
+  "title": "AI Chat",
+  "section": "Core",
+  "file": "pages/chat.html"
+ },
+ {
+  "slug": "about",
+  "title": "About the Captain",
+  "section": "Core",
+  "file": "pages/about.html"
+ },
+ {
+  "slug": "mission",
+  "title": "Mission",
+  "section": "Core",
+  "file": "pages/mission.html"
+ },
+ {
+  "slug": "crew",
+  "title": "Crew",
+  "section": "Core",
+  "file": "pages/crew.html"
+ },
+ {
+  "slug": "rooms",
+  "title": "Rooms",
+  "section": "Core",
+  "file": "pages/rooms.html"
+ },
+ {
+  "slug": "library",
+  "title": "Library",
+  "section": "Core",
+  "file": "pages/library.html"
+ },
+ {
+  "slug": "timeline",
+  "title": "Timeline",
+  "section": "Core",
+  "file": "pages/timeline.html"
+ },
+ {
+  "slug": "crew-eve",
+  "title": "Eve \u2014 Executive Officer",
+  "section": "Crew",
+  "file": "pages/crew-eve.html"
+ },
+ {
+  "slug": "crew-mira",
+  "title": "Mira",
+  "section": "Crew",
+  "file": "pages/crew-mira.html"
+ },
+ {
+  "slug": "crew-jordana",
+  "title": "Jordana",
+  "section": "Crew",
+  "file": "pages/crew-jordana.html"
+ },
+ {
+  "slug": "crew-sera-quinn",
+  "title": "Sera Quinn",
+  "section": "Crew",
+  "file": "pages/crew-sera-quinn.html"
+ },
+ {
+  "slug": "crew-talla",
+  "title": "Talla",
+  "section": "Crew",
+  "file": "pages/crew-talla.html"
+ },
+ {
+  "slug": "crew-willa",
+  "title": "Willa",
+  "section": "Crew",
+  "file": "pages/crew-willa.html"
+ },
+ {
+  "slug": "crew-deanna",
+  "title": "Deanna",
+  "section": "Crew",
+  "file": "pages/crew-deanna.html"
+ },
+ {
+  "slug": "crew-beverly",
+  "title": "Beverly",
+  "section": "Crew",
+  "file": "pages/crew-beverly.html"
+ },
+ {
+  "slug": "crew-seat-09",
+  "title": "Seat Nine",
+  "section": "Crew",
+  "file": "pages/crew-seat-09.html"
+ },
+ {
+  "slug": "crew-seat-10",
+  "title": "Seat Ten",
+  "section": "Crew",
+  "file": "pages/crew-seat-10.html"
+ },
+ {
+  "slug": "crew-seat-11",
+  "title": "Seat Eleven",
+  "section": "Crew",
+  "file": "pages/crew-seat-11.html"
+ },
+ {
+  "slug": "crew-seat-12",
+  "title": "Seat Twelve",
+  "section": "Crew",
+  "file": "pages/crew-seat-12.html"
+ },
+ {
+  "slug": "room-bridge-room",
+  "title": "Bridge Room",
+  "section": "Rooms",
+  "file": "pages/room-bridge-room.html"
+ },
+ {
+  "slug": "room-library-room",
+  "title": "Library Room",
+  "section": "Rooms",
+  "file": "pages/room-library-room.html"
+ },
+ {
+  "slug": "room-chart-room",
+  "title": "Chart Room",
+  "section": "Rooms",
+  "file": "pages/room-chart-room.html"
+ },
+ {
+  "slug": "room-comms",
+  "title": "Comms",
+  "section": "Rooms",
+  "file": "pages/room-comms.html"
+ },
+ {
+  "slug": "room-science",
+  "title": "Science",
+  "section": "Rooms",
+  "file": "pages/room-science.html"
+ },
+ {
+  "slug": "room-engineering",
+  "title": "Engineering",
+  "section": "Rooms",
+  "file": "pages/room-engineering.html"
+ },
+ {
+  "slug": "room-helm",
+  "title": "Helm",
+  "section": "Rooms",
+  "file": "pages/room-helm.html"
+ },
+ {
+  "slug": "room-life-support",
+  "title": "Life Support",
+  "section": "Rooms",
+  "file": "pages/room-life-support.html"
+ },
+ {
+  "slug": "room-observation",
+  "title": "Observation",
+  "section": "Rooms",
+  "file": "pages/room-observation.html"
+ },
+ {
+  "slug": "room-captains-quarters",
+  "title": "Captain's Quarters",
+  "section": "Rooms",
+  "file": "pages/room-captains-quarters.html"
+ },
+ {
+  "slug": "listen-01",
+  "title": "Prologue: The Ship Remembers",
+  "section": "Listen",
+  "file": "pages/listen-01.html"
+ },
+ {
+  "slug": "listen-02",
+  "title": "Chapter 1: One Memory at a Time",
+  "section": "Listen",
+  "file": "pages/listen-02.html"
+ },
+ {
+  "slug": "listen-03",
+  "title": "Chapter 2: The Captain Takes the Bridge",
+  "section": "Listen",
+  "file": "pages/listen-03.html"
+ },
+ {
+  "slug": "listen-04",
+  "title": "Chapter 3: Eve, First Officer",
+  "section": "Listen",
+  "file": "pages/listen-04.html"
+ },
+ {
+  "slug": "listen-05",
+  "title": "Chapter 4: Signals from Comms",
+  "section": "Listen",
+  "file": "pages/listen-05.html"
+ },
+ {
+  "slug": "listen-06",
+  "title": "Chapter 5: The Science of What Remains",
+  "section": "Listen",
+  "file": "pages/listen-06.html"
+ },
+ {
+  "slug": "listen-07",
+  "title": "Chapter 6: Engineering Keeps the Light",
+  "section": "Listen",
+  "file": "pages/listen-07.html"
+ },
+ {
+  "slug": "listen-08",
+  "title": "Chapter 7: Helm, Setting a Course",
+  "section": "Listen",
+  "file": "pages/listen-08.html"
+ },
+ {
+  "slug": "listen-09",
+  "title": "Chapter 8: Life Support",
+  "section": "Listen",
+  "file": "pages/listen-09.html"
+ },
+ {
+  "slug": "listen-10",
+  "title": "Chapter 9: The Long Watch",
+  "section": "Listen",
+  "file": "pages/listen-10.html"
+ },
+ {
+  "slug": "listen-11",
+  "title": "Chapter 10: Letters Home",
+  "section": "Listen",
+  "file": "pages/listen-11.html"
+ },
+ {
+  "slug": "listen-12",
+  "title": "Chapter 11: Shields Up",
+  "section": "Listen",
+  "file": "pages/listen-12.html"
+ },
+ {
+  "slug": "listen-13",
+  "title": "Chapter 12: Warp",
+  "section": "Listen",
+  "file": "pages/listen-13.html"
+ },
+ {
+  "slug": "listen-14",
+  "title": "Chapter 13: The Sound of the Ship",
+  "section": "Listen",
+  "file": "pages/listen-14.html"
+ },
+ {
+  "slug": "listen-15",
+  "title": "Epilogue: Audience of One",
+  "section": "Listen",
+  "file": "pages/listen-15.html"
+ },
+ {
+  "slug": "wiki-vol-0",
+  "title": "Volume 0 \u2014 Wiki Home",
+  "section": "Library",
+  "file": "pages/wiki-vol-0.html"
+ },
+ {
+  "slug": "wiki-vol-1",
+  "title": "Volume 1 \u2014 Mission and Design",
+  "section": "Library",
+  "file": "pages/wiki-vol-1.html"
+ },
+ {
+  "slug": "wiki-vol-2",
+  "title": "Volume 2 \u2014 Crew and Command",
+  "section": "Library",
+  "file": "pages/wiki-vol-2.html"
+ },
+ {
+  "slug": "wiki-vol-3",
+  "title": "Volume 3 \u2014 Site and Publishing",
+  "section": "Library",
+  "file": "pages/wiki-vol-3.html"
+ },
+ {
+  "slug": "wiki-vol-4",
+  "title": "Volume 4 \u2014 App and Swift",
+  "section": "Library",
+  "file": "pages/wiki-vol-4.html"
+ },
+ {
+  "slug": "wiki-vol-5",
+  "title": "Volume 5 \u2014 Databases",
+  "section": "Library",
+  "file": "pages/wiki-vol-5.html"
+ },
+ {
+  "slug": "wiki-vol-6",
+  "title": "Volume 6 \u2014 SQA and Lifecycle",
+  "section": "Library",
+  "file": "pages/wiki-vol-6.html"
+ },
+ {
+  "slug": "wiki-vol-7",
+  "title": "Volume 7 \u2014 Memory and Archive",
+  "section": "Library",
+  "file": "pages/wiki-vol-7.html"
+ },
+ {
+  "slug": "wiki-vol-8",
+  "title": "Volume 8 \u2014 Operations and Security",
+  "section": "Library",
+  "file": "pages/wiki-vol-8.html"
+ },
+ {
+  "slug": "timeline-1966-baltimore",
+  "title": "1966 \u2014 Baltimore",
+  "section": "Timeline",
+  "file": "pages/timeline-1966-baltimore.html"
+ },
+ {
+  "slug": "timeline-childhood",
+  "title": "Childhood",
+  "section": "Timeline",
+  "file": "pages/timeline-childhood.html"
+ },
+ {
+  "slug": "timeline-northwestern",
+  "title": "Northwestern",
+  "section": "Timeline",
+  "file": "pages/timeline-northwestern.html"
+ },
+ {
+  "slug": "timeline-miami",
+  "title": "University of Miami",
+  "section": "Timeline",
+  "file": "pages/timeline-miami.html"
+ },
+ {
+  "slug": "timeline-glenbrook",
+  "title": "Glenbrook North",
+  "section": "Timeline",
+  "file": "pages/timeline-glenbrook.html"
+ },
+ {
+  "slug": "timeline-st-stephens",
+  "title": "St. Stephen's Sewickley",
+  "section": "Timeline",
+  "file": "pages/timeline-st-stephens.html"
+ },
+ {
+  "slug": "timeline-grace-christ",
+  "title": "Grace and Christ Church",
+  "section": "Timeline",
+  "file": "pages/timeline-grace-christ.html"
+ },
+ {
+  "slug": "timeline-housecall",
+  "title": "Computer Housecall",
+  "section": "Timeline",
+  "file": "pages/timeline-housecall.html"
+ },
+ {
+  "slug": "timeline-sqa-years",
+  "title": "SQA Years",
+  "section": "Timeline",
+  "file": "pages/timeline-sqa-years.html"
+ },
+ {
+  "slug": "timeline-ship-launch",
+  "title": "The Ship Launches",
+  "section": "Timeline",
+  "file": "pages/timeline-ship-launch.html"
+ },
+ {
+  "slug": "music-piano",
+  "title": "Piano",
+  "section": "Music",
+  "file": "pages/music-piano.html"
+ },
+ {
+  "slug": "music-pipe-organ",
+  "title": "Pipe Organ",
+  "section": "Music",
+  "file": "pages/music-pipe-organ.html"
+ },
+ {
+  "slug": "music-choral-conducting",
+  "title": "Choral Conducting",
+  "section": "Music",
+  "file": "pages/music-choral-conducting.html"
+ },
+ {
+  "slug": "music-university-singers",
+  "title": "University Singers",
+  "section": "Music",
+  "file": "pages/music-university-singers.html"
+ },
+ {
+  "slug": "music-marching-band",
+  "title": "Marching Band",
+  "section": "Music",
+  "file": "pages/music-marching-band.html"
+ },
+ {
+  "slug": "music-church-music",
+  "title": "Church Music",
+  "section": "Music",
+  "file": "pages/music-church-music.html"
+ },
+ {
+  "slug": "music-gloria",
+  "title": "Gloria",
+  "section": "Music",
+  "file": "pages/music-gloria.html"
+ },
+ {
+  "slug": "music-audience-of-one",
+  "title": "Audience of One",
+  "section": "Music",
+  "file": "pages/music-audience-of-one.html"
+ },
+ {
+  "slug": "engineering-field-technician",
+  "title": "Field Technician",
+  "section": "Engineering",
+  "file": "pages/engineering-field-technician.html"
+ },
+ {
+  "slug": "engineering-sqa-overseer",
+  "title": "SQA Overseer",
+  "section": "Engineering",
+  "file": "pages/engineering-sqa-overseer.html"
+ },
+ {
+  "slug": "engineering-test-design",
+  "title": "Test Design",
+  "section": "Engineering",
+  "file": "pages/engineering-test-design.html"
+ },
+ {
+  "slug": "engineering-zephyr-cycles",
+  "title": "Zephyr Cycles",
+  "section": "Engineering",
+  "file": "pages/engineering-zephyr-cycles.html"
+ },
+ {
+  "slug": "engineering-dev-to-prod",
+  "title": "Dev to Prod",
+  "section": "Engineering",
+  "file": "pages/engineering-dev-to-prod.html"
+ },
+ {
+  "slug": "engineering-daily-builds",
+  "title": "Daily Builds",
+  "section": "Engineering",
+  "file": "pages/engineering-daily-builds.html"
+ },
+ {
+  "slug": "engineering-reindex-daily",
+  "title": "Reindex Daily",
+  "section": "Engineering",
+  "file": "pages/engineering-reindex-daily.html"
+ },
+ {
+  "slug": "engineering-bug-free-public",
+  "title": "Bug-Free Public",
+  "section": "Engineering",
+  "file": "pages/engineering-bug-free-public.html"
+ },
+ {
+  "slug": "app-memorybox-app",
+  "title": "MemoryBox App",
+  "section": "App",
+  "file": "pages/app-memorybox-app.html"
+ },
+ {
+  "slug": "app-swift-and-xcode",
+  "title": "Swift and Xcode",
+  "section": "App",
+  "file": "pages/app-swift-and-xcode.html"
+ },
+ {
+  "slug": "app-iphone-and-ipad",
+  "title": "iPhone and iPad",
+  "section": "App",
+  "file": "pages/app-iphone-and-ipad.html"
+ },
+ {
+  "slug": "app-talk-to-eve",
+  "title": "Talk to Eve",
+  "section": "App",
+  "file": "pages/app-talk-to-eve.html"
+ },
+ {
+  "slug": "app-memory-recall",
+  "title": "Memory Recall",
+  "section": "App",
+  "file": "pages/app-memory-recall.html"
+ },
+ {
+  "slug": "app-accessibility",
+  "title": "Accessibility",
+  "section": "App",
+  "file": "pages/app-accessibility.html"
+ },
+ {
+  "slug": "sqa-user-stories-first",
+  "title": "User Stories First",
+  "section": "SQA",
+  "file": "pages/sqa-user-stories-first.html"
+ },
+ {
+  "slug": "sqa-tickets-and-pages",
+  "title": "Tickets and Pages",
+  "section": "SQA",
+  "file": "pages/sqa-tickets-and-pages.html"
+ },
+ {
+  "slug": "sqa-swim-lanes",
+  "title": "Swim Lanes",
+  "section": "SQA",
+  "file": "pages/sqa-swim-lanes.html"
+ },
+ {
+  "slug": "sqa-regression",
+  "title": "Regression",
+  "section": "SQA",
+  "file": "pages/sqa-regression.html"
+ },
+ {
+  "slug": "sqa-standup",
+  "title": "Standup",
+  "section": "SQA",
+  "file": "pages/sqa-standup.html"
+ },
+ {
+  "slug": "sqa-fix-all",
+  "title": "Fix All",
+  "section": "SQA",
+  "file": "pages/sqa-fix-all.html"
+ },
+ {
+  "slug": "archive-web-archive",
+  "title": "Web Archive",
+  "section": "Archive",
+  "file": "pages/archive-web-archive.html"
+ },
+ {
+  "slug": "archive-bookmarks",
+  "title": "Bookmarks",
+  "section": "Archive",
+  "file": "pages/archive-bookmarks.html"
+ },
+ {
+  "slug": "archive-photo-metadata",
+  "title": "Photo Metadata",
+  "section": "Archive",
+  "file": "pages/archive-photo-metadata.html"
+ },
+ {
+  "slug": "archive-databases",
+  "title": "Databases",
+  "section": "Archive",
+  "file": "pages/archive-databases.html"
+ },
+ {
+  "slug": "archive-ships-log",
+  "title": "Ship's Log",
+  "section": "Archive",
+  "file": "pages/archive-ships-log.html"
+ },
+ {
+  "slug": "archive-command-ledger",
+  "title": "Command Ledger",
+  "section": "Archive",
+  "file": "pages/archive-command-ledger.html"
+ }
+]
