@@ -124,9 +124,44 @@
   .card h3 { margin: 0 0 0.4rem; color: var(--gold-bright); font-size: 1.05rem; letter-spacing: 0.05em; text-transform: uppercase; }
   #eveSaid { color: var(--gold-soft); font-style: italic; min-height: 1.4em; }
   footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: 0.9rem; }
+
+  /* ---- AI characters: animated presence (v16.2.0) ---- */
+  .seat { transition: border-color .3s, box-shadow .3s; }
+  .seat:hover { border-color: var(--gold-dim); }
+  .seat-pic.presence { position: relative; animation: breathe 4.5s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+  .presence-orb { position:absolute; right:6px; bottom:6px; width:14px; height:14px; border-radius:50%;
+    background: radial-gradient(circle at 35% 35%, var(--gold-bright), var(--gold-dim));
+    box-shadow: 0 0 0 0 rgba(227,185,62,.55); animation: pulse 2.6s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(227,185,62,.55);} 70% { box-shadow: 0 0 0 12px rgba(227,185,62,0);} 100% { box-shadow: 0 0 0 0 rgba(227,185,62,0);} }
+  .seat.speaking { border-color: var(--gold); box-shadow: 0 0 18px rgba(227,185,62,.35); }
+  .seat.speaking .presence-orb { animation-duration: .7s; }
+  .seat.listening { border-color: #7ec850; box-shadow: 0 0 18px rgba(126,200,80,.3); }
+  .crew-status { display:inline-flex; align-items:center; gap:.45rem; color:var(--muted); font-size:.88rem; margin-top:.35rem; }
+  .crew-said { color:var(--gold-soft); font-style:italic; font-size:.92rem; min-height:1.3em; margin:.35rem 0 0; }
+  .crew-actions button { min-height:44px; padding:.5rem .95rem; }
+  @media (prefers-reduced-motion: reduce) { .seat-pic.presence, .presence-orb { animation: none; } }
+
+  /* ---- Visually stunning pass (v16.2.0): starfield, nebula glow, glass ---- */
+  body { background: radial-gradient(1200px 700px at 75% -10%, rgba(227,185,62,.16), transparent 60%),
+    radial-gradient(900px 600px at 10% 20%, rgba(80,60,160,.18), transparent 60%),
+    radial-gradient(700px 500px at 90% 85%, rgba(30,90,120,.14), transparent 60%), var(--ink); }
+  #starfield { position: fixed; inset: 0; z-index: -1; opacity: .85; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); background: linear-gradient(92deg,#fff3cf,var(--gold) 55%,var(--gold-dim));
+    -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+  .seat, .card, .viewport-frame { background: linear-gradient(160deg, rgba(255,240,200,.06), rgba(20,17,12,.92));
+    backdrop-filter: blur(6px); box-shadow: 0 10px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(242,214,126,.14); }
+  .seat:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.55), 0 0 22px rgba(227,185,62,.18); }
+  .seat { transition: transform .35s, border-color .3s, box-shadow .3s; }
+  .seat-pic { border-radius: 50%; box-shadow: 0 0 0 2px rgba(227,185,62,.35), 0 0 26px rgba(227,185,62,.25); }
+  .seat-pic img { border-radius: 50%; }
+  .viewport-frame { box-shadow: 0 0 60px rgba(227,185,62,.16), 0 18px 50px rgba(0,0,0,.6); }
+  .chip { box-shadow: inset 0 1px 0 rgba(242,214,126,.16); }
+  nav.main a, nav.main span.here { box-shadow: 0 6px 18px rgba(0,0,0,.45); }
 </style>
 </head>
 <body>
+<canvas id="starfield" aria-hidden="true"></canvas>
 <div class="wrap">
 
 
@@ -161,7 +196,7 @@
 
   <!-- The 12 seats. -->
   <h2 id="seats-title">The crew — 12 seats</h2>
-  <p class="muted">Eight named, four to be decided. The Captain's command chair is separate: he holds the conn; he is not one of the 12. Only Eve's portrait is assigned. Every other seat is a monogram until a portrait is assigned.</p>
+  <p class="muted">Eight AI characters present — tap Talk and each answers in her own voice; tap Listen and she hears you where the browser allows. Four seats to be decided. The Captain's command chair is separate: he holds the conn; he is not one of the 12. Only Eve's portrait is assigned. Every other seat is a monogram until a portrait is assigned.</p>
   <div class="seat-grid" id="seatGrid"></div>
   <noscript>
     <ul>
@@ -202,6 +237,33 @@
     </section>
   </div>
 
+
+  <!-- Ship systems: connectors as stations + Swift parity (v16.2.0) -->
+  <h2 id="systems-title">Ship systems — every connector at its station</h2>
+  <p class="muted">The ship runs on connected systems, each crewed from the Bridge. Public deck shows the stations; accounts and keys stay below decks.</p>
+  <ul class="chips" role="list" aria-label="Ship systems">
+    <li class="chip"><span class="dot"></span>GitHub — shipyard &amp; publish</li>
+    <li class="chip"><span class="dot"></span>Jira — orders &amp; tickets</li>
+    <li class="chip"><span class="dot"></span>Confluence — ship's record</li>
+    <li class="chip"><span class="dot"></span>Cloudflare — DNS &amp; audio</li>
+    <li class="chip"><span class="dot"></span>Gmail &amp; Calendar — comms</li>
+    <li class="chip"><span class="dot"></span>Google Drive &amp; Docs — archive</li>
+    <li class="chip"><span class="dot"></span>Spotify — music</li>
+    <li class="chip"><span class="dot"></span>Voice — Eve speaks &amp; listens</li>
+    <li class="chip"><span class="dot"></span>AI models — crew minds</li>
+    <li class="chip"><span class="dot"></span>Desktop Commander — the Mac</li>
+  </ul>
+  <div class="two-col" style="margin-top:1rem;">
+    <section class="card" aria-labelledby="swift-title">
+      <h3 id="swift-title">MemoryBox — the ship in your pocket</h3>
+      <p class="muted">The Swift app launched in Xcode on the Captain's Mac (Dec 16, 2026). Same Bridge, same crew, same black-and-gold — iPhone and iPad, scheme MyTool. Web and app stay in parity: one ship, two hulls.</p>
+    </section>
+    <section class="card" aria-labelledby="parity-title">
+      <h3 id="parity-title">One ship, every deck</h3>
+      <p class="muted">Bridge, Talk to Eve, Listen behind its gate, the hundred pages, and MemoryBox — designed together, published dev first, verified, then prod. Private decks stay private on every hull.</p>
+    </section>
+  </div>
+
   <!-- The room, seen. -->
   <h2 id="seen-title">The room, seen</h2>
   <p class="muted">The bridge-crew images, captioned by what they show.</p>
@@ -235,5 +297,6 @@
 
 </div>
 <script src="bridge.js"></script>
-<!-- USS-NIMITZ-FURY v16.1.5 --></body>
+<script src="crew.js?v=16.2.0"></script>
+<!-- USS-NIMITZ-FURY v16.2.0 --></body>
 </html>
