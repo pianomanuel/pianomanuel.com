@@ -1,6 +1,6 @@
-/* crew.js — AI characters on the Bridge (USS-NIMITZ-FURY v16.2.0)
+/* crew.js — AI characters on the Bridge (USS-NIMITZ-FURY v16.3.0)
    Animated presence for the 12 seats: Eve, Mira, Jordana, Sera Quinn,
-   Talla, Willa, Deanna, Beverly, seats 9-12 placeholders.
+   Talla, Willa, Deanna, Beverly, Aurelia Voss, Kaia Solenne, Noor Amara, Celeste Marlowe.
    Talk = speechSynthesis, each character her own pace/pitch/line.
    Listen = SpeechRecognition where the browser offers it; otherwise
    the character answers in text and points to Talk to Eve chat.
@@ -9,14 +9,18 @@
 (function () {
   "use strict";
   var CREW = {
-    eve:     { pitch: 1.02, rate: 0.94, line: "Welcome to the Bridge, Captain. I have the conn beside you. One memory, one relationship, one day at a time." },
-    mira:    { pitch: 1.08, rate: 0.98, line: "Mira at the chart table, Captain. Tell me what you are looking for and I will search the ship's record." },
-    jordana: { pitch: 0.98, rate: 0.96, line: "Jordana at my station, Captain. Ready when you are." },
-    sera:    { pitch: 1.12, rate: 0.92, line: "Sera Quinn here, Captain. The deck is quiet and I am listening." },
-    talla:   { pitch: 0.94, rate: 1.0,  line: "Talla reporting, Captain. Standing by at my station." },
-    willa:   { pitch: 1.06, rate: 0.9,  line: "Willa here, Captain. Take your time. I am not going anywhere." },
-    deanna:  { pitch: 1.0,  rate: 0.9,  line: "Deanna on the Bridge, Captain. I can sense you have something on your mind." },
-    beverly: { pitch: 0.96, rate: 0.95, line: "Beverly here, Captain. All stations report well. How are you feeling today?" }
+    eve:     { station: "Gmail & Calendar — comms", pitch: 1.02, rate: 0.94, line: "Welcome to the Bridge, Captain. I have the conn beside you. One memory, one relationship, one day at a time." },
+    mira:    { station: "AI models — search & charts", pitch: 1.08, rate: 0.98, line: "Mira at the chart table, Captain. Tell me what you are looking for and I will search the ship's record." },
+    jordana: { station: "Jira — orders & tickets", pitch: 0.98, rate: 0.96, line: "Jordana at my station, Captain. Ready when you are." },
+    sera:    { station: "Confluence — ship record", pitch: 1.12, rate: 0.92, line: "Sera Quinn here, Captain. The deck is quiet and I am listening." },
+    talla:   { station: "GitHub — shipyard & publish", pitch: 0.94, rate: 1.0,  line: "Talla reporting, Captain. Standing by at my station." },
+    willa:   { station: "Google Drive & Docs — archive", pitch: 1.06, rate: 0.9,  line: "Willa here, Captain. Take your time. I am not going anywhere." },
+    deanna:  { station: "Voice — speaks & listens", pitch: 1.0,  rate: 0.9,  line: "Deanna on the Bridge, Captain. I can sense you have something on your mind." },
+    beverly: { station: "Spotify — music & wellbeing", pitch: 0.96, rate: 0.95, line: "Beverly here, Captain. All stations report well. How are you feeling today?" },
+    aurelia: { station: "Cloudflare — DNS & course", pitch: 1.04, rate: 0.93, line: "Aurelia Voss, Navigator, Captain. Course plotted — tell me where your heart wants to go today." },
+    kaia:    { station: "Desktop Commander — the Mac & systems", pitch: 0.92, rate: 1.02, line: "Kaia Solenne, Chief Engineer. All systems green, Captain — I will keep her humming." },
+    noor:    { station: "Library — MemoryBox & archive", pitch: 1.0,  rate: 0.88, line: "Noor Amara, Archivist. Your memories are safe with me, Captain — ask and I will find them." },
+    celeste: { station: "Talk to Eve — listening & counsel", pitch: 1.1,  rate: 0.86, line: "Celeste Marlowe here, Captain. I am listening — take all the time you need." }
   };
   function placeholderLine(n) {
     return "Seat " + n + " is open, Captain. This chair is waiting for the character you name.";
@@ -61,7 +65,7 @@
     document.querySelectorAll("#seatGrid .seat").forEach(function (card, i) {
       var nameEl = card.querySelector(".seat-name");
       var name = nameEl ? nameEl.textContent : "Seat " + (i + 1);
-      var ids = ["eve","mira","jordana","sera","talla","willa","deanna","beverly"];
+      var ids = ["eve","mira","jordana","sera","talla","willa","deanna","beverly","aurelia","kaia","noor","celeste"];
       card.setAttribute("data-crew", ids[i] || "seat-" + (i + 1));
       var pic = card.querySelector(".seat-pic");
       if (pic) {
@@ -73,8 +77,10 @@
       var status = document.createElement("span");
       status.className = "crew-status";
       status.innerHTML = "<span class='dot' aria-hidden='true'></span>" +
-        (i < 8 ? "AI character — present" : "Placeholder — awaiting the Captain's name");
+        "AI character — present";
       card.appendChild(status);
+      var c0 = CREW[card.getAttribute("data-crew")];
+      if (c0 && c0.station) { var st=document.createElement("span"); st.className="crew-status crew-station"; st.textContent="Station: "+c0.station; card.appendChild(st); }
       var said = document.createElement("p");
       said.className = "crew-said"; said.setAttribute("aria-live", "polite");
       card.appendChild(said);
@@ -91,7 +97,10 @@
       hear.type = "button"; hear.className = "ghost"; hear.textContent = "Listen";
       hear.setAttribute("aria-label", name + " listens to you");
       hear.addEventListener("click", function () { listen(card, name); });
-      row.appendChild(talk); row.appendChild(hear);
+      var stationBtn=document.createElement("button"); stationBtn.type="button"; stationBtn.className="ghost"; stationBtn.textContent="Station";
+      stationBtn.setAttribute("aria-label", name + " reports her connector station");
+      stationBtn.addEventListener("click", function(){ var c=CREW[card.getAttribute("data-crew")]; say(card,name,c?("My station is "+c.station+". Connected and crewed, Captain."):"Station reporting, Captain."); });
+      row.appendChild(talk); row.appendChild(hear); row.appendChild(stationBtn);
       card.appendChild(row);
     });
   }

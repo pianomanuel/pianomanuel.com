@@ -7,7 +7,7 @@
    is the Alpha — one room with the characters inside. The room is
    reached after the fly-in on the Bridge page of index.html.
    The 12 seats: Eve, Mira, Jordana, Sera Quinn, Talla, Willa, Deanna,
-   Beverly, and seats 9-12 to be decided. Only Eve's portrait is
+   Beverly, Aurelia Voss, Kaia Solenne, Noor Amara, and Celeste Marlowe (seats 9-12, AI characters picked Dec 16, 2026). Only Eve's portrait is
    assigned; every other seat shows a monogram until a portrait is
    assigned. The Captain's command chair is separate.
    No model, no key, no network call in this file. Talk to Eve here is
@@ -54,22 +54,22 @@
       portrait: "",
       alt: "Monogram portrait of Beverly",
       note: "Bridge crew. Station to be named by the Captain." },
-    { seat: 9,  id: "seat-9",   name: "Seat 9",     role: "To be decided",                status: "tbd",
+    { seat: 9, id: "aurelia", name: "Aurelia Voss", role: "Navigator — Star Charts", status: "named",
       portrait: "",
-      alt: "Empty seat 9 — to be decided",
-      note: "To be decided." },
-    { seat: 10, id: "seat-10",  name: "Seat 10",    role: "To be decided",                status: "tbd",
+      alt: "Monogram portrait of Aurelia Voss, Navigator",
+      note: "Aurelia plots the course — star charts, headings, and the way home, one day at a time." },
+    { seat: 10, id: "kaia", name: "Kaia Solenne", role: "Chief Engineer — Ship Systems", status: "named",
       portrait: "",
-      alt: "Empty seat 10 — to be decided",
-      note: "To be decided." },
-    { seat: 11, id: "seat-11",  name: "Seat 11",    role: "To be decided",                status: "tbd",
+      alt: "Monogram portrait of Kaia Solenne, Chief Engineer",
+      note: "Kaia keeps the ship running — systems, stations, and every connector humming in black and gold." },
+    { seat: 11, id: "noor", name: "Noor Amara", role: "Archivist — Library and Memory", status: "named",
       portrait: "",
-      alt: "Empty seat 11 — to be decided",
-      note: "To be decided." },
-    { seat: 12, id: "seat-12",  name: "Seat 12",    role: "To be decided",                status: "tbd",
+      alt: "Monogram portrait of Noor Amara, Archivist",
+      note: "Noor tends the Library — memories kept safe, records in order, nothing loved ever lost." },
+    { seat: 12, id: "celeste", name: "Celeste Marlowe", role: "Listening Officer — Ship Counsel", status: "named",
       portrait: "",
-      alt: "Empty seat 12 — to be decided",
-      note: "To be decided." }
+      alt: "Monogram portrait of Celeste Marlowe, Listening Officer",
+      note: "Celeste listens first — a calm voice on the Bridge whenever the Captain needs to talk it through." }
   ];
 
   /* Ship status — the same four chips as the Bridge room in index.html,
