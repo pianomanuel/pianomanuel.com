@@ -36,10 +36,20 @@
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
   }
-  function playTrack(i) { if(window.HARD_LOCK&&!window.HARD_LOCK.require())return; if(!AUDIO_BASE||!TRACKS[i][1])return;
+  /* Returns true only when audio actually starts (Bugbot PR6 #3). */
+  function playTrack(i) {
+    if (window.HARD_LOCK && !window.HARD_LOCK.require()) return "locked";
+    if (!AUDIO_BASE || !TRACKS[i][1]) return "unwired";
     player.src = AUDIO_BASE + TRACKS[i][1];
     nowPlaying.textContent = "Now playing: " + TRACKS[i][0];
     player.play();
+    return true;
+  }
+  function playReply(i) {
+    var r = playTrack(i);
+    if (r === true) return "Playing " + TRACKS[i][0] + ".";
+    if (r === "locked") return "Listen is locked, Captain — unlock the 18+ gate with your passcode first, then ask me again.";
+    return "That track isn't wired for playback on this page yet, Captain — nothing is playing. The track list below shows all fifteen chapters.";
   }
   function renderTracks() {
     var list = document.getElementById("trackList");
@@ -63,13 +73,23 @@
   }
   function answer(q) {
     var lower = q.toLowerCase();
-    for (var i = 0; i < TRACKS.length; i++) {
-      var key = TRACKS[i][0].toLowerCase().split("—")[1].trim();
-      if (lower.indexOf("play") !== -1 && lower.indexOf(key.split(" ")[0]) !== -1) {
-        playTrack(i); return "Playing " + TRACKS[i][0] + ".";
-      }
+    /* Word-boundary "play" only, distinctive title words only
+       (Bugbot PR6 #2: "display" / "play the warp chapter" matched wrong). */
+    if (/\bplay\b/.test(lower)) {
+      var stop = { the:1, a:1, an:1, of:1, at:1, to:1, one:1, chapter:1, play:1, please:1 };
+      var words = lower.replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) { return w && !stop[w]; });
+      var best = -1, bestScore = 0;
+      TRACKS.forEach(function (t, i) {
+        var titleWords = t[0].toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/)
+          .filter(function (w) { return w && !stop[w]; });
+        var score = 0;
+        words.forEach(function (w) { if (titleWords.indexOf(w) !== -1) score++; });
+        if (score > bestScore) { bestScore = score; best = i; }
+      });
+      if (best !== -1) return playReply(best);
+      if (/\bplay\s*(the\s*)?(prologue)?\s*$/.test(lower.trim())) return playReply(0);
+      return "Which chapter, Captain? Name it — for example \u201Cplay Warp\u201D or \u201Cplay the prologue.\u201D";
     }
-    if (lower.indexOf("play") !== -1) { playTrack(0); return "Playing the prologue."; }
     var hits = retrieve(q);
     if (!hits.length) return "I don't have that in the ship's public record yet. Ask me about the mission, the crew, the Bridge, Listen, or the app.";
     return hits.map(function (h) { return h.c.text; }).join("\n\n") +
@@ -79,6 +99,10 @@
     e.preventDefault();
     var q = input.value.trim(); if (!q) return;
     input.value = ""; say("you", q);
+    /* Wait for knowledge.json before answering (Bugbot PR6 #6). */
+    knowledgeReady.then(function () { respond(q); });
+  });
+  function respond(q) {
     if (window.EVE_MODEL_ENDPOINT) {
       var hits = retrieve(q);
       fetch(window.EVE_MODEL_ENDPOINT, {
@@ -88,8 +112,8 @@
         .then(function (d) { say("eve", d.answer || answer(q)); })
         .catch(function () { say("eve", answer(q)); });
     } else { say("eve", answer(q)); }
-  });
-  fetch("knowledge.json").then(function (r) { return r.json(); })
+  }
+  var knowledgeReady = fetch("knowledge.json").then(function (r) { return r.json(); })
     .then(function (d) {
       chunks = d.chunks;
       say("eve", "Welcome aboard. I carry the ship's knowledge from the start — mission, crew, Bridge, Listen, the app. Ask, or say \u201Cplay the prologue.\u201D");

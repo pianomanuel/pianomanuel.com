@@ -12,7 +12,19 @@
           b.classList.toggle("navtab-3d-on", on);
         });
         window.scrollTo(0, 0);
+        if (window.history && history.replaceState) {
+          history.replaceState(null, "", id === "home" ? location.pathname + location.search : "#" + id);
+        }
       }
+      /* Deep links: index.html#listen / #bridge route on load + hash change
+         (Bugbot PR6 #1: Listen links from bridge/chat landed on Home). */
+      function routeFromHash() {
+        var id = (location.hash || "").replace("#", "");
+        if (id === "listen" || id === "bridge" || id === "home") showPage(id);
+        else if (!id) showPage("home");
+      }
+      window.addEventListener("hashchange", routeFromHash);
+      if (location.hash) routeFromHash();
       navButtons.forEach(function (b) {
         b.addEventListener("click", function () { showPage(b.getAttribute("data-page")); });
       });

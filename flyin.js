@@ -1110,6 +1110,7 @@
           if (started) return;
           started = true;
           if (typeof THREE === "undefined") {
+            revealBridgeRoom(); /* Bugbot PR6 #4: never strand the room hidden */
             showError("This device couldn't start the 3D view — the rest of the ship is unaffected. The bridge, the cabin, and the ship herself are all still here in words and pictures on the other pages.");
             return;
           }
@@ -1229,6 +1230,7 @@
             };
             loop();
           } catch (err) {
+            revealBridgeRoom(); /* Bugbot PR6 #4 */
             showError("This device couldn't start the 3D view — the rest of the ship is unaffected. The bridge, the cabin, and the ship herself are all still here in words and pictures on the other pages.");
           }
         }

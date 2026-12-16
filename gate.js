@@ -38,5 +38,5 @@ document.addEventListener("click",function(e){
   if(t&&!window.HARD_LOCK.require()){e.preventDefault();e.stopPropagation();}
 },true);
 document.addEventListener("play",function(e){if(e.target.tagName==="AUDIO"&&!window.HARD_LOCK.require()){e.target.pause();}},true);
-if(/listen/.test(location.pathname))window.HARD_LOCK.require();
+if(/listen/.test(location.pathname)||location.hash==="#listen")window.HARD_LOCK.require();window.addEventListener("hashchange",function(){if(location.hash==="#listen")window.HARD_LOCK.require();});
 })();
