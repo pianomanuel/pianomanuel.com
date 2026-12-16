@@ -1,0 +1,102 @@
+/* crew.js — AI characters on the Bridge (USS-NIMITZ-FURY v16.2.0)
+   Animated presence for the 12 seats: Eve, Mira, Jordana, Sera Quinn,
+   Talla, Willa, Deanna, Beverly, seats 9-12 placeholders.
+   Talk = speechSynthesis, each character her own pace/pitch/line.
+   Listen = SpeechRecognition where the browser offers it; otherwise
+   the character answers in text and points to Talk to Eve chat.
+   Public deck only. Private/gated material stays behind gate.js —
+   nothing private is loaded, named, or linked here. */
+(function () {
+  "use strict";
+  var CREW = {
+    eve:     { pitch: 1.02, rate: 0.94, line: "Welcome to the Bridge, Captain. I have the conn beside you. One memory, one relationship, one day at a time." },
+    mira:    { pitch: 1.08, rate: 0.98, line: "Mira at the chart table, Captain. Tell me what you are looking for and I will search the ship's record." },
+    jordana: { pitch: 0.98, rate: 0.96, line: "Jordana at my station, Captain. Ready when you are." },
+    sera:    { pitch: 1.12, rate: 0.92, line: "Sera Quinn here, Captain. The deck is quiet and I am listening." },
+    talla:   { pitch: 0.94, rate: 1.0,  line: "Talla reporting, Captain. Standing by at my station." },
+    willa:   { pitch: 1.06, rate: 0.9,  line: "Willa here, Captain. Take your time. I am not going anywhere." },
+    deanna:  { pitch: 1.0,  rate: 0.9,  line: "Deanna on the Bridge, Captain. I can sense you have something on your mind." },
+    beverly: { pitch: 0.96, rate: 0.95, line: "Beverly here, Captain. All stations report well. How are you feeling today?" }
+  };
+  function placeholderLine(n) {
+    return "Seat " + n + " is open, Captain. This chair is waiting for the character you name.";
+  }
+  function say(card, name, text) {
+    var out = card.querySelector(".crew-said");
+    if (out) { out.textContent = name + ": \u201C" + text + "\u201D"; }
+    card.classList.add("speaking");
+    if (!("speechSynthesis" in window)) {
+      setTimeout(function () { card.classList.remove("speaking"); }, 1600);
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var c = CREW[card.getAttribute("data-crew")] || { pitch: 1, rate: 0.95 };
+      u.pitch = c.pitch; u.rate = c.rate;
+      u.onend = u.onerror = function () { card.classList.remove("speaking"); };
+      window.speechSynthesis.speak(u);
+    } catch (e) { card.classList.remove("speaking"); }
+  }
+  function listen(card, name) {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var out = card.querySelector(".crew-said");
+    if (!SR) {
+      if (out) { out.textContent = name + ": Listening by voice is not offered in this browser — tap Talk, or use Talk to Eve to type."; }
+      return;
+    }
+    var rec = new SR();
+    rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
+    card.classList.add("listening");
+    if (out) { out.textContent = name + " is listening\u2026 speak now."; }
+    rec.onresult = function (ev) {
+      var heard = ev.results[0][0].transcript;
+      card.classList.remove("listening");
+      say(card, name, "I heard you, Captain: " + heard + ". Eve carries the full ship's knowledge in Talk to Eve — I will keep your place here on the Bridge.");
+    };
+    rec.onerror = rec.onend = function () { card.classList.remove("listening"); };
+    try { rec.start(); } catch (e) { card.classList.remove("listening"); }
+  }
+  function enhance() {
+    document.querySelectorAll("#seatGrid .seat").forEach(function (card, i) {
+      var nameEl = card.querySelector(".seat-name");
+      var name = nameEl ? nameEl.textContent : "Seat " + (i + 1);
+      var ids = ["eve","mira","jordana","sera","talla","willa","deanna","beverly"];
+      card.setAttribute("data-crew", ids[i] || "seat-" + (i + 1));
+      var pic = card.querySelector(".seat-pic");
+      if (pic) {
+        pic.classList.add("presence");
+        var orb = document.createElement("span");
+        orb.className = "presence-orb"; orb.setAttribute("aria-hidden", "true");
+        pic.appendChild(orb);
+      }
+      var status = document.createElement("span");
+      status.className = "crew-status";
+      status.innerHTML = "<span class='dot' aria-hidden='true'></span>" +
+        (i < 8 ? "AI character — present" : "Placeholder — awaiting the Captain's name");
+      card.appendChild(status);
+      var said = document.createElement("p");
+      said.className = "crew-said"; said.setAttribute("aria-live", "polite");
+      card.appendChild(said);
+      var row = document.createElement("div");
+      row.className = "btn-row crew-actions";
+      var talk = document.createElement("button");
+      talk.type = "button"; talk.textContent = "Talk";
+      talk.setAttribute("aria-label", "Talk to " + name);
+      talk.addEventListener("click", function () {
+        var c = CREW[card.getAttribute("data-crew")];
+        say(card, name, c ? c.line : placeholderLine(i + 1));
+      });
+      var hear = document.createElement("button");
+      hear.type = "button"; hear.className = "ghost"; hear.textContent = "Listen";
+      hear.setAttribute("aria-label", name + " listens to you");
+      hear.addEventListener("click", function () { listen(card, name); });
+      row.appendChild(talk); row.appendChild(hear);
+      card.appendChild(row);
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(enhance, 0); });
+  } else { setTimeout(enhance, 0); }
+  if (typeof window !== "undefined") { window.ShipCrew = { CREW: CREW, enhance: enhance }; }
+})();

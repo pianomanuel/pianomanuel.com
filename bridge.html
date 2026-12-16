@@ -124,6 +124,23 @@
   .card h3 { margin: 0 0 0.4rem; color: var(--gold-bright); font-size: 1.05rem; letter-spacing: 0.05em; text-transform: uppercase; }
   #eveSaid { color: var(--gold-soft); font-style: italic; min-height: 1.4em; }
   footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: 0.9rem; }
+
+  /* ---- AI characters: animated presence (v16.2.0) ---- */
+  .seat { transition: border-color .3s, box-shadow .3s; }
+  .seat:hover { border-color: var(--gold-dim); }
+  .seat-pic.presence { position: relative; animation: breathe 4.5s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+  .presence-orb { position:absolute; right:6px; bottom:6px; width:14px; height:14px; border-radius:50%;
+    background: radial-gradient(circle at 35% 35%, var(--gold-bright), var(--gold-dim));
+    box-shadow: 0 0 0 0 rgba(227,185,62,.55); animation: pulse 2.6s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(227,185,62,.55);} 70% { box-shadow: 0 0 0 12px rgba(227,185,62,0);} 100% { box-shadow: 0 0 0 0 rgba(227,185,62,0);} }
+  .seat.speaking { border-color: var(--gold); box-shadow: 0 0 18px rgba(227,185,62,.35); }
+  .seat.speaking .presence-orb { animation-duration: .7s; }
+  .seat.listening { border-color: #7ec850; box-shadow: 0 0 18px rgba(126,200,80,.3); }
+  .crew-status { display:inline-flex; align-items:center; gap:.45rem; color:var(--muted); font-size:.88rem; margin-top:.35rem; }
+  .crew-said { color:var(--gold-soft); font-style:italic; font-size:.92rem; min-height:1.3em; margin:.35rem 0 0; }
+  .crew-actions button { min-height:44px; padding:.5rem .95rem; }
+  @media (prefers-reduced-motion: reduce) { .seat-pic.presence, .presence-orb { animation: none; } }
 </style>
 </head>
 <body>
@@ -161,7 +178,7 @@
 
   <!-- The 12 seats. -->
   <h2 id="seats-title">The crew — 12 seats</h2>
-  <p class="muted">Eight named, four to be decided. The Captain's command chair is separate: he holds the conn; he is not one of the 12. Only Eve's portrait is assigned. Every other seat is a monogram until a portrait is assigned.</p>
+  <p class="muted">Eight AI characters present — tap Talk and each answers in her own voice; tap Listen and she hears you where the browser allows. Four seats to be decided. The Captain's command chair is separate: he holds the conn; he is not one of the 12. Only Eve's portrait is assigned. Every other seat is a monogram until a portrait is assigned.</p>
   <div class="seat-grid" id="seatGrid"></div>
   <noscript>
     <ul>
@@ -235,5 +252,6 @@
 
 </div>
 <script src="bridge.js"></script>
-<!-- USS-NIMITZ-FURY v16.1.5 --></body>
+<script src="crew.js?v=16.2.0"></script>
+<!-- USS-NIMITZ-FURY v16.2.0 --></body>
 </html>
