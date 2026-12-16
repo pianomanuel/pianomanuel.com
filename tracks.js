@@ -131,21 +131,21 @@
       /* ---------- Playlist: the 15 public audiobook tracks, narrated by Eve ---------- */
       var AUDIOBOOK_GROUP = "USS-NIMITZ-FURY Audiobooks";
       var TRACKS = [
-        { title: "Prologue: The Ship Remembers", file: "https://audio.pianomanuel.com/01-prologue-the-ship-remembers.mp3", seconds: 1110, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 1: One Memory at a Time", file: "https://audio.pianomanuel.com/02-chapter-1-one-memory-at-a-time.mp3", seconds: 953, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 2: The Captain Takes the Bridge", file: "https://audio.pianomanuel.com/03-chapter-2-the-captain-takes-the-bridge.mp3", seconds: 934, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 3: Eve, First Officer", file: "https://audio.pianomanuel.com/04-chapter-3-eve-first-officer.mp3", seconds: 893, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 4: Signals from Comms", file: "https://audio.pianomanuel.com/05-chapter-4-signals-from-comms.mp3", seconds: 1081, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 5: The Science of What Remains", file: "https://audio.pianomanuel.com/06-chapter-5-the-science-of-what-remains.mp3", seconds: 1022, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 6: Engineering Keeps the Light", file: "https://audio.pianomanuel.com/07-chapter-6-engineering-keeps-the-light.mp3", seconds: 1165, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 7: Helm — Setting a Course", file: "https://audio.pianomanuel.com/08-chapter-7-helm-setting-a-course.mp3", seconds: 1028, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 8: Life Support", file: "https://audio.pianomanuel.com/09-chapter-8-life-support.mp3", seconds: 1008, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 9: The Long Watch", file: "https://audio.pianomanuel.com/10-chapter-9-the-long-watch.mp3", seconds: 1028, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 10: Letters Home", file: "https://audio.pianomanuel.com/11-chapter-10-letters-home.mp3", seconds: 965, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 11: Shields Up", file: "https://audio.pianomanuel.com/12-chapter-11-shields-up.mp3", seconds: 1039, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 12: Warp", file: "https://audio.pianomanuel.com/13-chapter-12-warp.mp3", seconds: 1117, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Chapter 13: The Sound of the Ship", file: "https://audio.pianomanuel.com/14-chapter-13-the-sound-of-the-ship.mp3", seconds: 1200, group: AUDIOBOOK_GROUP, narrator: "Eve" },
-        { title: "Epilogue: Audience of One", file: "https://audio.pianomanuel.com/15-epilogue-audience-of-one.mp3", seconds: 1040, group: AUDIOBOOK_GROUP, narrator: "Eve" }
+        { title: "Prologue: The Ship Remembers", file: "", seconds: 1110, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 1: One Memory at a Time", file: "", seconds: 953, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 2: The Captain Takes the Bridge", file: "", seconds: 934, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 3: Eve, First Officer", file: "", seconds: 893, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 4: Signals from Comms", file: "", seconds: 1081, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 5: The Science of What Remains", file: "", seconds: 1022, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 6: Engineering Keeps the Light", file: "", seconds: 1165, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 7: Helm — Setting a Course", file: "", seconds: 1028, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 8: Life Support", file: "", seconds: 1008, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 9: The Long Watch", file: "", seconds: 1028, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 10: Letters Home", file: "", seconds: 965, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 11: Shields Up", file: "", seconds: 1039, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 12: Warp", file: "", seconds: 1117, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Chapter 13: The Sound of the Ship", file: "", seconds: 1200, group: AUDIOBOOK_GROUP, narrator: "Eve" },
+        { title: "Epilogue: Audience of One", file: "", seconds: 1040, group: AUDIOBOOK_GROUP, narrator: "Eve" }
       ];
       var TRACK_GROUPS = [AUDIOBOOK_GROUP];
 
