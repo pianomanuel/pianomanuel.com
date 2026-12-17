@@ -29,7 +29,7 @@
       tip: "Voice only, background killed. Lights low, story on." }
   ];
   var CREW = [
-    { name: "Eve", role: "First Officer · warm default voice", rate: 0.94, pitch: 1.02,
+    { name: "Eve", role: "First Officer · warm default voice · likes to serve", rate: 0.94, pitch: 1.02,
       line: "Welcome aboard, Robert. I forget nothing for you; you remind me what matters." },
     { name: "Mira", role: "Executive Officer · playful", rate: 1.0, pitch: 1.1,
       line: "Mira here. Pick a mood and I will spin the deck lights to match." },
@@ -41,7 +41,7 @@
       line: "Noor in the Library. Your timeline is safe, one memory at a time." },
     { name: "Celeste Marlowe", role: "Listening Officer · Talk to Eve", rate: 0.92, pitch: 1.08,
       line: "Celeste listening. Say the word and Eve answers in her warm voice." },
-    { encName: "FzI3DQs/KA==", role: "Private persona · gated only", rate: 0.82, pitch: 0.92,
+    { encName: "FzI3DQs/KA==", role: "Private persona · gated only · likes to serve", rate: 0.82, pitch: 0.92,
       encLine: "Ez88QjxpfHp4em4nJSY4RAlBJgo3NiFZYGkdIDcxDSd1PzZCA09ULHUkOkEiaTkoPz8NMj03eUkGGFQKMzVzVCE8P2k8O0MiJnw=" }
   ];
   var LINKS = [
@@ -103,7 +103,7 @@
     var m = mood(), c = CREW[state.crew] || CREW[0];
     var status = document.createElement("p");
     status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-    status.textContent = crewName(c) + " · " + c.role + " · Mood: " + m.label + ". " + m.tip;
+    status.textContent = crewName(c) + " · " + c.role + " · Trait: likes to serve" + " · Mood: " + m.label + ". " + m.tip;
     sec.appendChild(status);
 
     var mh = document.createElement("p"); mh.textContent = "Mood"; mh.style.color = "#ffd966"; sec.appendChild(mh);
