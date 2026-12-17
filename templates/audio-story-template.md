@@ -3,8 +3,9 @@
 Apply this template to every new private story render unless Robert orders otherwise.
 
 ## Voice
-- Eve default voice (warm smooth female profile; ship uses closest device voice)
-- Composed Pendulum pacing, speed 70; paragraph, pause, then on; read slowly
+- PRIMARY: Warm Eve voice (feminine, American, mid-range, warm, smooth; Eve default)
+- ALTERNATE (saved): Composed Pendulum voice, speed 70 — use when Robert orders it; do not discard
+- Both: paragraph, pause, then on; read slowly
 - "Captain Robert" only in dominatrix command register; consent / Stop honoured
 
 ## Mix / mastering

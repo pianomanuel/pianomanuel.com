@@ -12,7 +12,8 @@ Encoding in source is obfuscation, not encryption; edge lock / D1-Worker is the 
 
 ## Audio template (saved)
 Repo: templates/audio-story-template.md
-- Eve default voice, Composed Pendulum speed 70, paragraph-pause, slow.
+- PRIMARY voice: Warm Eve (feminine, American, mid-range, warm, smooth).
+- ALTERNATE saved: Composed Pendulum, speed 70, paragraph-pause, slow — kept, use on Robert's order.
 - Voice only, background killed unless Robert orders a bed.
 - dbx/Dolby-style chain, mastered MP3 320 kbps max + WAV master.
 - NSFW 18+ PRIVATE ONLY filename/metadata; never published/shared.
