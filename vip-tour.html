@@ -38,7 +38,7 @@ canvas{width:100%;height:420px;display:block}.caption{position:absolute;left:1re
 </ol></section>
 <section class="card"><h2>Transcript</h2><p id="transcript">Welcome aboard the USS-NIMITZ-FURY. We fly in through the stars and land on the Bridge. Eve is here — she talks, she listens, she reminds you. Twelve crew, each at her station. Our first mission: help all people who suffer from clinical dementia. One memory, one relationship, one day at a time. You forget, we remind you.</p></section>
 <p class="muted">v16.8.0 · Captions + transcript · reduced-motion respected · no autoplay sound</p>
-</div><script>
+</div><script src="eve-voice.js?v=16.12.0"></script><script>
 var scenes=[["Welcome aboard. I am Robert. We fly in together.","FLY-IN"],["Through the stars — to the Bridge, the Alpha, one room.","THE BRIDGE"],["Eve greets you at landing. She talks. She listens.","Eve"],["Twelve crew, each at her station, each linked to her project.","CREW OF 12"],["Our mission: one memory, one relationship, one day at a time.","MISSION"],["You forget — we remind you. Welcome home.","HOME"]];
 var i=0,timer=null,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var cap=document.getElementById('cap'),cv=document.getElementById('c'),x=cv.getContext('2d');
@@ -51,6 +51,6 @@ function show(){cap.textContent=scenes[i][0];draw(i)}
 document.getElementById('play').onclick=function(){show();clearInterval(timer);timer=setInterval(function(){i=(i+1)%scenes.length;show();if(i===scenes.length-1)clearInterval(timer)},reduced?6000:4000)};
 document.getElementById('pause').onclick=function(){clearInterval(timer)};
 document.getElementById('motion').onclick=function(){reduced=true;cap.textContent='Motion reduced. Captions continue.'};
-document.getElementById('speak').onclick=function(){var u=new SpeechSynthesisUtterance(document.getElementById('transcript').textContent);u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};
+document.getElementById('speak').onclick=function(){var u=new SpeechSynthesisUtterance(document.getElementById('transcript').textContent);if(window.EveVoice)EveVoice.apply(u,{rate:.85});else u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};
 draw(0);
 </script></body></html>

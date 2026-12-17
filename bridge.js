@@ -220,8 +220,8 @@
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(line);
-      u.rate = 0.94; /* Eve's pace on the Bridge: unhurried (eve.js) */
-      u.pitch = 1.02;
+      if (window.EveVoice) { window.EveVoice.apply(u); } /* Eve, the ship's default voice */
+      else { u.rate = 0.94; u.pitch = 1.02; }
       window.speechSynthesis.speak(u);
     } catch (e) { /* speech is a courtesy here, never a blocker */ }
   }

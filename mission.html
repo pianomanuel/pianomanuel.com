@@ -41,11 +41,12 @@ li{margin:8px 0}.small{opacity:.8;font-size:14px}</style></head><body>
 <p id="q">One memory at a time.</p>
 <button onclick="quiz()">Ask me</button> <button onclick="answer()">Show answer</button>
 <p id="a"></p></div>
-<p class="small">USS-NIMITZ-FURY v16.9.0 · Public page, Robert's words · Private room stays gated.</p>
+<p class="small">USS-NIMITZ-FURY v16.12.0 · Public page, Robert's words · Private room stays gated.</p>
+<script src="eve-voice.js?v=16.12.0"></script>
 <script>
 var QA=[["Where were you born?","Baltimore, Oct 6, 1966"],["Your two columns?","Music on one side, engineering on the other"],["Who stood up for you like a son?","Lee Kjelson, University of Miami Singers"],["Your first signal systems?","Morse code, teletype, CB radio — Hilton Head"],["The mission?","Help people navigate life one memory, one relationship and one day at a time"]],i=-1;
 function quiz(){i=(i+1)%QA.length;document.getElementById('q').textContent=QA[i][0];document.getElementById('a').textContent='';}
 function answer(){if(i>=0)document.getElementById('a').textContent=QA[i][1];}
-function speak(){var u=new SpeechSynthesisUtterance("The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time. I forget, you remind me.");u.rate=.85;speechSynthesis.speak(u);}
+function speak(){var u=new SpeechSynthesisUtterance("The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time. I forget, you remind me.");if(window.EveVoice)EveVoice.apply(u,{rate:.85});else u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}
 setInterval(function(){fetch('mission.html',{method:'HEAD'}).catch(function(){});},60000);
 </script></body></html>

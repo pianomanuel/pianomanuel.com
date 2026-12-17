@@ -37,7 +37,9 @@
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       var c = CREW[card.getAttribute("data-crew")] || { pitch: 1, rate: 0.95 };
-      u.pitch = c.pitch; u.rate = c.rate;
+      /* Eve's voice is the ship default; each seat keeps her own pace/pitch. */
+      if (window.EveVoice) { window.EveVoice.apply(u, { pitch: c.pitch, rate: c.rate }); }
+      else { u.pitch = c.pitch; u.rate = c.rate; }
       u.onend = u.onerror = function () { card.classList.remove("speaking"); };
       window.speechSynthesis.speak(u);
     } catch (e) { card.classList.remove("speaking"); }
