@@ -12,6 +12,7 @@ function overlay(){
   d.innerHTML='<div style="max-width:26rem;border:1px solid #c9a227;padding:2rem;background:#0a0a0a;text-align:center">'
    +'<h2 style="color:#c9a227;margin-top:0">🔒 Locked — 18+ Only</h2>'
    +'<p>Listen / TTS audio is adults-only and passcode-locked by the Captain.</p>'
+   +'<p style="font-size:.9em">This is not Apple or Google sign-in \u2014 that is not configured on pianomanuel.com yet. No credit card, no payment. Just 18+ and the Captain passcode.</p>'
    +'<label style="display:block;margin:1rem 0"><input type="checkbox" id="hlAge"> I affirm I am 18 or older</label>'
    +'<input type="password" id="hlPass" placeholder="Captain passcode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;padding:.7rem;background:#111;color:#f5e6c4;border:1px solid #c9a227;box-sizing:border-box">'
    +'<p id="hlMsg" style="min-height:1.2em"></p>'

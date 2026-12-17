@@ -1755,25 +1755,22 @@
     </main>
 
     <!-- ================= CREW DOOR =================
-         Public placeholder for the crew door: verified sign-in and age
-         confirmation happen on the live ship. Nothing beyond this door
-         is part of the public tree. -->
+         Crew door sign-in, clarified Dec 16 2026: public open, no
+         payment; Listen = 18+ + Captain passcode; Apple/Google not
+         configured yet, no fake buttons. Nothing private behind it. -->
     <div class="login-overlay" id="loginOverlay" hidden>
       <div class="login-panel panel-3d" role="dialog" aria-modal="true" aria-labelledby="login-title">
-        <h2 id="login-title">Crew Door</h2>
+        <h2 id="login-title">Crew Door — Sign-in</h2>
         <div class="login-step" id="stepChoose">
-          <p class="door-note">Crew only beyond this door. Sign in with your verified account — age and identity are confirmed on the live ship before the door opens.</p>
-          <form id="loginForm" novalidate>
-            <label for="loginEmail">Email</label>
-            <input class="input-3d" id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@example.com" />
-            <label for="loginCode">Crew code</label>
-            <input class="input-3d" id="loginCode" name="code" type="password" autocomplete="current-password" placeholder="Your crew code" />
-            <div class="login-actions">
-              <button class="btn btn-3d-gold" type="submit">Sign in</button>
-              <button class="btn ghost btn-3d-ghost" type="button" data-close-login>Cancel</button>
-            </div>
-            <p class="login-msg" id="loginMsg" role="status" aria-live="polite"></p>
-          </form>
+          <p class="door-note"><strong>Public ship: open.</strong> No sign-in, no credit card, no payment — ever — to board pianomanuel.com.</p>
+          <p class="door-note"><strong>Listen:</strong> 18+ affirmation plus the Captain passcode. That is the only key today, and it works.</p>
+          <p class="door-note"><strong>Apple / Google sign-in:</strong> preferred, but <strong>not configured on pianomanuel.com yet</strong> — so there are no Apple or Google buttons here. A button that cannot sign you in would be a fake door.</p>
+          <p class="door-note">Beyond this crew door is closed on the public site. Nothing private sits behind it in the public tree.</p>
+          <div class="login-actions">
+            <button class="btn btn-3d-gold" type="button" id="loginUnlockListen">Unlock Listen</button>
+            <button class="btn ghost btn-3d-ghost" type="button" data-close-login>Stay on the public ship</button>
+          </div>
+          <p class="login-msg" id="loginMsg" role="status" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -1783,13 +1780,13 @@
       <div class="fine">USS-NIMITZ-FURY</div>
     </footer>
 
-    <script src="tracks.js?v=16.5.0"></script>
+    <script src="tracks.js?v=16.14.0"></script>
 
 
     <script src="eve-voice.js?v=16.12.0"></script>
-    <script src="eve.js?v=16.12.0"></script>
+    <script src="eve.js?v=16.14.0"></script>
     <script src="three.js"></script>
     <script src="flyin.js?v=16.13.0"></script>
   <script src="eve-animate.js?v=16.12.0"></script>
-  <script src="gate.js?v=16.5.0"></script><!-- USS-NIMITZ-FURY v16.13.0 --><nav style="text-align:center;padding:14px"><a href="opening.html">Opening</a> · <a href="lookback.html">Lookback</a> · <a href="sites.html">Make a Website</a></nav><script src="opening.js?v=16.13.0"></script></body>
+  <script src="gate.js?v=16.14.0"></script><!-- USS-NIMITZ-FURY v16.14.0 --><nav style="text-align:center;padding:14px"><a href="opening.html">Opening</a> · <a href="lookback.html">Lookback</a> · <a href="sites.html">Make a Website</a></nav><script src="opening.js?v=16.13.0"></script></body>
 </html>
