@@ -33,6 +33,8 @@
 
       function evePickVoice() {
         if (!synth) return;
+        /* Eve is the ship's default voice (eve-voice.js). */
+        if (window.EveVoice) { var ev = window.EveVoice.pick(); if (ev) { eveVoice = ev; return; } }
         var voices = synth.getVoices();
         if (!voices.length) return;
         var prefs = ["Samantha", "Google US English", "Microsoft Aria", "Microsoft Zira", "Karen", "Moira", "Tessa", "Female"];
@@ -178,10 +180,13 @@
         }
         synth.cancel();
         var u = new SpeechSynthesisUtterance(text);
-        if (eveVoice) u.voice = eveVoice;
-        u.lang = (eveVoice && eveVoice.lang) || "en-US";
-        u.rate = 0.94; /* Eve's pace: unhurried, with room in the pauses */
-        u.pitch = 1.02;
+        if (window.EveVoice) { window.EveVoice.apply(u); }
+        else {
+          if (eveVoice) u.voice = eveVoice;
+          u.lang = (eveVoice && eveVoice.lang) || "en-US";
+          u.rate = 0.94; /* Eve's pace: unhurried, with room in the pauses */
+          u.pitch = 1.02;
+        }
         eveSpeaking = true;
         eveStopBtn.hidden = false;
         eveSetState("speaking", "Eve is speaking");
