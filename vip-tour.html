@@ -53,4 +53,4 @@ document.getElementById('pause').onclick=function(){clearInterval(timer)};
 document.getElementById('motion').onclick=function(){reduced=true;cap.textContent='Motion reduced. Captions continue.'};
 document.getElementById('speak').onclick=function(){var u=new SpeechSynthesisUtterance(document.getElementById('transcript').textContent);if(window.EveVoice)EveVoice.apply(u,{rate:.85});else u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};
 draw(0);
-</script></body></html>
+</script><link rel="stylesheet" href="eve-persistent.css?v=16.15.0" /><script src="eve-persistent.js?v=16.15.0"></script></body></html>
