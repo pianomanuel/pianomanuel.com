@@ -49,4 +49,4 @@ function quiz(){i=(i+1)%QA.length;document.getElementById('q').textContent=QA[i]
 function answer(){if(i>=0)document.getElementById('a').textContent=QA[i][1];}
 function speak(){var u=new SpeechSynthesisUtterance("The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time. I forget, you remind me.");if(window.EveVoice)EveVoice.apply(u,{rate:.85});else u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}
 setInterval(function(){fetch('mission.html',{method:'HEAD'}).catch(function(){});},60000);
-</script></body></html>
+</script><link rel="stylesheet" href="eve-persistent.css?v=16.15.0" /><script src="eve-persistent.js?v=16.15.0"></script></body></html>
