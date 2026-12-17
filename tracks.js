@@ -282,6 +282,26 @@
       var bufferWaitTimer = null;
       var preloadedNext = -1;
 
+      /* Self-healing controller (ship-audio-controller.js v16.17.0):
+         one stream on phones, stall/error/offline recovery that
+         resumes in place, honest needs-tap instead of silent death.
+         Sources still come from gate.js after unlock only. */
+      var controller = (window.ShipAudio && audio) ? window.ShipAudio.create(audio, {
+        getSource: function () { return trackFile(current); },
+        onNext: function () { selectTrack((current + 1) % TRACKS.length, true); },
+        onPrev: function () { selectTrack((current - 1 + TRACKS.length) % TRACKS.length, true); },
+        onState: function (st) {
+          wantPlay = st.intent;
+          stalled = (st.state === "buffering" || st.state === "recovering" ||
+                     st.state === "offline");
+          if (st.message) noteEl.textContent = st.message;
+          renderPlayer();
+        },
+        onEnded: function () {
+          noteEl.textContent = "Track finished. Press play to hear it again, or choose another track.";
+        }
+      }) : null;
+
       function targetBufferSeconds() {
         var total = durOf(current);
         return Math.min(BUFFER_TARGET_SECONDS, Math.max(15, total * 0.35));
@@ -339,6 +359,17 @@
       function preloadNext() {
         var n = (current + 1) % TRACKS.length;
         if (preloadedNext === n || !preloader) return;
+        /* Phones carry one stream: no next-track preload competing
+           with the narration the Captain is trying to hear. */
+        if (controller && !controller.canPreloadNext(bufferedAhead())) {
+          if (preloader.getAttribute("src")) {
+            preloader.removeAttribute("src");
+            try { preloader.load(); } catch (e) {}
+          }
+          preloadedNext = -1;
+          updateBufferUI();
+          return;
+        }
         preloadedNext = n;
         try {
           preloader.src = trackFile(n);
@@ -349,19 +380,25 @@
 
       function loadCurrent() {
         wantPlay = false;
+        if (controller) controller.pause(); /* new selection: old intent ends */
         stalled = false;
         if (bufferWaitTimer) { clearTimeout(bufferWaitTimer); bufferWaitTimer = null; }
         var f = trackFile(current);
-        audio.preload = "auto";
+        if (controller) controller.setTrack(current, TRACKS[current].title);
         if (!f) { loaded = -1; updateBufferUI(); return; } /* locked: gate holds the files */
-        if (audio.getAttribute("src") !== f) audio.src = f;
         loaded = current;
-        audio.load();
+        if (controller) controller.load(); /* metadata-only on phones */
+        else {
+          audio.preload = "auto";
+          if (audio.getAttribute("src") !== f) audio.src = f;
+          audio.load();
+        }
         updateBufferUI();
       }
 
       function startPlaybackNow() {
         if (bufferWaitTimer) { clearTimeout(bufferWaitTimer); bufferWaitTimer = null; }
+        if (controller) { controller.play(); return; }
         var p = audio.play();
         if (p && p.catch) {
           p.catch(function () {
@@ -370,7 +407,6 @@
             renderPlayer();
           });
         }
-        if (!audio.paused && audio.readyState >= 3) noteEl.textContent = "Playing — recorded narration by Eve.";
       }
 
       function maybeStartBufferedPlay() {
@@ -423,7 +459,7 @@
         } else {
           wantPlay = false;
           if (bufferWaitTimer) { clearTimeout(bufferWaitTimer); bufferWaitTimer = null; }
-          audio.pause();
+          if (controller) controller.pause(); else audio.pause();
           noteEl.textContent = "Paused.";
         }
       });
@@ -444,7 +480,8 @@
         var target = cur + seconds;
         if (target < 0) target = 0;
         if (total > 0 && target > total) target = total;
-        try { audio.currentTime = target; } catch (e) {}
+        if (controller) controller.seekTo(target);
+        else { try { audio.currentTime = target; } catch (e) {} }
         renderProgress();
         if (seconds < 0) noteEl.textContent = "Back 30 seconds.";
         else noteEl.textContent = "Forward 30 seconds.";
@@ -464,9 +501,10 @@
         preloadNext();
         renderPlayer();
       });
+      /* waiting/stalled/error recovery lives in the controller;
+         these listeners only keep the UI honest. */
       audio.addEventListener("waiting", function () {
         stalled = true;
-        if (wantPlay) noteEl.textContent = "Buffering — the connection dipped; loading more before it continues…";
         renderPlayer();
       });
       audio.addEventListener("stalled", function () {
@@ -480,9 +518,8 @@
         renderPlayer();
       });
       audio.addEventListener("error", function () {
-        wantPlay = false;
-        stalled = false;
-        if (loaded >= 0) noteEl.textContent = "That track couldn't be loaded — check your connection and try again.";
+        /* Controller heals (reload + resume, backoff) and reports
+           honestly if it finally cannot. No silent dead end. */
         renderPlayer();
       });
 
@@ -494,7 +531,10 @@
         var frac = (clientX - rect.left) / rect.width;
         frac = Math.max(0, Math.min(1, frac));
         var total = durOf(current);
-        if (total > 0) audio.currentTime = frac * total;
+        if (total > 0) {
+          if (controller) controller.seekTo(frac * total);
+          else audio.currentTime = frac * total;
+        }
         renderProgress();
       }
       progTrack.addEventListener("click", function (e) { seekTo(e.clientX); });
@@ -512,7 +552,7 @@
             wantPlay = false;
             stalled = false;
             if (bufferWaitTimer) { clearTimeout(bufferWaitTimer); bufferWaitTimer = null; }
-            audio.pause();
+            if (controller) controller.stop(); else audio.pause();
             noteEl.textContent = "Manual controls only — nothing autoplays.";
           }
         });
