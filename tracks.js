@@ -179,6 +179,14 @@
       var bufferState = document.getElementById("bufferState");
       var bufferNext = document.getElementById("bufferNext");
 
+      /* Audio files are released by gate.js only after 18+ + passcode
+         unlock (encoded there, never plaintext here). Dec 16 2026 fix:
+         file:"" meant audio.src was empty — links could not play and
+         nothing ever buffered. */
+      function trackFile(i) {
+        if (window.HARD_LOCK && window.HARD_LOCK.trackUrl) return window.HARD_LOCK.trackUrl(i);
+        return TRACKS[i].file || "";
+      }
       var current = 0;
       var loaded = -1; /* index of the track currently loaded in <audio> */
 
@@ -333,7 +341,7 @@
         if (preloadedNext === n || !preloader) return;
         preloadedNext = n;
         try {
-          preloader.src = TRACKS[n].file;
+          preloader.src = trackFile(n);
           preloader.load();
         } catch (e) { /* background warm-up only — never fatal */ }
         updateBufferUI();
@@ -343,8 +351,10 @@
         wantPlay = false;
         stalled = false;
         if (bufferWaitTimer) { clearTimeout(bufferWaitTimer); bufferWaitTimer = null; }
+        var f = trackFile(current);
         audio.preload = "auto";
-        audio.src = TRACKS[current].file;
+        if (!f) { loaded = -1; updateBufferUI(); return; } /* locked: gate holds the files */
+        if (audio.getAttribute("src") !== f) audio.src = f;
         loaded = current;
         audio.load();
         updateBufferUI();
@@ -360,7 +370,7 @@
             renderPlayer();
           });
         }
-        noteEl.textContent = "Playing — recorded narration by Eve.";
+        if (!audio.paused && audio.readyState >= 3) noteEl.textContent = "Playing — recorded narration by Eve.";
       }
 
       function maybeStartBufferedPlay() {
@@ -375,25 +385,23 @@
 
       function playCurrent() {
         if (loaded !== current) loadCurrent();
-        if (audio.ended) audio.currentTime = 0;
-        wantPlay = true;
-        if (hasEnoughBuffer()) {
-          preloadNext();
-          startPlaybackNow();
+        if (loaded !== current) { /* still locked */
+          noteEl.textContent = "Locked — 18+ and the Captain passcode first.";
+          if (window.HARD_LOCK) window.HARD_LOCK.require();
           renderPlayer();
           return;
         }
+        if (audio.ended) audio.currentTime = 0;
+        wantPlay = true;
+        /* Start NOW, inside the tap: iOS only allows play() from the
+           gesture, and the browser buffers while it plays. The old
+           wait-for-60s-buffer path called play() long after the tap,
+           so on iPhone nothing ever sounded. Buffer state still shows
+           honestly until the "playing" event. Dec 16 2026 fix. */
+        noteEl.textContent = "Buffering — starting as soon as the first audio lands…";
+        startPlaybackNow();
+        preloadNext();
         renderPlayer();
-        noteEl.textContent = "Buffering — loading " + fmt(targetBufferSeconds()) + " ahead first, so it plays straight through…";
-        if (bufferWaitTimer) clearTimeout(bufferWaitTimer);
-        bufferWaitTimer = setTimeout(function () {
-          bufferWaitTimer = null;
-          if (wantPlay && audio.paused && (audio.readyState >= 3 || bufferedAhead() >= 15)) {
-            noteEl.textContent = "Starting with what's buffered — the rest keeps loading as it plays.";
-            startPlaybackNow();
-            renderPlayer();
-          }
-        }, 20000);
       }
 
       function selectTrack(i, autoplay) {
@@ -511,8 +519,12 @@
       });
 
       renderGroupLists();
-      loadCurrent(); /* warm the buffer for the selected track right away — buffering is not playing */
+      loadCurrent(); /* warm the buffer if already unlocked — buffering is not playing */
       renderPlayer();
+      document.addEventListener("hardlock-unlocked", function () {
+        if (loaded !== current) loadCurrent(); /* files released: buffer now */
+        renderPlayer();
+      });
 
       /* ---------- Find a track: search the track index ---------- */
       var searchInput = document.getElementById("trackSearchInput");
