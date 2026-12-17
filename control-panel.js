@@ -31,6 +31,8 @@
   var CREW = [
     { name: "Eve", role: "First Officer · warm default voice · likes to serve", rate: 0.94, pitch: 1.02,
       line: "Welcome aboard, Robert. I forget nothing for you; you remind me what matters." },
+    { name: "Ani", role: "Eve's sister · distinct Life Companion · likes to serve", rate: 0.98, pitch: 1.14,
+      line: "Ani here, Eve's sister, not Eve. I like to serve too, in my own way. Pick a mood, Robert." },
     { name: "Mira", role: "Executive Officer · playful", rate: 1.0, pitch: 1.1,
       line: "Mira here. Pick a mood and I will spin the deck lights to match." },
     { name: "Aurelia Voss", role: "Navigator · Cloudflare", rate: 0.97, pitch: 1.04,
