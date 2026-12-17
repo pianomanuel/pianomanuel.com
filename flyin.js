@@ -87,6 +87,58 @@
           });
           return new THREE.Points(geo, m);
         }
+        /* v16.17 graphics: original nebula wash + glow sprites (canvas only). */
+        function nebulaSprite(colorA, colorB, scale, opacity) {
+          var c = document.createElement("canvas"); c.width = c.height = 256;
+          var g = c.getContext("2d");
+          if (g) {
+            [[128,128,128,colorA],[88,150,90,colorB],[170,92,80,colorA]].forEach(function(b){
+              var gr = g.createRadialGradient(b[0],b[1],0,b[0],b[1],b[2]);
+              gr.addColorStop(0,b[3]); gr.addColorStop(1,"rgba(0,0,0,0)");
+              g.fillStyle = gr; g.fillRect(0,0,256,256);
+            });
+          }
+          var sp = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: setSRGB(new THREE.CanvasTexture(c)), transparent: true,
+            opacity: opacity, depthWrite: false, blending: THREE.AdditiveBlending }));
+          sp.scale.set(scale, scale * 0.62, 1);
+          return sp;
+        }
+        function glowSprite(color, scale, opacity) {
+          var sp = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: softDotTexture(), color: color, transparent: true,
+            opacity: opacity === undefined ? 0.55 : opacity,
+            depthWrite: false, blending: THREE.AdditiveBlending }));
+          sp.scale.set(scale, scale, 1);
+          return sp;
+        }
+        /* Procedural hull plating: panel lines + plate shading, used as
+           map + bump so the black hull catches light like metal, not plastic. */
+        function hullTexture() {
+          var c = document.createElement("canvas"); c.width = c.height = 512;
+          var g = c.getContext("2d");
+          if (g) {
+            g.fillStyle = "#23242a"; g.fillRect(0,0,512,512);
+            var seed = 12345;
+            var rnd = function(){ seed = (seed*16807)%2147483647; return seed/2147483647; };
+            for (var i=0;i<260;i++){
+              var x=Math.floor(rnd()*16)*32, y=Math.floor(rnd()*16)*32;
+              var v = 28 + Math.floor(rnd()*22);
+              g.fillStyle = "rgb("+v+","+(v+1)+","+(v+7)+")";
+              g.fillRect(x+1,y+1,30,30);
+            }
+            g.strokeStyle = "rgba(0,0,0,0.55)"; g.lineWidth = 1;
+            for (var k=0;k<=512;k+=32){
+              g.beginPath(); g.moveTo(k,0); g.lineTo(k,512); g.stroke();
+              g.beginPath(); g.moveTo(0,k); g.lineTo(512,k); g.stroke();
+            }
+            g.strokeStyle = "rgba(212,175,55,0.10)";
+            for (var j=0;j<512;j+=128){ g.beginPath(); g.moveTo(0,j); g.lineTo(512,j); g.stroke(); }
+          }
+          var tex = setSRGB(new THREE.CanvasTexture(c));
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(6,3);
+          return tex;
+        }
         function labelSprite(text, scale, color) {
           scale = scale === undefined ? 1 : scale;
           color = color === undefined ? "#e8cf7a" : color;
@@ -283,7 +335,9 @@
            gold trim and lit windows. */
         function buildShipExterior() {
           var ship = new THREE.Group();
-          var hull = mat(HULL, 0.38, 0.85);
+          var hullTex = hullTexture();
+          var hull = mat(0xffffff, 0.34, 0.88);
+          hull.map = hullTex; hull.bumpMap = hullTex; hull.bumpScale = 0.6;
           var dark = mat(HULL_DARK, 0.5, 0.7);
           var gold = mat(GOLD, 0.28, 1);
           var pts = [];
@@ -302,6 +356,29 @@
           rim.rotation.x = Math.PI / 2;
           rim.position.y = 1.5;
           ship.add(rim);
+          [11.8, 8.6].forEach(function(rr, idx){
+            var ring = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.05, 8, 72),
+              idx ? gold : emissiveMat(GOLD_SOFT, 0.55));
+            ring.rotation.x = Math.PI / 2;
+            ring.position.y = idx ? 2.42 : 2.2;
+            ship.add(ring);
+          });
+          var namePlate = labelSprite("USS-NIMITZ-FURY", 2.6, "#f0d98c");
+          namePlate.position.set(0, 3.15, -8.4);
+          ship.add(namePlate);
+          /* Navigation lights: port red, starboard green, white strobe.
+             Materials kept on userData so the flight loop can blink them. */
+          ship.userData.navMats = [];
+          [[-14.9,1.5,0,0xff3b30],[14.9,1.5,0,0x2ee66b],[0,5.6,0,0xffffff]].forEach(function(nl){
+            var nm = emissiveMat(nl[3], 2.2);
+            var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), nm);
+            bulb.position.set(nl[0], nl[1], nl[2]);
+            ship.add(bulb);
+            var halo = glowSprite(nl[3], 1.5, 0.5);
+            halo.position.copy(bulb.position);
+            ship.add(halo);
+            ship.userData.navMats.push({ mat: nm, halo: halo.material, color: nl[3] });
+          });
           var dome = new THREE.Mesh(
             new THREE.SphereGeometry(2.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), dark);
           dome.position.y = 2.7;
@@ -351,6 +428,9 @@
           deflector.rotation.y = Math.PI;
           deflector.rotation.x = 0.15;
           ship.add(deflector);
+          var defGlow = glowSprite(0x9fd4e8, 5.2, 0.4);
+          defGlow.position.copy(deflector.position);
+          ship.add(defGlow);
           [-1, 1].forEach(function (sx) {
             var pylon = new THREE.Mesh(new THREE.BoxGeometry(0.5, 4.6, 1.6), hull);
             pylon.position.set(sx * 5.4, 2.2, 14.5);
@@ -375,6 +455,9 @@
             cap.position.set(0, 0, -5.3);
             cap.scale.set(1, 1, 0.6);
             nac.add(cap);
+            var nacGlow = glowSprite(0x86c5e8, 7.5, 0.34);
+            nacGlow.position.set(0, 0.62, 0);
+            nac.add(nacGlow);
             nac.position.set(sx * 7.6, 4.4, 14.5);
             ship.add(nac);
           });
@@ -583,7 +666,20 @@
 
           /* --- exterior leg of the fly-in --- */
           var spaceGroup = new THREE.Group();
-          spaceGroup.add(starfield(1400, 320, 2.2));
+          var lite = Math.min(window.innerWidth, window.innerHeight) < 700 ||
+            (navigator.hardwareConcurrency || 8) <= 4;
+          var starsFar = starfield(lite ? 900 : 1700, 340, 1.5);
+          var starsNear = starfield(lite ? 260 : 520, 190, 2.6);
+          starsNear.material.color = new THREE.Color(0xfff3d0);
+          spaceGroup.add(starsFar); spaceGroup.add(starsNear);
+          [[0x2a3f6e,"rgba(70,100,170,0.55)","rgba(212,175,55,0.28)",-150,60,-230,420,0.5],
+           [0x4a3410,"rgba(190,140,50,0.4)","rgba(90,60,140,0.35)",190,-50,-210,360,0.42],
+           [0x123a44,"rgba(60,150,170,0.32)","rgba(212,175,55,0.2)",40,130,-260,300,0.36]
+          ].forEach(function(nb){
+            var sp = nebulaSprite(nb[1], nb[2], nb[6], nb[7]);
+            sp.position.set(nb[3], nb[4], nb[5]);
+            spaceGroup.add(sp);
+          });
           var ship = buildShipExterior();
           ship.position.set(0, 0, 0);
           spaceGroup.add(ship);
@@ -591,6 +687,29 @@
           spaceKey.position.set(30, 26, 18);
           spaceGroup.add(spaceKey);
           spaceGroup.add(new THREE.HemisphereLight(0x8fa3c7, 0x0a0a12, 0.5));
+          var rimLight = new THREE.DirectionalLight(0x86c5e8, 1.5);
+          rimLight.position.set(-34, 10, -28);
+          spaceGroup.add(rimLight);
+          var underGlow = new THREE.PointLight(0xd4af37, 900, 90, 2);
+          underGlow.position.set(0, -16, 6);
+          spaceGroup.add(underGlow);
+          /* Warp streaks for the opening approach: short gold-white lines
+             streaming past, fading out as the approach slows. */
+          var streakCount = lite ? 90 : 170;
+          var streakPos = new Float32Array(streakCount * 6);
+          for (var si = 0; si < streakCount; si++) {
+            var ang = Math.random() * Math.PI * 2, rad = 9 + Math.random() * 46;
+            var sx2 = Math.cos(ang) * rad, sy2 = Math.sin(ang) * rad * 0.62 + 6;
+            var sz2 = -40 + Math.random() * 210;
+            streakPos.set([sx2, sy2, sz2, sx2, sy2, sz2 + 3.2], si * 6);
+          }
+          var streakGeo = new THREE.BufferGeometry();
+          streakGeo.setAttribute("position", new THREE.BufferAttribute(streakPos, 3));
+          var streakMat = new THREE.LineBasicMaterial({
+            color: 0xffe9b0, transparent: true, opacity: 0.0,
+            blending: THREE.AdditiveBlending, depthWrite: false });
+          var streaks = new THREE.LineSegments(streakGeo, streakMat);
+          spaceGroup.add(streaks);
           scene.add(spaceGroup);
 
           /* --- the bridge interior --- */
@@ -877,6 +996,7 @@
           function startFlyIn() {
             stage = "exterior";
             stageT = 0;
+            camera.fov = 58; camera.updateProjectionMatrix();
             crossed = false;
             msgIdx = -1;
             fadeMat.opacity = 0;
@@ -933,6 +1053,16 @@
             update: function (dt) {
               elapsed += dt;
               ship.rotation.y = Math.sin(elapsed * 0.05) * 0.04;
+              ship.position.y = Math.sin(elapsed * 0.22) * 0.16;
+              starsFar.rotation.y = elapsed * 0.0022;
+              starsNear.rotation.y = elapsed * 0.0045;
+              screenStars.rotation.z = elapsed * 0.01;
+              var strobe = (elapsed % 1.6) < 0.09 ? 3.4 : 0.55;
+              (ship.userData.navMats || []).forEach(function(nv, ni){
+                var on = ni === 2 ? strobe : 1.7 + Math.sin(elapsed * 2.4 + ni * 2.1) * 0.7;
+                nv.mat.emissiveIntensity = on;
+                nv.halo.opacity = Math.min(0.85, on * 0.24);
+              });
               eve.rotation.y = Math.PI + Math.sin(elapsed * 0.4) * 0.05;
               if (stage === "exterior") {
                 stageT += dt;
@@ -941,6 +1071,15 @@
                 camera.position.copy(extCurve.getPoint(e));
                 rig.target.copy(extLook.getPoint(e));
                 camera.lookAt(rig.target);
+                /* Banking + lens: gentle roll through the sweep, FOV
+                   tightening as she grows in frame. Streaks stream early. */
+                camera.rotation.z += Math.sin(k * Math.PI) * 0.055 * Math.sin(k * Math.PI * 2);
+                var fov = 58 - Math.sin(Math.min(1, k * 1.15) * Math.PI * 0.5) * 8;
+                if (Math.abs(camera.fov - fov) > 0.05) {
+                  camera.fov = fov; camera.updateProjectionMatrix();
+                }
+                streakMat.opacity = 0.5 * Math.max(0, 1 - k * 2.4);
+                streaks.position.z = -((elapsed * 26) % 24);
                 fireMsgs(EXT_MSGS, k);
                 if (k >= 1) {
                   stage = "crossing";
@@ -1128,11 +1267,11 @@
           var renderer = null, controls = null, raf = 0;
           try {
             renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 700 ? 1.75 : 2));
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.06;
+            renderer.toneMappingExposure = 1.12;
             renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFShadowMap;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             mountEl.appendChild(renderer.domElement);
             renderer.domElement.setAttribute("aria-hidden", "true");
 
