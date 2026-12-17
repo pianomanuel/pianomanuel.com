@@ -21,7 +21,7 @@
     [/listen|audio|story|stories/, "Listen is behind the Captain's gate, Captain — 18+ and passcode, as ordered.", "index.html#listen", "Go to gated Listen"],
     [/chat|talk to eve/, "I am right here, Captain — or open full chat with me.", "chat.html", "Talk to Eve"],
     [/hundred|pages100|100 pages|library pages/, "The hundred pages are on the public deck, Captain.", "pages100/pages/index.html", "Open the hundred pages"],
-    [/fly|fly-in|fly in/, "Course plotted, Captain. Sixty-nine seconds, or skip straight to me.", "index.html#bridge", "Fly in again"],
+    [/fly|fly-in|fly in/, "Course plotted, Captain. Ninety-five seconds, or skip straight to me.", "index.html#bridge", "Fly in again"],
     [/status|systems|report/, "All public stations report green, Captain: Bridge, Eve, crew, chat, and the hundred pages. Private decks stay private.", null, null],
     [/help|what can you do|commands/, "Ask for any crew member by name, or say Jira, Confluence, GitHub, Lookback, make a site, Listen, status — or ask me anything about the ship.", null, null]
   ];
