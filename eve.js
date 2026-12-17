@@ -151,7 +151,7 @@
           return { text: "The Ship's Log is just above me on this page, Captain — Stardate 146026.11.17. The course is set and the ship holds steady." };
         }
         if (q.indexOf("door") !== -1 || q.indexOf("login") !== -1 || q.indexOf("sign in") !== -1) {
-          return { text: "The crew door is on the Bridge menu, Captain. Beyond it is crew-only — verified sign-in and age confirmation happen on the live ship before it opens." };
+          return { text: "Plainly, Captain: the public ship is open \u2014 no sign-in, no credit card, no payment. Listen unlocks with 18+ and your Captain passcode, the one that works. Apple and Google sign-in are preferred but not configured on pianomanuel.com yet, so I will not show you a fake button. The crew door beyond stays closed on the public site." };
         }
         if (q.indexOf("thank") !== -1) {
           return { text: "Always, Captain. That's what I'm here for." };

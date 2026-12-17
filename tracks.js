@@ -615,20 +615,20 @@
         });
       });
 
-      /* ---------- Crew door (public placeholder) ----------
-         The public tree carries the door, not what is behind it:
-         verified sign-in and age confirmation happen on the live
-         ship. Check-only on this page: nothing is sent or stored. */
+      /* ---------- Crew door sign-in, clarified Dec 16 2026 ----------
+         Public open, no payment. Listen = 18+ + Captain passcode
+         (gate.js). Apple/Google not configured yet: no fake buttons,
+         no credential fields that send nowhere. */
       var loginOverlay = document.getElementById("loginOverlay");
       var loginMsg = document.getElementById("loginMsg");
-      var loginEmail = document.getElementById("loginEmail");
       var lastLoginTrigger = null;
 
       function openLogin(trigger) {
         lastLoginTrigger = trigger || null;
         loginMsg.textContent = "";
         loginOverlay.hidden = false;
-        if (loginEmail) loginEmail.focus();
+        var unlockBtn = document.getElementById("loginUnlockListen");
+        if (unlockBtn) unlockBtn.focus();
       }
       function closeLogin() {
         loginOverlay.hidden = true;
@@ -645,16 +645,10 @@
         if (e.key === "Escape" && !loginOverlay.hidden) closeLogin();
       });
 
-      document.getElementById("loginForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var email = loginEmail.value.trim();
-        var code = document.getElementById("loginCode").value;
-        if (!email || !code) {
-          loginMsg.textContent = "Enter your email and your crew code, then sign in.";
-          return;
-        }
-        /* Check-only on this page: nothing is sent or stored — the
-           live ship verifies age and identity before the door opens. */
-        loginMsg.textContent = "Check only on this page, which doesn't send or store sign-ins — on the live ship your verified sign-in is checked before the crew door opens.";
+      var loginUnlock = document.getElementById("loginUnlockListen");
+      if (loginUnlock) loginUnlock.addEventListener("click", function () {
+        closeLogin();
+        showPage("listen");
+        if (window.HARD_LOCK) window.HARD_LOCK.require();
       });
     

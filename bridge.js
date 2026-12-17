@@ -201,13 +201,12 @@
   }
   function nextView() { showView(viewIndex + 1); }
 
-  /* The elevator door. Below decks is crew-only: the door asks for
-     verified sign-in and age confirmation, and it does not open from
-     the public deck. Nothing beyond the door is in this tree. */
+  /* The elevator door, clarified Dec 16 2026: public open, Listen =
+     18+ + Captain passcode, Apple/Google not configured yet. */
   function takeElevator() {
     if (typeof document === "undefined") { return; }
     var note = document.getElementById("elevatorNote");
-    if (note) { note.textContent = "This door is crew-only — verified sign-in and age confirmation are required before it opens, on the live ship."; }
+    if (note) { note.textContent = "Crew door: the public ship is open \u2014 no sign-in, no payment. Listen unlocks with 18+ plus the Captain passcode. Apple/Google sign-in is not configured on pianomanuel.com yet, so there is no fake button. Beyond this door stays closed on the public site."; }
   }
 
   /* Talk to Eve on the Bridge. The browser's speechSynthesis is the
