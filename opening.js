@@ -1,4 +1,4 @@
-/* USS-NIMITZ-FURY — Floating Open (original, v16.10.0)
+/* USS-NIMITZ-FURY — Floating Open (original, v16.13.0 — lengthened to 45s Dec 16, 2026)
    Robert, Dec 16 2026: "instead of a static fly in, maybe create the
    floating into space like a famous space-film open, but not that film."
    So: our own words, our own ship, drifting — ivory and gold, centered,
@@ -90,6 +90,7 @@
     document.removeEventListener("keydown", onKey);
     if (standalone) { location.href = goBridge ? "bridge.html" : "index.html"; return; }
     if (goBridge) {
+      if (typeof window.showPage === "function") window.showPage("bridge");
       var el = document.getElementById("bridge-title") ||
                document.getElementById("bridge3dMount");
       if (el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
@@ -102,6 +103,6 @@
   root.querySelector('[data-fo="skip"]').addEventListener("click", function () { close(false); });
   root.querySelector('[data-fo="enter"]').focus({ preventScroll: true });
   /* Drift ends on its own after the last line lands; never traps anyone. */
-  if (!reduced) timer = setTimeout(function () { close(false); }, 30000);
+  if (!reduced) timer = setTimeout(function () { close(false); }, 45000);
   window.ussFloatingOpen = { close: close };
 })();

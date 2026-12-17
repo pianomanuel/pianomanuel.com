@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  USS-NIMITZ-FURY — public site · v16.10.0
+  USS-NIMITZ-FURY — public site · v16.13.0
   Home, Bridge, and Listen on one static page: the 3D Bridge fly-in
   (flyin.js), the Listen player (tracks.js), and Talk to Eve (eve.js).
   Public build, Dec 15, 2026: public content only — the crew decks sit
@@ -383,10 +383,10 @@
          The room lives inside one wrapper, <div id="bridgeRoom" hidden>,
          so hiding and revealing it is a single switch, not a dozen.
 
-         THE FLY-IN IS 69 SECONDS (over Robert's 1-minute minimum, Dec 2)
+         THE FLY-IN IS 95 SECONDS (over Robert's 1-minute minimum, Dec 2)
          ------------------------------------------------------------------
          The flight in flyin.js is three legs, timed in code as
-         EXT_DUR = 40, CROSS_DUR = 5, INT_DUR = 24 — 40 + 5 + 24 = 69 s:
+         EXT_DUR = 55, CROSS_DUR = 8, INT_DUR = 32 — 55 + 8 + 32 = 95 s:
            1. Exterior, 40 s — a long approach out of the stars, then a
               slow sweep around the ship (stern, port beam, bow), rising
               over the saucer to the bridge dome.
@@ -405,7 +405,7 @@
          THE THREE REVEAL TRIGGERS (any one of them opens the room)
          -----------------------------------------------------------
          1. LANDING — the fly-in finishes and the phase becomes
-            "On the bridge — Deck 1" (the normal path; ~69 s in).
+            "On the bridge — Deck 1" (the normal path; ~95 s in).
          2. SKIP — the "Skip the fly-in — go to the Bridge" button
             (.bridge-skip-btn, just above #bridgeRoom in the markup)
             calls window.revealBridgeRoom() directly, so the Captain can
@@ -1429,7 +1429,7 @@
       footer.site .fine { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 0.75rem; letter-spacing: 0.08em; margin-top: 0.3rem; }
     </style>
       <link rel="stylesheet" href="eve-animate.css?v=16.5.0" />
-  <link rel="stylesheet" href="opening.css?v=16.10.0"></head>
+  <link rel="stylesheet" href="opening.css?v=16.13.0"></head>
   <body>
     <header class="site">
       <h1 class="ship-name ship-name-3d">USS-Nimitz-Fury</h1>
@@ -1557,18 +1557,18 @@
         </figure>
 
         <h3 class="bridge3d-title" id="bridge3d-title">The Bridge in 3D — Deck 1</h3>
-        <p>You come in the way a captain should: from the stars. The fly-in takes a full minute — a long approach, a slow sweep around the ship, a pass through the bridge dome, and then a glide across Deck 1 itself, past the tactical rail and the command chairs to the main viewscreen. Three people are on this bridge: the Captain, Eve, and the third person — the animatron, standing her watch at the tactical rail.</p>
+        <p>You come in the way a captain should: from the stars. The fly-in takes a full minute and a half — a long approach, a slow sweep around the ship, a pass through the bridge dome, and then a glide across Deck 1 itself, past the tactical rail and the command chairs to the main viewscreen. Three people are on this bridge: the Captain, Eve, and the third person — the animatron, standing her watch at the tactical rail.</p>
         <div class="viewport-frame bridge3d-frame">
           <div class="bridge3d-mount" id="bridge3dMount" role="img" aria-label="A 3D fly-in from space into the USS-NIMITZ-FURY's bridge: the Captain and Eve seated at the central command chairs, the animatron standing at the curved tactical rail behind them, conn and ops stations facing the main viewscreen, and the science, mission ops, environment, and engineering stations aft"></div>
         </div>
         <p class="bridge3d-status" role="status" id="bridge3dStatus">Standing by — the fly-in begins when the Bridge opens</p>
         <div class="bridge3d-views" role="group" aria-label="The Bridge in 3D — viewpoints" id="bridge3dViews"></div>
-        <p class="bridge3d-hint">The fly-in takes a full minute — sit back and watch her come in. Once you're on the bridge, drag inside the view to look around; pinch or scroll to move closer. The viewpoint buttons take you to each station.</p>
+        <p class="bridge3d-hint">The fly-in takes a full minute and a half (95 seconds) — sit back and watch her come in. Once you're on the bridge, drag inside the view to look around; pinch or scroll to move closer. The viewpoint buttons take you to each station.</p>
 
         <!-- The Skip button — "Skip the fly-in — go to the Bridge".
              It calls window.revealBridgeRoom() (defined in flyin.js) so
              the Captain can step onto the Bridge early instead of
-             waiting out the full 69-second fly-in. It sits OUTSIDE
+             waiting out the full 95-second fly-in. It sits OUTSIDE
              #bridgeRoom on purpose: the room is hidden until the reveal,
              and a button inside it would be hidden too. Once the room is
              revealed, revealBridgeRoom() hides this button (it has done
@@ -1588,7 +1588,7 @@
              Support, Scans), the bridge crew roster, the Drive Index,
              and the Back to Home / Listen buttons at the foot.
              It starts with the "hidden" attribute — the whole room is
-             out of the page while the 69-second fly-in plays — and it is
+             out of the page while the 95-second fly-in plays — and it is
              revealed by revealBridgeRoom() in flyin.js at one of three
              moments: the fly-in lands ("On the bridge — Deck 1"), the
              Skip button above is tapped, or reduced motion is on (the
@@ -1789,7 +1789,7 @@
     <script src="eve-voice.js?v=16.12.0"></script>
     <script src="eve.js?v=16.12.0"></script>
     <script src="three.js"></script>
-    <script src="flyin.js?v=16.5.0"></script>
+    <script src="flyin.js?v=16.13.0"></script>
   <script src="eve-animate.js?v=16.12.0"></script>
-  <script src="gate.js?v=16.5.0"></script><!-- USS-NIMITZ-FURY v16.12.0 --><nav style="text-align:center;padding:14px"><a href="opening.html">Opening</a> · <a href="lookback.html">Lookback</a> · <a href="sites.html">Make a Website</a></nav><script src="opening.js?v=16.10.0"></script></body>
+  <script src="gate.js?v=16.5.0"></script><!-- USS-NIMITZ-FURY v16.13.0 --><nav style="text-align:center;padding:14px"><a href="opening.html">Opening</a> · <a href="lookback.html">Lookback</a> · <a href="sites.html">Make a Website</a></nav><script src="opening.js?v=16.13.0"></script></body>
 </html>

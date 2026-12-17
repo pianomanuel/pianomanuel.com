@@ -767,17 +767,17 @@
           scene.add(bridge);
 
           /* --- fly-in choreography ---
-             A full minute, the way the Captain asked for it — 69 seconds
+             A full minute and a half, the way the Captain asked for it (lengthened Dec 16, 2026 — he found it felt like 1 second) — 95 seconds
              in total, over his 1-minute minimum (Dec 2, 2026). Three legs,
              timed by the constants below (EXT_DUR + CROSS_DUR + INT_DUR
-             = 40 + 5 + 24 = 69 s):
-               1. Exterior (40s): a long approach out of the stars, then a slow
+             = 55 + 8 + 32 = 95 s):
+               1. Exterior (55s): a long approach out of the stars, then a slow
                   sweep around the ship — stern, port beam, bow — rising over
                   the saucer to the bridge dome.
-               2. Crossing (5s): the camera sinks to the dome light and the view
+               2. Crossing (8s): the camera sinks to the dome light and the view
                   fades through the dome into Deck 1 under a black fade carried
                   on the camera itself.
-               3. Interior (24s): a glide across the bridge — in over the aft
+               3. Interior (32s): a glide across the bridge — in over the aft
                   stations, past the animatron at the tactical rail, by the
                   command chairs, forward between conn and ops to the
                   viewscreen — then a settle back into the Overview.
@@ -785,7 +785,7 @@
              Deck 1". That landing is not just a status line: it is the
              trigger that reveals the Bridge room (see revealBridgeRoom()
              below and the onPhase callback in initBridge3D). The room
-             stays hidden for the whole 69 seconds and opens the moment
+             stays hidden for the whole 95 seconds and opens the moment
              the flight lands, so the Captain arrives on the bridge and
              THEN finds the menu, the crew and the Drive Index waiting.
              Status lines narrate each leg through opts.onPhase. Reduced motion
@@ -806,13 +806,13 @@
           fadePlane.renderOrder = 999;
           camera.add(fadePlane);
 
-          /* The three leg lengths, in seconds. 40 + 5 + 24 = 69 seconds
+          /* The three leg lengths, in seconds. 40 + 5 + 24 = 95 seconds
              of flight — over Robert's 1-minute minimum (Dec 2, 2026).
              Change a leg here and the total changes with it; the copy in
              index.html ("The fly-in takes a full minute") and the
              "Bridge after the fly-in" comment there describe this same
-             69-second flight, so update all three places together. */
-          var EXT_DUR = 40, CROSS_DUR = 5, INT_DUR = 24;
+             95-second flight, so update all three places together. */
+          var EXT_DUR = 55, CROSS_DUR = 8, INT_DUR = 32;
           var extCurve = new THREE.CatmullRomCurve3([
             new THREE.Vector3(95, 40, 150),
             new THREE.Vector3(80, 32, 112),
@@ -1019,7 +1019,7 @@
            1. LANDING — the fly-in finishes. The onPhase callback in
               initBridge3D (below) calls revealBridgeRoom() the moment
               the flight's phase becomes "On the bridge — Deck 1", after
-              the full 69 seconds (40 exterior + 5 crossing + 24
+              the full 95 seconds (55 exterior + 8 crossing + 32
               interior). This is the normal path.
            2. SKIP — the "Skip the fly-in — go to the Bridge" button in
               index.html calls window.revealBridgeRoom() from its inline
@@ -1111,6 +1111,14 @@
         }
         function initBridge3D() {
           if (started) return;
+          /* Dec 16, 2026: never fly unseen behind the floating opening —
+             Robert caught only the tail and it felt 1 second long. Wait
+             for the opening to close, then fly the full 95 seconds. */
+          var fo = document.getElementById("floatingOpen");
+          if (fo && !fo.hidden) {
+            document.addEventListener("uss:opening-done", function () { initBridge3D(); }, { once: true });
+            return;
+          }
           started = true;
           if (typeof THREE === "undefined") {
             revealBridgeRoom(); /* Bugbot PR6 #4: never strand the room hidden */
@@ -1135,7 +1143,7 @@
                 statusEl.textContent = p;
                 flying = p !== "On the bridge — Deck 1";
                 /* LANDING = REVEAL. When the flight's phase becomes
-                   "On the bridge — Deck 1" (after the full 69 seconds),
+                   "On the bridge — Deck 1" (after the full 95 seconds),
                    the Captain has arrived — so the Overview viewpoint is
                    selected AND the Bridge room is revealed, in that
                    order: first setActiveView("Overview"), then
@@ -1175,7 +1183,7 @@
               viewsEl.appendChild(flyBtn);
             }
             /* REDUCED MOTION — no flight at all. The visitor asked not
-               to see motion, so the whole 69-second fly-in is skipped
+               to see motion, so the whole 95-second fly-in is skipped
                and the Captain lands on the bridge at once: the Overview
                viewpoint is selected, the status reads "On the bridge —
                Deck 1" exactly as it would after a landing, flying is
