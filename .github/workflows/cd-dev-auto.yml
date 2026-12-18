@@ -1,0 +1,167 @@
+# =============================================================================
+# Automated CD for DEV only — KAN-164
+# Target repo: pianomanuel/pianomanuel.com -> .github/workflows/cd-dev-auto.yml
+#
+# Status 2026-12-17: pianomanuel.com has NO "dev" branch and NO dev preview
+# target yet. This workflow stays inert until both exist and Robert approves.
+#
+# What it does on every push to dev:
+#   1. ZC-1 smoke on the dev build (private paths 404, public pages gated,
+#      JS syntax, internal links) via scripts/sqa_check.py
+#   2. No-private/NSFW + audio + secret scan
+#   3. Publishes the dev build ONLY as a GitHub Actions artifact
+#      ("dev-preview-<sha>"), downloadable by Robert for review.
+# It never deploys to prod, never touches the GitHub Pages source branch
+# (USS-NIMITZ-FURY), never touches DNS, and needs no secrets.
+# A hosted dev preview (free Cloudflare Pages preview project) is left as an
+# optional later step that Robert must approve, because it would be public.
+# =============================================================================
+name: CD dev (auto, preview artifact only)
+
+"on":
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-dev
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    name: Refuse to run anywhere except dev
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Branch guard
+        run: |
+          set -euo pipefail
+          echo "ref=$GITHUB_REF"
+          if [ "$GITHUB_REF" != "refs/heads/dev" ]; then
+            echo "::error::Dev CD only runs on refs/heads/dev. Refusing."
+            exit 1
+          fi
+
+  zc1-smoke:
+    name: ZC-1 smoke on dev build
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out dev
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Confirm SQA script and config exist
+        run: |
+          set -euo pipefail
+          test -f scripts/sqa_check.py || { echo "::error::scripts/sqa_check.py missing"; exit 1; }
+          test -f config/sqa.json || { echo "::error::config/sqa.json missing"; exit 1; }
+
+      - name: Serve dev build locally (exported tree, no .git, like GitHub Pages)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dev-site
+          git archive --format=tar HEAD | tar -x -C /tmp/dev-site
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory /tmp/dev-site >/tmp/http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 0.5; done
+          python3 - <<'PY'
+          import json
+          cfg = json.load(open("config/sqa.json"))
+          cfg["base_url"] = "http://127.0.0.1:8080"
+          json.dump(cfg, open("/tmp/sqa-local.json", "w"), indent=2)
+          PY
+
+      - name: Run ZC-1 smoke
+        run: python3 scripts/sqa_check.py --mode smoke --config /tmp/sqa-local.json --out sqa-zc1-dev.json
+
+      - name: Upload ZC-1 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqa-zc1-dev-${{ github.sha }}
+          path: sqa-zc1-dev.json
+          if-no-files-found: warn
+
+  no-private-content:
+    name: No private/NSFW content, no audio, no secrets
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out dev
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Block private paths and audio files
+        run: |
+          set -euo pipefail
+          fail=0
+          for p in tts-room private stories search-index.json .env; do
+            if [ -e "$p" ]; then echo "::error::Private path present: $p"; fail=1; fi
+          done
+          audio=$(git ls-files | grep -iE '\.(mp3|m4a|wav|aac|ogg|flac)$' || true)
+          if [ -n "$audio" ]; then echo "::error::Audio files must not be in the public site repo:"; echo "$audio"; fail=1; fi
+          exit $fail
+
+      - name: Block private-room references in public files
+        run: |
+          set -euo pipefail
+          hits=$(git grep -lIiE 'tts-room|trunk-private-nsfw|audio\.pianomanuel\.com' -- ':!SHIP-LOG.md' ':!TRUNKS.md' ':!.github/**' ':!specs/**' || true)
+          if [ -n "$hits" ]; then
+            echo "::error::Public files reference private paths or the audio subdomain:"
+            echo "$hits"
+            exit 1
+          fi
+          echo "No private-room references found."
+
+      - name: Secret scan (gitleaks CLI, free/open source)
+        env:
+          GITLEAKS_VERSION: "8.21.2"
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks git --redact --no-banner .
+
+  publish-dev-preview:
+    name: Publish dev preview (Actions artifact only)
+    needs: [zc1-smoke, no-private-content]
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out dev
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Package site (exclude repo metadata and CI files)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dev-preview
+          git archive --format=tar HEAD | tar -x -C /tmp/dev-preview
+          rm -rf /tmp/dev-preview/.github
+          echo "${GITHUB_SHA}" > /tmp/dev-preview/DEV-PREVIEW-SHA.txt
+
+      - name: Upload dev preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev-preview-${{ github.sha }}
+          path: /tmp/dev-preview
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Summary
+        run: |
+          {
+            echo "## Dev CD"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Preview: artifact dev-preview-${GITHUB_SHA} (not public, not prod)"
+            echo "- Prod is untouched."
+          } >> "$GITHUB_STEP_SUMMARY"
