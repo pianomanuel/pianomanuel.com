@@ -17,6 +17,7 @@
     [/confluence|wiki|record/, "Sera keeps the ship record, Captain.", "https://pianomanuel.atlassian.net/wiki/spaces/USS", "Open Confluence USS"],
     [/github|project|publish|shipyard/, "Talla and Kaia mind the shipyard, Captain.", "projects.html", "Open GitHub Projects"],
     [/lookback|past|conversation|archive|memory|remember/, "Noor and Mira hold the archive, Captain — one memory at a time.", "lookback.html", "Open Lookback"],
+    [/journey|personal journey|journey deck/, "The Journey Deck is a room that is also a deck, Captain — one memory, one relationship, one day.", "journey.html", "Open the Journey Deck"],
     [/make a (web)?site|website|new site/, "Willa can branch a new site off the live domain, Captain. Say: Make a site, then its name.", "sites.html", "Open Website Factory"],
     [/listen|audio|story|stories/, "Listen is behind the Captain's gate, Captain — 18+ and passcode, as ordered.", "index.html#listen", "Go to gated Listen"],
     [/chat|talk to eve/, "I am right here, Captain — or open full chat with me.", "chat.html", "Talk to Eve"],
