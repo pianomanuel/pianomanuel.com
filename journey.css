@@ -163,9 +163,11 @@ nav.main span.here {
   appearance: none;
   display: inline-block;
   text-decoration: none;
-  background: var(--panel-2);
+  /* Fill and slant live on ::before so clip-path cannot clip the
+     keyboard focus outline on the control itself. */
+  background: transparent;
   color: var(--gold-soft);
-  border: 1px solid var(--gold-dim);
+  border: 1px solid transparent;
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -173,6 +175,18 @@ nav.main span.here {
   padding: 0.6rem 1.15rem;
   min-height: 44px;
   line-height: 1.4;
+  position: relative;
+  isolation: isolate;
+}
+
+nav.main a::before,
+nav.main span.here::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--panel-2);
+  border: 1px solid var(--gold-dim);
   clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   /* drop-shadow follows the slant; box-shadow would be clipped. */
   filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
@@ -180,13 +194,19 @@ nav.main span.here {
 
 nav.main a:hover {
   color: var(--gold-bright);
+}
+
+nav.main a:hover::before {
   border-color: var(--gold);
 }
 
 /* Blank-button lesson: gold fill AND dark label in this one rule. */
 nav.main span.here {
-  background: var(--gold);
   color: var(--gold-ink);
+}
+
+nav.main span.here::before {
+  background: var(--gold);
   border-color: var(--gold);
 }
 
@@ -216,26 +236,46 @@ nav.main span.here {
   appearance: none;
   cursor: pointer;
   font: inherit;
-  background: var(--gold);
+  /* Same lesson as the menu: keep clip-path off the control so the
+     focus outline stays visible for keyboard users. */
+  background: transparent;
   color: var(--gold-ink);
-  border: 1px solid var(--gold);
+  border: 1px solid transparent;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 0.88rem;
   padding: 0.65rem 1.2rem;
   min-height: 48px;
-  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   text-decoration: none;
   display: inline-block;
   line-height: 1.4;
+  position: relative;
+  isolation: isolate;
+}
+
+.btn-row button::before,
+.recall button::before,
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
 }
 
 .btn-row button.ghost,
 .recall button.ghost,
 .btn.ghost {
-  background: transparent;
   color: var(--gold-soft);
+}
+
+.btn-row button.ghost::before,
+.recall button.ghost::before,
+.btn.ghost::before {
+  background: transparent;
   border-color: var(--gold-dim);
 }
 
@@ -339,6 +379,40 @@ nav.main span.here {
 
 .ship-who-chip.journey-who {
   font: inherit;
+  /* Design-system chips clip themselves; lift the slant onto ::before
+     so a keyboard focus ring is not cut off. */
+  position: relative;
+  isolation: isolate;
+  clip-path: none;
+  background: transparent;
+  border-color: transparent;
+  filter: none;
+}
+
+.ship-who-chip.journey-who::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #2c2740 0%, #17141f 100%);
+  border: 1px solid var(--line);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
+
+.ship-who-chip.journey-who.ship-who-chip--on {
+  color: var(--gold-ink);
+}
+
+.ship-who-chip.journey-who.ship-who-chip--on::before {
+  background: linear-gradient(
+    180deg,
+    #ffe083 0%,
+    #ffd964 34%,
+    #e3b93e 62%,
+    #c1922c 100%
+  );
+  border-color: #96762a;
 }
 
 /* --- 6. One memory at a time ---------------------------------------------
@@ -367,12 +441,14 @@ nav.main span.here {
   min-height: 1.4em;
 }
 
-/* --- 7. Focus and reduced motion ----------------------------------------- */
+/* --- 7. Focus and reduced motion -----------------------------------------
+   Outline sits on the unclipped control. The slant is painted on
+   ::before, so the ring stays visible while tabbing. */
 a:focus-visible,
 button:focus-visible,
 .btn:focus-visible {
   outline: 3px solid var(--gold-bright);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 footer {
