@@ -88,9 +88,16 @@
     }
   }
 
+  /* Each connect bumps this number. A slower older request must not
+     overwrite a newer success or failure — the room connects on load,
+     and the button can start a second fetch while the first is pending. */
+  var catalogRequestId = 0;
+
   /* Connect this Mac or iOS device to the public main catalog.
      GET only. No password, no token, no private database. */
   function connectPublicCatalog(device) {
+    catalogRequestId += 1;
+    var requestId = catalogRequestId;
     setText("connectStatus", "Connecting " + device.label + " to the public main catalog…");
     return fetch(CATALOG_URL, { method: "GET", cache: "no-store" })
       .then(function (res) {
@@ -98,6 +105,7 @@
         return res.json();
       })
       .then(function (data) {
+        if (requestId !== catalogRequestId) return data;
         if (!data || data.scope !== "public-metadata-only") {
           throw new Error("catalog scope is not public");
         }
@@ -109,6 +117,7 @@
         return data;
       })
       .catch(function (err) {
+        if (requestId !== catalogRequestId) return;
         setText(
           "connectStatus",
           "Public catalog connection failed on " + device.label + ". " + (err && err.message ? err.message : "Try again.")
