@@ -1,8 +1,10 @@
-/* Eve Persistent — she stays with you, room to room (v16.15.0) */
+/* Eve Persistent — she stays with you, room to room (v16.16.1)
+   iOS touch reaction on buttons */
 .eve-dock{position:fixed;right:16px;bottom:16px;z-index:9000;font-family:inherit;color:#f5ead2}
 .eve-dock *{box-sizing:border-box}
-.eve-dock-orb{width:64px;height:64px;border-radius:50%;border:2px solid #d4af37;background:#0a0a0f;cursor:pointer;padding:0;overflow:hidden;box-shadow:0 0 0 4px rgba(212,175,55,.18),0 8px 28px rgba(0,0,0,.55)}
+.eve-dock-orb{width:64px;height:64px;border-radius:50%;border:2px solid #d4af37;background:#0a0a0f;cursor:pointer;padding:0;overflow:hidden;box-shadow:0 0 0 4px rgba(212,175,55,.18),0 8px 28px rgba(0,0,0,.55); transition: transform 0.12s ease, box-shadow 0.12s ease;}
 .eve-dock-orb img{width:100%;height:100%;object-fit:cover;display:block}
+.eve-dock-orb:active{transform:scale(0.94); box-shadow:0 0 0 6px rgba(212,175,55,.35),0 4px 14px rgba(0,0,0,.6);}
 .eve-dock-orb:focus-visible,.eve-dock button:focus-visible,.eve-dock a:focus-visible{outline:3px solid #d4af37;outline-offset:2px}
 .eve-dock[data-open="true"] .eve-dock-orb{display:none}
 .eve-dock-panel{display:none;width:min(320px,calc(100vw - 32px));background:rgba(10,10,15,.96);border:1px solid #d4af37;border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
@@ -13,8 +15,10 @@
 .eve-dock-role{margin:2px 0 0;font-size:13px;opacity:.85}
 .eve-dock-line{margin:12px 0;font-size:16px;line-height:1.45}
 .eve-dock-actions{display:flex;flex-wrap:wrap;gap:8px}
-.eve-dock-actions button,.eve-dock-actions a{min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid #d4af37;background:transparent;color:#f5ead2;text-decoration:none;font-size:15px;cursor:pointer;display:inline-flex;align-items:center}
+.eve-dock-actions button,.eve-dock-actions a{min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid #d4af37;background:transparent;color:#f5ead2;text-decoration:none;font-size:15px;cursor:pointer;display:inline-flex;align-items:center; transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;}
+.eve-dock-actions button:active,.eve-dock-actions a:active{transform:scale(0.95); background:#d4af37; color:#0a0a0f;}
 .eve-dock-actions .eve-dock-primary{background:#d4af37;color:#0a0a0f;font-weight:700}
+.eve-dock-actions .eve-dock-primary:active{background:#c49a2e;}
 .eve-dock-state{margin:10px 0 0;font-size:13px;opacity:.8}
 @keyframes eveDockBreath{0%,100%{box-shadow:0 0 0 4px rgba(212,175,55,.18),0 8px 28px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 9px rgba(212,175,55,.30),0 8px 28px rgba(0,0,0,.55)}}
 .eve-dock-orb{animation:eveDockBreath 4s ease-in-out infinite}
