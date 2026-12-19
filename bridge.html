@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  bridge.html — the Bridge room (USS-NIMITZ-FURY, public site)
+  Deck Control Panel added v16.17.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Bridge — USS-NIMITZ-FURY</title>
+<meta name="description" content="The Bridge room of the USS-NIMITZ-FURY — the crew seats, the viewscreen, and ship status." />
+<link rel="icon" href="images/logo-m-mark.svg" type="image/svg+xml" />
+<style>
+  :root {
+    --gold: #e3b93e; --gold-bright: #f2d67e; --gold-soft: #d9b45a;
+    --gold-dim: #8a6d2b; --ink: #0b0a08; --panel: #14110c; --panel-2: #1c1811;
+    --text: #f4ead0; --muted: #b8a67a; --line: #3a2f18;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.55;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+  a { color: var(--gold-soft); }
+  h1 { font-size: 1.9rem; margin: 0.4rem 0 0.2rem; letter-spacing: 0.04em; }
+  h2 { font-size: 1.25rem; margin: 2.2rem 0 0.5rem; color: var(--gold-bright); letter-spacing: 0.06em; text-transform: uppercase; }
+  p.lede { font-size: 1.12rem; color: var(--text); }
+  .muted { color: var(--muted); }
+  .rule { height: 1px; background: linear-gradient(90deg, var(--gold), transparent); border: 0; margin: 1rem 0 1.4rem; }
+  nav.main { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 1.2rem 0 0; }
+  nav.main a, nav.main span.here {
+    appearance: none; display: inline-block; text-decoration: none;
+    background: var(--panel-2); color: var(--gold-soft);
+    border: 1px solid var(--gold-dim);
+    font-size: 0.92rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.6rem 1.15rem; min-height: 44px; line-height: 1.4;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+  nav.main a:hover { color: var(--gold-bright); border-color: var(--gold); }
+  nav.main span.here {
+    background: var(--gold); color: #241a02; border-color: var(--gold);
+  }
+  .nav-beam {
+    height: 6px; margin: 0.55rem 0 0;
+    background: linear-gradient(90deg, var(--gold), var(--gold-dim) 60%, transparent);
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.9rem; }
+  button, .btn {
+    appearance: none; cursor: pointer; font: inherit;
+    background: var(--gold); color: #241a02; border: 1px solid var(--gold);
+    font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 0.88rem; padding: 0.65rem 1.2rem; min-height: 48px;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    text-decoration: none; display: inline-block; line-height: 1.4;
+  }
+  button.ghost, .btn.ghost { background: transparent; color: var(--gold-soft); border-color: var(--gold-dim); }
+  button:hover, .btn:hover { filter: brightness(1.08); }
+  button:active, .btn:active { transform: scale(0.97); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; list-style: none; margin: 0; padding: 0; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    background: var(--panel-2); border: 1px solid var(--line);
+    padding: 0.5rem 0.8rem; font-size: 0.95rem;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+  .card { background: var(--panel); border: 1px solid var(--line); padding: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="main" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <span class="here" aria-current="page">Bridge</span>
+    <a href="journey.html">Journey</a>
+    <a href="chat.html">Talk to Eve</a>
+    <a href="index.html#listen">Listen</a>
+  </nav>
+  <div class="nav-beam" aria-hidden="true"></div>
+
+  <h1>The Bridge</h1>
+  <p class="lede">Deck 1 — the Alpha. One room, with the characters inside. The Captain holds the conn; Eve stands beside him as First Officer.</p>
+  <hr class="rule" />
+
+  <h2 id="decks-title">Decks from the Bridge</h2>
+  <p class="muted">Stations you can walk from here.</p>
+
+  <!-- Deck Control Panel mounts here via deck-control.js -->
+
+  <footer style="margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:0.9rem;">
+    USS-NIMITZ-FURY · public site
+  </footer>
+</div>
+<script src="deck-control.js?v=16.17.0"></script>
+<link rel="stylesheet" href="eve-persistent.css?v=16.16.1" />
+<script src="eve-voice.js?v=16.15.0"></script>
+<script src="eve-persistent.js?v=16.16.0"></script>
+</body>
+</html>
