@@ -1,9 +1,11 @@
-/* Eve chat + Listen — staged Dec 15, 2026. Knowledge-first: answers from
-   knowledge.json (ship wiki Vols 0-8, public-safe). Optional free-model
-   endpoint: set window.EVE_MODEL_ENDPOINT to a server proxy URL (never a
-   key in client code). Without it, retrieval answers run fully on-device. */
+/* Eve chat + Listen — fixed Dec 19, 2026 (KAN-424).
+   Knowledge-first answers from knowledge.json (public-safe).
+   Speaks replies via EveVoice (preferred warm female voice) on user gesture.
+   Persists conversation in localStorage so it survives navigation/reload.
+   Optional free-model endpoint: set window.EVE_MODEL_ENDPOINT (never a key in client). */
 (function () {
   "use strict";
+  var STORAGE_KEY = "uss.chat.v1";
   var TRACKS = [
     ["Prologue — The Ship Remembers", ""],
     ["Chapter 1 — One Memory at a Time", ""],
@@ -29,14 +31,37 @@
   var player = document.getElementById("player");
   var nowPlaying = document.getElementById("nowPlaying");
 
-  function say(who, text) {
+  function loadHistory() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { return []; }
+  }
+  function saveHistory(hist) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(hist.slice(-40))); } catch (e) {}
+  }
+  function say(who, text, speak) {
     var div = document.createElement("div");
     div.className = "msg " + who;
     div.textContent = (who === "eve" ? "Eve: " : "You: ") + text;
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
+    var hist = loadHistory();
+    hist.push({ who: who, text: text, t: Date.now() });
+    saveHistory(hist);
+    if (speak && who === "eve" && window.EveVoice && EveVoice.speak) {
+      EveVoice.speak(text);
+    }
   }
-  /* Returns true only when audio actually starts (Bugbot PR6 #3). */
+  function restore() {
+    var hist = loadHistory();
+    if (!hist.length) return false;
+    hist.forEach(function (m) {
+      var div = document.createElement("div");
+      div.className = "msg " + m.who;
+      div.textContent = (m.who === "eve" ? "Eve: " : "You: ") + m.text;
+      log.appendChild(div);
+    });
+    log.scrollTop = log.scrollHeight;
+    return true;
+  }
   function playTrack(i) {
     if (window.HARD_LOCK && !window.HARD_LOCK.require()) return "locked";
     if (!AUDIO_BASE || !TRACKS[i][1]) return "unwired";
@@ -73,8 +98,6 @@
   }
   function answer(q) {
     var lower = q.toLowerCase();
-    /* Word-boundary "play" only, distinctive title words only
-       (Bugbot PR6 #2: "display" / "play the warp chapter" matched wrong). */
     if (/\bplay\b/.test(lower)) {
       var stop = { the:1, a:1, an:1, of:1, at:1, to:1, one:1, chapter:1, play:1, please:1 };
       var words = lower.replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) { return w && !stop[w]; });
@@ -98,8 +121,8 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var q = input.value.trim(); if (!q) return;
-    input.value = ""; say("you", q);
-    /* Wait for knowledge.json before answering (Bugbot PR6 #6). */
+    input.value = "";
+    say("you", q, false);
     knowledgeReady.then(function () { respond(q); });
   });
   function respond(q) {
@@ -109,14 +132,20 @@
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: q, context: hits.map(function (h) { return h.c.text; }) })
       }).then(function (r) { return r.json(); })
-        .then(function (d) { say("eve", d.answer || answer(q)); })
-        .catch(function () { say("eve", answer(q)); });
-    } else { say("eve", answer(q)); }
+        .then(function (d) { say("eve", d.answer || answer(q), true); })
+        .catch(function () { say("eve", answer(q), true); });
+    } else {
+      say("eve", answer(q), true);
+    }
   }
   var knowledgeReady = fetch("knowledge.json").then(function (r) { return r.json(); })
     .then(function (d) {
       chunks = d.chunks;
-      say("eve", "Welcome aboard. I carry the ship's knowledge from the start — mission, crew, Bridge, Listen, the app. Ask, or say \u201Cplay the prologue.\u201D");
-    }).catch(function () { say("eve", "Knowledge pack failed to load; Listen still works below."); });
+      if (!restore()) {
+        say("eve", "Welcome aboard. I carry the ship's knowledge from the start — mission, crew, Bridge, Listen, the app. Ask, or say \u201Cplay the prologue.\u201D", false);
+      }
+    }).catch(function () {
+      if (!restore()) say("eve", "Knowledge pack failed to load; Listen still works below.", false);
+    });
   renderTracks();
 })();
