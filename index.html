@@ -1094,7 +1094,7 @@
         /* ================================================================
            BRIDGE-MENU TILES — slanted like the main menu (Dec 8, 2026)
            ================================================================
-           The seven Bridge-menu tiles (Home, Bridge, Listen,
+           The Bridge-menu tiles (Home, Bridge, Journey, Listen,
            Ship's Log, Crew, Drive Index, Login — see the
            <nav class="bridge-menu"> inside #bridgeRoom) are slanted
            panels at the SAME 14px angle as the main-nav tabs, so the
@@ -1582,7 +1582,7 @@
              THE BRIDGE ROOM — appears AFTER the fly-in (Dec 8, 2026)
              ================================================================
              This wrapper holds everything the Captain finds once he is
-             ON the bridge: the Bridge menu (7 tiles: Home, Bridge,
+             ON the bridge: the Bridge menu (Home, Bridge, Journey,
              Listen, Ship's Log, Crew, Drive Index, Login), the
              ship-status chips (Warp Drive, Shields, Life
              Support, Scans), the bridge crew roster, the Drive Index,
@@ -1606,6 +1606,11 @@
         <nav class="bridge-menu" aria-label="Bridge menu">
           <button type="button" data-goto="home" class="tile-3d">Home</button>
           <button type="button" data-goto="bridge" aria-current="page" class="tile-3d tile-3d-on">Bridge</button>
+          <!-- Journey leaves this one-page ship and opens the Journey
+               Deck, a room that is also a deck. It is an <a>, not a
+               data-goto button, because data-goto only switches Home /
+               Bridge / Listen on this page. -->
+          <a href="journey.html" class="tile-3d">Journey</a>
           <button type="button" data-goto="listen" class="tile-3d">Listen</button>
           <button type="button" data-goto="home" data-scroll-after="ship-log" class="tile-3d">Ship's Log</button>
           <button type="button" data-scroll-to="bridge-crew" class="tile-3d">Crew</button>
@@ -1790,7 +1795,7 @@
   <script src="eve-animate.js?v=16.12.0"></script>
   <script src="gate.js?v=16.16.0"></script><script src="listen-story.js?v=16.19.0"></script><script src="control-panel.js?v=16.20.0"></script><!-- v16.20.0 mood/fun control panel, gated Listen only --><!-- USS-NIMITZ-FURY v16.19.0 private story, gated Listen only --><nav style="text-align:center;padding:14px"><a href="opening.html">Opening</a> · <a href="lookback.html">Lookback</a> · <a href="sites.html">Make a Website</a></nav><script src="opening.js?v=16.13.0"></script><link rel="stylesheet" href="eve-persistent.css?v=16.15.0" /><script src="eve-persistent.js?v=16.15.0"></script><!-- deck-nav v16.16.0 internal links -->
 <nav data-deck-nav aria-label="Ship decks" style="max-width:980px;margin:28px auto 18px;padding:14px 16px;border:1px solid #d4af3755;border-radius:14px;background:#0a0a0acc;font-family:Georgia,serif;text-align:center;line-height:2">
-<a style="color:#ffd966;margin:0 7px" href="index.html">Home</a><a style="color:#ffd966;margin:0 7px" href="bridge.html">Bridge</a><a style="color:#ffd966;margin:0 7px" href="chat.html">Talk to Eve</a><a style="color:#ffd966;margin:0 7px" href="index.html#listen">Listen (gated)</a><a style="color:#ffd966;margin:0 7px" href="mission.html">Mission</a><a style="color:#ffd966;margin:0 7px" href="gallery.html">Gallery</a><a style="color:#ffd966;margin:0 7px" href="learn.html">Languages</a><a style="color:#ffd966;margin:0 7px" href="library.html">Library</a><a style="color:#ffd966;margin:0 7px" href="music-studio.html">Music Studio</a><a style="color:#ffd966;margin:0 7px" href="resume.html">Resume</a><a style="color:#ffd966;margin:0 7px" href="ship3d.html">Ship 3D</a><a style="color:#ffd966;margin:0 7px" href="starship-resume.html">Starship Resume</a><a style="color:#ffd966;margin:0 7px" href="projects.html">Projects</a><a style="color:#ffd966;margin:0 7px" href="lookback.html">Lookback</a><a style="color:#ffd966;margin:0 7px" href="sites.html">Make a Website</a><a style="color:#ffd966;margin:0 7px" href="vip-tour.html">VIP Tour</a><a style="color:#ffd966;margin:0 7px" href="pages100/pages/index.html">Hundred Pages</a><a style="color:#ffd966;margin:0 7px" href="opening.html">Opening</a>
+<a style="color:#ffd966;margin:0 7px" href="index.html">Home</a><a style="color:#ffd966;margin:0 7px" href="bridge.html">Bridge</a><a style="color:#ffd966;margin:0 7px" href="journey.html">Journey</a><a style="color:#ffd966;margin:0 7px" href="chat.html">Talk to Eve</a><a style="color:#ffd966;margin:0 7px" href="index.html#listen">Listen (gated)</a><a style="color:#ffd966;margin:0 7px" href="mission.html">Mission</a><a style="color:#ffd966;margin:0 7px" href="gallery.html">Gallery</a><a style="color:#ffd966;margin:0 7px" href="learn.html">Languages</a><a style="color:#ffd966;margin:0 7px" href="library.html">Library</a><a style="color:#ffd966;margin:0 7px" href="music-studio.html">Music Studio</a><a style="color:#ffd966;margin:0 7px" href="resume.html">Resume</a><a style="color:#ffd966;margin:0 7px" href="ship3d.html">Ship 3D</a><a style="color:#ffd966;margin:0 7px" href="starship-resume.html">Starship Resume</a><a style="color:#ffd966;margin:0 7px" href="projects.html">Projects</a><a style="color:#ffd966;margin:0 7px" href="lookback.html">Lookback</a><a style="color:#ffd966;margin:0 7px" href="sites.html">Make a Website</a><a style="color:#ffd966;margin:0 7px" href="vip-tour.html">VIP Tour</a><a style="color:#ffd966;margin:0 7px" href="pages100/pages/index.html">Hundred Pages</a><a style="color:#ffd966;margin:0 7px" href="opening.html">Opening</a>
 </nav>
 </body>
 </html>
