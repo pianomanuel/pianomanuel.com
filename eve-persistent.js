@@ -10,7 +10,7 @@
   "use strict";
   var KEY = "uss.eve.v1";
   var ROOMS = {
-    "index.html": "Home", "bridge.html": "the Bridge", "chat.html": "Talk to Eve",
+    "index.html": "Home", "bridge.html": "the Bridge", "journey.html": "the Journey Deck", "chat.html": "Talk to Eve",
     "mission.html": "the Mission", "gallery.html": "the Gallery",
     "lookback.html": "Lookback", "projects.html": "Projects",
     "sites.html": "Make a Website", "vip-tour.html": "the VIP tour",
