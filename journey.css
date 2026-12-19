@@ -340,6 +340,9 @@ nav.main span.here::before {
   border-color: transparent;
   box-shadow: none;
   filter: none;
+  /* The shared card rule still blurs the full rectangle. Turn that
+     off here so only the slanted ::before panel frosts the stars. */
+  backdrop-filter: none;
 }
 
 .station::before {
