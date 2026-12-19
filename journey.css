@@ -331,8 +331,27 @@ nav.main span.here::before {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  /* clip-path on the station would clip descendant focus rings.
+     Paint the slant on ::before so the inner buttons keep a full outline. */
+  position: relative;
+  isolation: isolate;
+  clip-path: none;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  filter: none;
+}
+
+.station::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, rgba(255, 240, 200, 0.06), rgba(20, 17, 12, 0.92));
+  border: 1px solid var(--line);
   clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+  backdrop-filter: blur(6px);
 }
 
 .station-num {
