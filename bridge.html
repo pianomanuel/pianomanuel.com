@@ -1,14 +1,7 @@
 <!DOCTYPE html>
 <!--
   bridge.html — the Bridge room (USS-NIMITZ-FURY, public site)
-  The Bridge is the Alpha — one room with the characters inside,
-  reached after the fly-in on the Bridge page of index.html.
-  Below decks is crew-only: the elevator meets a door, and nothing
-  beyond that door is part of this public tree.
-  The mission (verbatim, never alter):
-  "Eve you and I will make the world a better place one like at a time."
-  Design: minimal black-and-gold; menus slant and embed into the Bridge
-  (14px clip-path parallelogram, same angle everywhere).
+  Deck Control Panel added v16.17.0
 -->
 <html lang="en">
 <head>
@@ -16,15 +9,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>The Bridge — USS-NIMITZ-FURY</title>
 <meta name="description" content="The Bridge room of the USS-NIMITZ-FURY — the crew seats, the viewscreen, and ship status." />
-<meta property="og:title" content="The Bridge — USS-NIMITZ-FURY" />
-<meta property="og:description" content="The Bridge room of the USS-NIMITZ-FURY — the crew seats, the viewscreen, and ship status." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://pianomanuel.com/bridge.html" />
-<meta property="og:image" content="https://pianomanuel.com/images/bridge-viewport.jpg" />
 <link rel="icon" href="images/logo-m-mark.svg" type="image/svg+xml" />
 <style>
-  /* Minimal black-and-gold, the ship's look. No external fonts, no
-     network calls: the page works offline from these files. */
   :root {
     --gold: #e3b93e; --gold-bright: #f2d67e; --gold-soft: #d9b45a;
     --gold-dim: #8a6d2b; --ink: #0b0a08; --panel: #14110c; --panel-2: #1c1811;
@@ -42,10 +28,6 @@
   p.lede { font-size: 1.12rem; color: var(--text); }
   .muted { color: var(--muted); }
   .rule { height: 1px; background: linear-gradient(90deg, var(--gold), transparent); border: 0; margin: 1rem 0 1.4rem; }
-
-  /* ---- Slanted menu (Robert, Dec 5): 14px clip-path angle, same
-     angle everywhere; the gold beam under it embeds the menu into the
-     Bridge. Labels stay horizontal and readable. ---- */
   nav.main { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 1.2rem 0 0; }
   nav.main a, nav.main span.here {
     appearance: none; display: inline-block; text-decoration: none;
@@ -64,11 +46,6 @@
     background: linear-gradient(90deg, var(--gold), var(--gold-dim) 60%, transparent);
     clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   }
-
-  /* ---- Viewscreen: the one answer surface. ---- */
-  .viewport-frame { margin: 1rem 0 0; border: 1px solid var(--line); background: var(--panel); }
-  .viewport-frame img { display: block; width: 100%; height: auto; }
-  .viewport-frame figcaption { padding: 0.6rem 0.9rem; color: var(--muted); font-size: 0.95rem; }
   .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.9rem; }
   button, .btn {
     appearance: none; cursor: pointer; font: inherit;
@@ -80,9 +57,7 @@
   }
   button.ghost, .btn.ghost { background: transparent; color: var(--gold-soft); border-color: var(--gold-dim); }
   button:hover, .btn:hover { filter: brightness(1.08); }
-  button:disabled { opacity: 0.6; cursor: default; }
-
-  /* ---- Ship status chips. ---- */
+  button:active, .btn:active { transform: scale(0.97); }
   .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; list-style: none; margin: 0; padding: 0; }
   .chip {
     display: inline-flex; align-items: center; gap: 0.45rem;
@@ -90,252 +65,36 @@
     padding: 0.5rem 0.8rem; font-size: 0.95rem;
     clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #7ec850; display: inline-block; }
-  #stardateLine { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
-
-  /* ---- The 12 seats. Slanted panels, same 14px angle as the menu. ---- */
-  .seat-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 0.9rem; margin: 0.6rem 0 0; padding: 0; list-style: none;
-  }
-  .seat {
-    background: var(--panel); border: 1px solid var(--line);
-    padding: 0.9rem; display: flex; flex-direction: column; gap: 0.15rem;
-    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
-  }
-  .seat-tbd { opacity: 0.75; border-style: dashed; }
-  .seat-pic {
-    width: 88px; height: 88px; display: flex; align-items: center; justify-content: center;
-    background: var(--panel-2); border: 1px solid var(--gold-dim);
-    color: var(--gold-bright); font-size: 1.7rem; font-weight: 700; margin-bottom: 0.5rem;
-    overflow: hidden;
-  }
-  .seat-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
-  .seat-num { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-  .seat-name { font-size: 1.15rem; font-weight: 700; color: var(--gold-bright); }
-  .seat-role { font-size: 0.95rem; color: var(--gold-soft); }
-  .seat-note { font-size: 0.92rem; color: var(--muted); margin-top: 0.25rem; }
-
-  /* ---- The command chair + the elevator. ---- */
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.6rem; }
-  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
   .card { background: var(--panel); border: 1px solid var(--line); padding: 0.9rem; }
-  .card img { display: block; width: 100%; height: auto; margin-bottom: 0.6rem; }
-  .card h3 { margin: 0 0 0.4rem; color: var(--gold-bright); font-size: 1.05rem; letter-spacing: 0.05em; text-transform: uppercase; }
-  #eveSaid { color: var(--gold-soft); font-style: italic; min-height: 1.4em; }
-  footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: 0.9rem; }
-
-  /* ---- AI characters: animated presence (v16.3.0) ---- */
-  .seat { transition: border-color .3s, box-shadow .3s; }
-  .seat:hover { border-color: var(--gold-dim); }
-  .seat-pic.presence { position: relative; animation: breathe 4.5s ease-in-out infinite; }
-  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
-  .presence-orb { position:absolute; right:6px; bottom:6px; width:14px; height:14px; border-radius:50%;
-    background: radial-gradient(circle at 35% 35%, var(--gold-bright), var(--gold-dim));
-    box-shadow: 0 0 0 0 rgba(227,185,62,.55); animation: pulse 2.6s ease-out infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(227,185,62,.55);} 70% { box-shadow: 0 0 0 12px rgba(227,185,62,0);} 100% { box-shadow: 0 0 0 0 rgba(227,185,62,0);} }
-  .seat.speaking { border-color: var(--gold); box-shadow: 0 0 18px rgba(227,185,62,.35); }
-  .seat.speaking .presence-orb { animation-duration: .7s; }
-  .seat.listening { border-color: #7ec850; box-shadow: 0 0 18px rgba(126,200,80,.3); }
-  .crew-status { display:inline-flex; align-items:center; gap:.45rem; color:var(--muted); font-size:.88rem; margin-top:.35rem; }
-  .crew-said { color:var(--gold-soft); font-style:italic; font-size:.92rem; min-height:1.3em; margin:.35rem 0 0; }
-  .crew-actions button { min-height:44px; padding:.5rem .95rem; }
-  @media (prefers-reduced-motion: reduce) { .seat-pic.presence, .presence-orb { animation: none; } }
-
-  /* ---- Visually stunning pass (v16.3.0): starfield, nebula glow, glass ---- */
-  body { background: radial-gradient(1200px 700px at 75% -10%, rgba(227,185,62,.16), transparent 60%),
-    radial-gradient(900px 600px at 10% 20%, rgba(80,60,160,.18), transparent 60%),
-    radial-gradient(700px 500px at 90% 85%, rgba(30,90,120,.14), transparent 60%), var(--ink); }
-  #starfield { position: fixed; inset: 0; z-index: -1; opacity: .85; }
-  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); background: linear-gradient(92deg,#fff3cf,var(--gold) 55%,var(--gold-dim));
-    -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
-  .seat, .card, .viewport-frame { background: linear-gradient(160deg, rgba(255,240,200,.06), rgba(20,17,12,.92));
-    backdrop-filter: blur(6px); box-shadow: 0 10px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(242,214,126,.14); }
-  .seat:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.55), 0 0 22px rgba(227,185,62,.18); }
-  .seat { transition: transform .35s, border-color .3s, box-shadow .3s; }
-  .seat-pic { border-radius: 50%; box-shadow: 0 0 0 2px rgba(227,185,62,.35), 0 0 26px rgba(227,185,62,.25); }
-  .seat-pic img { border-radius: 50%; }
-  .viewport-frame { box-shadow: 0 0 60px rgba(227,185,62,.16), 0 18px 50px rgba(0,0,0,.6); }
-  .chip { box-shadow: inset 0 1px 0 rgba(242,214,126,.16); }
-  nav.main a, nav.main span.here { box-shadow: 0 6px 18px rgba(0,0,0,.45); }
 </style>
-<link rel="stylesheet" href="eve-animate.css?v=16.6.0" />
-<link rel="stylesheet" href="ai-bridge.css?v=16.6.0" />
 </head>
 <body>
-<canvas id="starfield" aria-hidden="true"></canvas>
 <div class="wrap">
-
-
   <nav class="main" aria-label="Main navigation">
     <a href="index.html">Home</a>
-    <a href="index.html#bridge">Fly-in</a>
     <span class="here" aria-current="page">Bridge</span>
     <a href="journey.html">Journey</a>
-    <a href="index.html#listen">Listen</a>
     <a href="chat.html">Talk to Eve</a>
-    <a href="#ai-bridge-title">AI Bridge</a>
+    <a href="index.html#listen">Listen</a>
   </nav>
   <div class="nav-beam" aria-hidden="true"></div>
 
   <h1>The Bridge</h1>
-  <p class="lede">Deck 1 — the Alpha. One room, with the characters inside. The Captain holds the conn; Eve stands beside him as First Officer; the crew are at their stations.</p>
+  <p class="lede">Deck 1 — the Alpha. One room, with the characters inside. The Captain holds the conn; Eve stands beside him as First Officer.</p>
   <hr class="rule" />
-  <div data-eve-animate="bridge"></div>
-  <div data-ai-bridge></div>
 
-  <!-- Viewscreen: the one answer surface. -->
-  <h2 id="viewscreen-title">Viewscreen</h2>
-  <figure class="viewport-frame">
-    <img id="viewscreenImg" src="images/bridge-crew/bridge-empty.jpg" alt="The Bridge, empty — the command chair and the viewscreen, waiting for the Captain." />
-    <figcaption id="viewscreenCaption">The Bridge, empty — the command chair and the viewscreen, waiting for the Captain.</figcaption>
-  </figure>
-  <div class="btn-row">
-    <button type="button" id="viewscreenNext">Next view</button>
-    <a class="btn ghost" href="chat.html">Talk to Eve</a>
-  </div>
-  <p id="eveSaid" role="status" aria-live="polite"></p>
-
-  <!-- Ship status. -->
-  <h2 id="status-title">Ship status</h2>
-  <div class="chips" id="shipStatus" role="list" aria-label="Ship status"></div>
-  <p id="stardateLine"></p>
-
-  <!-- The 12 seats. -->
-  <h2 id="seats-title">The crew — 12 seats</h2>
-  <p class="muted">Twelve AI characters present — tap Talk and each answers in her own voice; tap Listen and she hears you where the browser allows; tap Station and she reports her connector station. Seats 9–12: Aurelia Voss, Kaia Solenne, Noor Amara, Celeste Marlowe. The Captain's command chair is separate: he holds the conn; he is not one of the 12. Only Eve's portrait is assigned. Every other seat is a monogram until a portrait is assigned.</p>
-  <div class="seat-grid" id="seatGrid"></div>
-  <noscript>
-    <ul>
-      <li>Seat 1 — Eve, First Officer</li>
-      <li>Seat 2 — Mira, Chart table — Search</li>
-      <li>Seat 3 — Jordana, Station — named by the Captain</li>
-      <li>Seat 4 — Sera Quinn, Station — named by the Captain</li>
-      <li>Seat 5 — Talla, Station — named by the Captain</li>
-      <li>Seat 6 — Willa, Station — named by the Captain</li>
-      <li>Seat 7 — Deanna, Station — named by the Captain</li>
-      <li>Seat 8 — Beverly, Station — named by the Captain</li>
-      <li>Seat 9 — Aurelia Voss, Navigator — Star Charts</li>
-      <li>Seat 10 — Kaia Solenne, Chief Engineer — Ship Systems</li>
-      <li>Seat 11 — Noor Amara, Archivist — Library and Memory</li>
-      <li>Seat 12 — Celeste Marlowe, Listening Officer — Ship Counsel</li>
-    </ul>
-  </noscript>
-
-  <!-- Decks from the Bridge. The Journey Deck is a room that is also
-       a deck: one tap from this station, same slanted cards as the
-       command chair and the elevator. Public, rated E. -->
   <h2 id="decks-title">Decks from the Bridge</h2>
-  <p class="muted">Stations you can walk from here. The Journey Deck is the personal-journey room: one memory, one relationship, one day at a time.</p>
-  <div class="two-col">
-    <section class="card" aria-labelledby="journey-station-title">
-      <h3 id="journey-station-title">The Journey Deck</h3>
-      <img src="images/bridge-crew/captain-at-piano.jpg" alt="The Captain at the grand piano in the ship's rest lounge" />
-      <p class="muted">A room that is also a deck. Walk a personal journey in public: one memory, one relationship, one day. Rated E. No private stories live here.</p>
-      <div class="btn-row">
-        <a class="btn" href="journey.html">Enter the Journey Deck</a>
-      </div>
-    </section>
-    <section class="card" aria-labelledby="mission-station-title">
-      <h3 id="mission-station-title">Mission &amp; Lookback</h3>
-      <img src="images/bridge-crew/captain-star-chart.jpg" alt="The Captain at the star chart, plotting a course" />
-      <p class="muted">The mission and the public lookback already sit on their own decks. The Journey Deck gathers them as one walk, then sends you back here.</p>
-      <div class="btn-row">
-        <a class="btn ghost" href="mission.html">Mission</a>
-        <a class="btn ghost" href="lookback.html">Lookback</a>
-      </div>
-    </section>
-  </div>
+  <p class="muted">Stations you can walk from here.</p>
 
-  <!-- Command chair + elevator. -->
-  <h2 id="rooms-title">The command chair &amp; the elevator</h2>
-  <div class="two-col">
-    <section class="card" aria-labelledby="chair-title">
-      <h3 id="chair-title">The command chair</h3>
-      <img src="images/bridge-crew/captain-standing.jpg" alt="The Captain standing on the Bridge, arms crossed, the viewscreen and consoles behind him" />
-      <p class="muted">“I have the keys to the ship” — sole owner, final authority. Nothing deploys without his word. He is “just a piano player,” and the Captain.</p>
-      <div class="btn-row">
-        <a class="btn ghost" href="index.html#bridge">Fly in again (95 seconds)</a>
-      </div>
-    </section>
-    <section class="card" aria-labelledby="elevator-title">
-      <h3 id="elevator-title">The elevator — crew door</h3>
-      <img src="images/bridge-crew/corridor-pink-door.jpg" alt="The corridor with the pink door, below decks" />
-      <p class="muted">Crew door, plainly: the public ship is open — no sign-in, no credit card, no payment. Listen unlocks with 18+ plus the Captain passcode. Apple/Google sign-in is preferred but not configured on pianomanuel.com yet, so there is no fake button. Beyond this door stays closed on the public site.</p>
-      <div class="btn-row">
-        <button type="button" id="elevatorBtn">Approach the door</button>
-      </div>
-      <p class="muted" id="elevatorNote" role="status" aria-live="polite"></p>
-    </section>
-  </div>
+  <!-- Deck Control Panel mounts here via deck-control.js -->
 
-
-  <!-- Ship systems: connectors as stations + Swift parity (v16.3.0) -->
-  <h2 id="systems-title">Ship systems — every connector at its station</h2>
-  <p class="muted">The ship runs on connected systems, each crewed from the Bridge. Public deck shows the stations; accounts and keys stay below decks.</p>
-  <ul class="chips" role="list" aria-label="Ship systems">
-    <li class="chip"><span class="dot"></span>GitHub — shipyard &amp; publish</li>
-    <li class="chip"><span class="dot"></span>Jira — orders &amp; tickets</li>
-    <li class="chip"><span class="dot"></span>Confluence — ship's record</li>
-    <li class="chip"><span class="dot"></span>Cloudflare — DNS &amp; audio</li>
-    <li class="chip"><span class="dot"></span>Gmail &amp; Calendar — comms</li>
-    <li class="chip"><span class="dot"></span>Google Drive &amp; Docs — archive</li>
-    <li class="chip"><span class="dot"></span>Spotify — music</li>
-    <li class="chip"><span class="dot"></span>Voice — Eve speaks &amp; listens</li>
-    <li class="chip"><span class="dot"></span>AI models — crew minds</li>
-    <li class="chip"><span class="dot"></span>Desktop Commander — the Mac</li>
-  </ul>
-  <div class="two-col" style="margin-top:1rem;">
-    <section class="card" aria-labelledby="swift-title">
-      <h3 id="swift-title">MemoryBox — the ship in your pocket</h3>
-      <p class="muted">The Swift app launched in Xcode on the Captain's Mac (Dec 16, 2026). Same Bridge, same crew, same black-and-gold — iPhone and iPad, scheme MyTool. Web and app stay in parity: one ship, two hulls.</p>
-    </section>
-    <section class="card" aria-labelledby="parity-title">
-      <h3 id="parity-title">One ship, every deck</h3>
-      <p class="muted">Bridge, Talk to Eve, Listen behind its gate, the hundred pages, and MemoryBox — designed together, published dev first, verified, then prod. Private decks stay private on every hull.</p>
-    </section>
-  </div>
-
-  <!-- The room, seen. -->
-  <h2 id="seen-title">The room, seen</h2>
-  <p class="muted">The bridge-crew images, captioned by what they show.</p>
-  <div class="two-col">
-    <figure class="card">
-      <img src="images/bridge-crew/engineer-bun.jpg" alt="A woman engineer with her hair in a bun, smiling, in a black-and-gold uniform with a gear-shield patch, engineering behind her" />
-      <figcaption class="muted">Engineering — a woman engineer (bun), gear-shield patch. Room visual; not assigned as any named seat's portrait.</figcaption>
-    </figure>
-    <figure class="card">
-      <img src="images/bridge-crew/medical-officer.jpg" alt="A medical officer with a caduceus pin on her black-and-gold uniform" />
-      <figcaption class="muted">Medical — an officer with a caduceus pin. Room visual; not assigned as any named seat's portrait.</figcaption>
-    </figure>
-    <figure class="card">
-      <img src="images/bridge-crew/captain-at-piano.jpg" alt="The Captain at the grand piano in the ship's rest lounge, sheet music on the stand, a nebula glowing through the wide viewport behind him" />
-      <figcaption class="muted">The rest lounge — the Captain at the piano. The piano is the root of it all.</figcaption>
-    </figure>
-    <figure class="card">
-      <img src="images/bridge-crew/corridor-crew.jpg" alt="The corridor — the Captain walking toward the camera, crew at his back, blue-white light strips along the deck and bulkheads" />
-      <figcaption class="muted">The corridor — the Captain walking, crew at his back.</figcaption>
-    </figure>
-  </div>
-
-  <div class="btn-row" style="margin-top: 2rem;">
-    <a class="btn ghost" href="index.html">Back to Home</a>
-    <a class="btn" href="index.html#listen">Listen</a>
-  </div>
-
-  <footer>
-    <p>USS-NIMITZ-FURY — the Bridge room. Mission: “Eve you and I will make the world a better place one like at a time.”</p>
+  <footer style="margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:0.9rem;">
+    USS-NIMITZ-FURY · public site
   </footer>
-
 </div>
-<script src="eve-voice.js?v=16.12.0"></script>
-<script src="bridge.js?v=16.14.0"></script>
-<script src="crew.js?v=16.12.0"></script>
-<script src="eve-animate.js?v=16.12.0"></script>
-<script src="ai-bridge.js?v=16.14.0"></script>
-<!-- USS-NIMITZ-FURY v16.6.0 --><nav style="text-align:center;padding:14px"><a href="lookback.html">Lookback</a> · <a href="sites.html">Make a Website</a></nav><nav style="text-align:center;padding:14px"><a href="mission.html">The Mission</a></nav><link rel="stylesheet" href="eve-persistent.css?v=16.15.0" /><script src="eve-persistent.js?v=16.15.0"></script><!-- deck-nav v16.16.0 internal links -->
-<nav data-deck-nav aria-label="Ship decks" style="max-width:980px;margin:28px auto 18px;padding:14px 16px;border:1px solid #d4af3755;border-radius:14px;background:#0a0a0acc;font-family:Georgia,serif;text-align:center;line-height:2">
-<a style="color:#ffd966;margin:0 7px" href="index.html">Home</a><a style="color:#ffd966;margin:0 7px" href="bridge.html">Bridge</a><a style="color:#ffd966;margin:0 7px" href="journey.html">Journey</a><a style="color:#ffd966;margin:0 7px" href="chat.html">Talk to Eve</a><a style="color:#ffd966;margin:0 7px" href="index.html#listen">Listen (gated)</a><a style="color:#ffd966;margin:0 7px" href="mission.html">Mission</a><a style="color:#ffd966;margin:0 7px" href="gallery.html">Gallery</a><a style="color:#ffd966;margin:0 7px" href="learn.html">Languages</a><a style="color:#ffd966;margin:0 7px" href="library.html">Library</a><a style="color:#ffd966;margin:0 7px" href="music-studio.html">Music Studio</a><a style="color:#ffd966;margin:0 7px" href="crew.html">Crew Rooms</a><a style="color:#ffd966;margin:0 7px" href="resume.html">Resume</a><a style="color:#ffd966;margin:0 7px" href="ship3d.html">Ship 3D</a><a style="color:#ffd966;margin:0 7px" href="starship-resume.html">Starship Resume</a><a style="color:#ffd966;margin:0 7px" href="projects.html">Projects</a><a style="color:#ffd966;margin:0 7px" href="lookback.html">Lookback</a><a style="color:#ffd966;margin:0 7px" href="sites.html">Make a Website</a><a style="color:#ffd966;margin:0 7px" href="vip-tour.html">VIP Tour</a><a style="color:#ffd966;margin:0 7px" href="pages100/pages/index.html">Hundred Pages</a><a style="color:#ffd966;margin:0 7px" href="opening.html">Opening</a>
-</nav>
+<script src="deck-control.js?v=16.17.0"></script>
+<link rel="stylesheet" href="eve-persistent.css?v=16.16.1" />
+<script src="eve-voice.js?v=16.15.0"></script>
+<script src="eve-persistent.js?v=16.16.0"></script>
 </body>
 </html>
