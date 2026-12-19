@@ -72,6 +72,10 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  /* Room under the last deck-nav so the fixed Eve dock cannot cover
+     those links. The deck-nav sits outside .wrap, so wrap padding
+     alone would not clear it. */
+  padding-bottom: 7rem;
   color: var(--text);
   font-family: "Helvetica Neue", Arial, sans-serif;
   line-height: 1.55;
@@ -95,9 +99,7 @@ body {
 .wrap {
   max-width: 960px;
   margin: 0 auto;
-  /* Extra bottom pad so the persistent Eve dock does not cover the
-     last lines of a caption or the deck-nav on a phone. */
-  padding: 1.2rem 1rem 6.5rem;
+  padding: 1.2rem 1rem 3rem;
 }
 
 a { color: var(--gold-soft); }
@@ -196,7 +198,11 @@ nav.main span.here {
 }
 
 /* --- 3. Buttons -----------------------------------------------------------
-   Gold primary, ghost secondary. Same slant, same 48px tap height. */
+   Gold primary, ghost secondary. Same slant, same 48px tap height.
+   Scope these rules to the Journey page controls. An unscoped
+   `button` rule would clip the persistent Eve dock: her orb is a
+   round <button>, and eve-persistent.css does not reset clip-path.
+   Who-chooser chips keep their own design-system look. */
 .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -204,7 +210,8 @@ nav.main span.here {
   margin-top: 0.9rem;
 }
 
-button,
+.btn-row button,
+.recall button,
 .btn {
   appearance: none;
   cursor: pointer;
@@ -224,17 +231,20 @@ button,
   line-height: 1.4;
 }
 
-button.ghost,
+.btn-row button.ghost,
+.recall button.ghost,
 .btn.ghost {
   background: transparent;
   color: var(--gold-soft);
   border-color: var(--gold-dim);
 }
 
-button:hover,
+.btn-row button:hover,
+.recall button:hover,
 .btn:hover { filter: brightness(1.08); }
 
-button:disabled {
+.btn-row button:disabled,
+.recall button:disabled {
   opacity: 0.6;
   cursor: default;
 }
@@ -378,7 +388,8 @@ footer {
   .station,
   nav.main a,
   nav.main span.here,
-  button,
+  .btn-row button,
+  .recall button,
   .btn {
     transition: none;
   }

@@ -57,7 +57,12 @@
   }
 
   function showAnswer() {
-    if (index < 0) askMemory();
+    /* Same order as the Mission page: Ask first, then Show.
+       If nothing has been asked yet, do not skip ahead to the answer. */
+    if (index < 0) {
+      if (saidEl) saidEl.textContent = "Ask for one memory first.";
+      return;
+    }
     if (answerEl) answerEl.textContent = MEMORIES[index][1];
     if (saidEl) saidEl.textContent = "There it is. One memory at a time.";
   }
