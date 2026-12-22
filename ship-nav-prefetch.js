@@ -2,7 +2,7 @@
    Real links at top (not only buried deck-nav), prefetch decks on
    idle/hover/touch, lazy media. Private/Listen never prefetched. */
 (function(){"use strict";
-var DECKS=[["Bridge","bridge.html"],["Journey","journey.html"],["Talk to Eve","chat.html"],["Login","login.html"],["Mission","mission.html"],["Music","music-studio.html"],["Crew","crew.html"],["Opening","opening.html"],["All Previous","all-previous.html"]];
+var DECKS=[["Bridge","bridge.html"],["Journey","journey.html"],["Talk to Eve","chat.html"],["Mission","mission.html"],["Music","music-studio.html"],["Crew","crew.html"],["Opening","opening.html"],["All Previous","all-previous.html"]];
 function prefetch(href){if(document.querySelector('link[rel="prefetch"][href="'+href+'"]'))return;var l=document.createElement("link");l.rel="prefetch";l.href=href;l.as="document";document.head.appendChild(l);}
 function init(){
  if(document.getElementById("shipTopNav"))return;
@@ -19,7 +19,7 @@ function init(){
  /* Idle prefetch key decks only, save-data respected. */
  var conn=navigator.connection;if(conn&&(conn.saveData||/2g/.test(conn.effectiveType||"")))return;
  var idle=window.requestIdleCallback||function(f){setTimeout(f,1200);};
- idle(function(){["bridge.html","journey.html","chat.html","login.html"].forEach(prefetch);});
+ idle(function(){["bridge.html","journey.html","chat.html","mission.html"].forEach(prefetch);});
  /* Lazy media below fold. */
  document.querySelectorAll("img:not([loading])").forEach(function(img,i){if(i>0){img.loading="lazy";img.decoding="async";}});
 }
