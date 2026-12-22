@@ -1,7 +1,7 @@
 /* Eve Menu — Dec 22, 2026. Story / Listen / General Chat / Search.
    Database at Eve's disposal, honestly: D1 public metadata (linked,
    read-only here — no database changes), the ship public search index,
-   and the clean public timeline. Private database/TTS content is never
+   and the clean public timeline. Private database/Listen content is never
    in client code; it stays behind the 18+ Captain passcode gate.
    No server AI/search key in client. Eve voice sole spoken route. */
 (function () {

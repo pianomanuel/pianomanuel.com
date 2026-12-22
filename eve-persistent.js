@@ -1,7 +1,7 @@
 /* Eve dock — no persistence (Dec 21 2026, Robert's order).
    The popup menu no longer remembers anything: stored menu state is
    deleted on load, the panel always starts closed, and nothing is
-   written back. Navigation links stay. Also: on the TTS room page
+   written back. Navigation links stay. Also: on the Talk to Eve page
    Eve's spoken replies require the 18+ passcode gate first, and the
    Listen story buttons unlock-then-open instead of only scrolling. */
 (function () {
@@ -14,7 +14,7 @@
   function stopAudio() {
     document.querySelectorAll("audio").forEach(function (a) { a.pause(); });
   }
-  /* TTS room: no spoken Eve reply before the gate opens. */
+  /* Talk to Eve: no spoken Eve reply before the gate opens. */
   function guardVoice() {
     if (page !== "chat.html" || !window.EveVoice || EveVoice.__gateGuarded) return;
     var orig = EveVoice.speak.bind(EveVoice);
@@ -96,7 +96,7 @@
     var actions = el("div", "eve-dock-actions");
     var talk = el("button", "eve-dock-primary", "Talk to Eve"); talk.type = "button";
     var bridge = el("a", "", "Bridge"); bridge.href = "bridge.html";
-    var chat = el("a", "", "TTS room"); chat.href = "chat.html";
+    var chat = el("a", "", "Talk to Eve"); chat.href = "chat.html";
     var hide = el("button", "", "Minimize"); hide.type = "button";
     [talk, bridge, chat, hide].forEach(function (n) { actions.appendChild(n); });
     panel.appendChild(actions);
