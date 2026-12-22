@@ -82,6 +82,24 @@
   <h1>The Bridge</h1>
   <p class="lede">Deck 1 — the Alpha. One room, with the characters inside. The Captain holds the conn; Eve stands beside him as First Officer.</p>
   <hr class="rule" />
+  <section id="eveMenu" aria-label="Eve menu" style="margin:1.4rem 0;border:1px solid var(--gold-dim);background:var(--panel);padding:1rem">
+    <h2 style="margin-top:0">Eve Menu</h2>
+    <p class="muted">Welcome aboard, Robert. I'm Eve, and I'm right here with you. Choose: Story, Listen, General Chat, or Search. Complete database at my disposal: D1 public metadata, ship index, clean timeline — private database only after your 18+ Captain passcode gate. <a href="d1.html">D1 Ship Computer</a></p>
+    <div class="eve-controls" style="display:flex;flex-wrap:wrap;gap:.6rem">
+      <button type="button" id="eveMenuStory" style="min-height:56px;flex:1;min-width:120px">Story</button>
+      <button type="button" id="eveMenuListen" class="ghost" style="min-height:56px;flex:1;min-width:120px">Listen — gated</button>
+      <button type="button" id="eveMenuChat" style="min-height:56px;flex:1;min-width:120px">General Chat</button>
+      <button type="button" id="eveMenuSearch" class="ghost" style="min-height:56px;flex:1;min-width:120px">Search</button>
+    </div>
+    <div id="eveMenuPanel" aria-live="polite"></div>
+    <p id="eveMenuStatus" class="muted" aria-live="polite"></p>
+    <h3>Opening — 45s Fly-in</h3>
+    <video id="eveOpeningVideo" controls playsinline preload="none" poster="images/eve-portrait.jpg" style="display:none;width:100%;max-width:860px;background:#000"></video>
+    <button type="button" id="eveOpeningPlay" style="min-height:56px">Play Opening (45s)</button>
+    <a class="btn ghost" style="min-height:56px" href="opening.html">Opening page</a>
+  </section>
+
+
 
   
   <section id="eveBridgeChat" aria-label="Talk to Eve on the Bridge" style="margin:1.4rem 0;border:1px solid var(--gold-dim);background:var(--panel);padding:1rem">
@@ -160,5 +178,6 @@
 <script src="eve-persistent.js?v=16.16.0"></script>
 <script src="eve-search.js?v=16.24.0"></script>
 <script src="eve-bridge-chat.js?v=16.24.0"></script>
+<script src="eve-menu.js?v=16.25.0"></script>
 </body>
 </html>
