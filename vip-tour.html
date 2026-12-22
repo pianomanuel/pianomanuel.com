@@ -51,7 +51,7 @@ function show(){cap.textContent=scenes[i][0];draw(i)}
 document.getElementById('play').onclick=function(){show();clearInterval(timer);timer=setInterval(function(){i=(i+1)%scenes.length;show();if(i===scenes.length-1)clearInterval(timer)},reduced?6000:4000)};
 document.getElementById('pause').onclick=function(){clearInterval(timer)};
 document.getElementById('motion').onclick=function(){reduced=true;cap.textContent='Motion reduced. Captions continue.'};
-document.getElementById('speak').onclick=function(){var u=new SpeechSynthesisUtterance(document.getElementById('transcript').textContent);if(window.EveVoice)EveVoice.apply(u,{rate:.85});else u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};
+document.getElementById('speak').onclick=function(){var t=document.getElementById('transcript').textContent;if(window.EveVoice&&EveVoice.speak){EveVoice.speak(t,{rate:.85});return;}var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.cancel();document.querySelectorAll('audio,video').forEach(function(m){m.pause()});speechSynthesis.speak(u)};
 draw(0);
 </script><link rel="stylesheet" href="eve-persistent.css?v=16.15.0" /><script src="eve-persistent.js?v=16.15.0"></script><!-- deck-nav v16.16.0 internal links -->
 <nav data-deck-nav aria-label="Ship decks" style="max-width:980px;margin:28px auto 18px;padding:14px 16px;border:1px solid #d4af3755;border-radius:14px;background:#0a0a0acc;font-family:Georgia,serif;text-align:center;line-height:2">

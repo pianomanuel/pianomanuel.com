@@ -62,10 +62,8 @@
   }
   function speak(text) {
     if (!("speechSynthesis" in root)) return;
-    try { root.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      if (root.EveVoice) { root.EveVoice.apply(u); } else { u.pitch = 1.02; u.rate = 0.94; }
-      root.speechSynthesis.speak(u); } catch (e) {}
+    try { if (root.EveVoice && root.EveVoice.speak) root.EveVoice.speak(text);
+      else { root.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.pitch = 1.02; u.rate = 0.94; root.speechSynthesis.speak(u); } } catch (e) {}
   }
   function init() {
     var mount = document.querySelector("[data-ai-bridge]");

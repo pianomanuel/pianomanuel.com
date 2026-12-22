@@ -6,7 +6,7 @@
   "use strict";
   var STATIONS = [
     { label: "Bridge", href: "bridge.html", note: "Command and crew seats" },
-    { label: "Talk to Eve / TTS room", href: "chat.html", note: "Knowledge + voice" },
+    { label: "Talk to Eve / Talk to Eve", href: "chat.html", note: "Knowledge + voice" },
     { label: "Journey Deck", href: "journey.html", note: "One memory at a time" },
     { label: "Mission", href: "mission.html", note: "Why the ship exists" },
     { label: "Lookback", href: "lookback.html", note: "Public timeline" },

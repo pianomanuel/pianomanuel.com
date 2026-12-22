@@ -2,7 +2,7 @@
    Honest limits: no AI/search backend or API key in client. Ship + clean
    timeline search runs locally from the public index below. Web search is
    a labeled handoff link to a public search engine, opened by the user.
-   Private/TTS content is excluded from this public index. Private search
+   Private content is excluded from this public index. Private search
    reveals only the gated Listen door, and only after 18+ passcode unlock. */
 (function () {
   "use strict";
@@ -103,7 +103,7 @@
       return;
     }
     results.innerHTML = '<a class="btn" style="display:block;margin:.5rem 0;min-height:56px" href="index.html#listen">Private door: Listen — gated</a>' +
-      '<p class="muted">Private/TTS content is never in the public search index.</p>';
+      '<p class="muted">Private content is never in the public search index.</p>';
     status.textContent = "Private door open. Content stays behind the gate.";
   });
 })();

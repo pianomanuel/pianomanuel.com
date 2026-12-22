@@ -1,7 +1,7 @@
 /* ship-files.js — file export/import, device-local only.
    JSON / CSV / Markdown download + upload. Nothing is sent to a server,
    D1, or anywhere else: imports live in this browser's localStorage only.
-   TTS/private material does NOT belong here — Silo 2 gated door only. */
+   Listen/private material does NOT belong here — Silo 2 gated door only. */
 (function () {
   'use strict';
   var KEY = 'uss.files.imports.v1';
@@ -72,7 +72,7 @@
     return {
       ship: 'USS-NIMITZ-FURY', version: '2.12.22', exported: new Date().toISOString(),
       landing: 'bridge.html', decks: DECKS,
-      silos: ['1 Bridge landing', '2 TTS top level gated door only: index.html#listen'],
+      silos: ['1 Bridge landing', '2 Listen top level gated door only: index.html#listen'],
       database: 'D1 main; this export is device-local, no server data included',
       imports_on_this_device: loadImports().length
     };
@@ -87,7 +87,7 @@
       else download('uss-nimitz-fury-index-' + stamp() + '.md',
         '# USS-NIMITZ-FURY — Ship Index\n\nExported ' + idx.exported + ' · v' + idx.version +
         '\n\n## Silo 1 · Bridge (landing)\n\n' + DECKS.map(function (d) { return '- [' + d + '](' + d + ')'; }).join('\n') +
-        '\n\n## Silo 2 · TTS — top level, gated\n\n- Listen door only: index.html#listen (18+ passcode gate; no TTS content in this export)\n', 'text/markdown');
+        '\n\n## Silo 2 · Listen — top level, gated\n\n- Listen door only: index.html#listen (18+ passcode gate; no Listen content in this export)\n', 'text/markdown');
     } else {
       if (!imports.length) { status('No local imports yet — import a JSON, CSV, or Markdown file first.'); return; }
       if (fmt === 'json') download('ship-imports-' + stamp() + '.json', JSON.stringify(imports, null, 2), 'application/json');
