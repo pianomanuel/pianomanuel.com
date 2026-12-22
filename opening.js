@@ -19,6 +19,15 @@
   var reduced = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var standalone = /opening\.html$/.test(location.pathname);
+  /* Dev fix Dec 22 2026: opening must never trap the homepage.
+     On index it shows once per session only, never with a hash,
+     tap anywhere closes, auto-close 12s. Standalone keeps 45s. */
+  if (!standalone) {
+    try {
+      if (location.hash || sessionStorage.getItem("uss.openingSeen")==="1") return;
+      sessionStorage.setItem("uss.openingSeen","1");
+    } catch (e) {}
+  }
 
   var root = document.createElement("div");
   root.id = "floatingOpen";
@@ -101,8 +110,8 @@
   document.addEventListener("keydown", onKey);
   root.querySelector('[data-fo="enter"]').addEventListener("click", function () { close(true); });
   root.querySelector('[data-fo="skip"]').addEventListener("click", function () { close(false); });
-  root.querySelector('[data-fo="enter"]').focus({ preventScroll: true });
+  root.addEventListener("click", function(e){ if(e.target===root||e.target.classList.contains("fo-words")) close(false); });
   /* Drift ends on its own after the last line lands; never traps anyone. */
-  if (!reduced) timer = setTimeout(function () { close(false); }, 45000);
+  timer = setTimeout(function () { close(false); }, standalone ? 45000 : 12000);
   window.ussFloatingOpen = { close: close };
 })();
