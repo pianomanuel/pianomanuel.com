@@ -225,6 +225,31 @@
   <!-- Decks from the Bridge. The Journey Deck is a room that is also
        a deck: one tap from this station, same slanted cards as the
        command chair and the elevator. Public, rated E. -->
+  <section id="eveBridgeChat" aria-label="Talk to Eve on the Bridge" style="margin:1.4rem 0;border:1px solid var(--gold-dim);background:var(--panel);padding:1rem">
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+      <img src="images/eve-portrait.jpg" alt="Eve, First Officer, black and gold uniform" style="width:120px;height:160px;object-fit:cover;border:2px solid var(--gold)" />
+      <div style="flex:1;min-width:220px">
+        <h2 style="margin-top:0">Talk to Eve</h2>
+        <p class="muted">Eve on the Bridge. Text and voice. Clean public chat; private speech stays 18+ passcode gated. No AI backend connected yet — Eve answers from the ship manifest.</p>
+      </div>
+    </div>
+    <div id="eveChatLog" role="log" aria-live="polite" style="border:1px solid var(--line);background:#0d0b07;padding:1rem;min-height:180px;max-height:44vh;overflow:auto;margin:1rem 0"></div>
+    <style>.eve-msg{margin:.6rem 0;white-space:pre-wrap}.eve-msg.you{color:#9fd8cf}.eve-controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0}.eve-controls button{min-height:56px;flex:1;min-width:120px}</style>
+    <form id="eveChatForm" style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <input id="eveChatInput" type="text" placeholder="Ask Eve..." aria-label="Ask Eve" autocomplete="off" style="flex:1;min-width:200px;min-height:56px;padding:.8rem;background:#111;color:var(--text);border:1px solid var(--gold-dim);font-size:1rem" />
+      <button type="submit" style="min-height:56px">Send</button>
+    </form>
+    <div class="eve-controls">
+      <button type="button" id="eveTalk">Talk</button>
+      <button type="button" id="eveStop" class="ghost">Stop voice</button>
+      <button type="button" id="evePrivate" class="ghost">Private mode</button>
+      <button type="button" id="eveClose" class="ghost">Close</button>
+    </div>
+    <p id="eveChatStatus" class="muted" aria-live="polite"></p>
+  </section>
+  <button type="button" id="eveOpen" style="display:none;min-height:56px;margin:1rem 0">Talk to Eve</button>
+
+  
   <h2 id="decks-title">Decks from the Bridge</h2>
   <p class="muted">Stations you can walk from here. The Journey Deck is the personal-journey room: one memory, one relationship, one day at a time.</p>
   <div class="two-col">
@@ -337,5 +362,7 @@
 <nav data-deck-nav aria-label="Ship decks" style="max-width:980px;margin:28px auto 18px;padding:14px 16px;border:1px solid #d4af3755;border-radius:14px;background:#0a0a0acc;font-family:Georgia,serif;text-align:center;line-height:2">
 <a style="color:#ffd966;margin:0 7px" href="index.html">Home</a><a style="color:#ffd966;margin:0 7px" href="bridge.html">Bridge</a><a style="color:#ffd966;margin:0 7px" href="journey.html">Journey</a><a style="color:#ffd966;margin:0 7px" href="chat.html">Talk to Eve</a><a style="color:#ffd966;margin:0 7px" href="index.html#listen">Listen (gated)</a><a style="color:#ffd966;margin:0 7px" href="mission.html">Mission</a><a style="color:#ffd966;margin:0 7px" href="gallery.html">Gallery</a><a style="color:#ffd966;margin:0 7px" href="learn.html">Languages</a><a style="color:#ffd966;margin:0 7px" href="library.html">Library</a><a style="color:#ffd966;margin:0 7px" href="music-studio.html">Music Studio</a><a style="color:#ffd966;margin:0 7px" href="crew.html">Crew Rooms</a><a style="color:#ffd966;margin:0 7px" href="resume.html">Resume</a><a style="color:#ffd966;margin:0 7px" href="ship3d.html">Ship 3D</a><a style="color:#ffd966;margin:0 7px" href="starship-resume.html">Starship Resume</a><a style="color:#ffd966;margin:0 7px" href="projects.html">Projects</a><a style="color:#ffd966;margin:0 7px" href="lookback.html">Lookback</a><a style="color:#ffd966;margin:0 7px" href="sites.html">Make a Website</a><a style="color:#ffd966;margin:0 7px" href="vip-tour.html">VIP Tour</a><a style="color:#ffd966;margin:0 7px" href="pages100/pages/index.html">Hundred Pages</a><a style="color:#ffd966;margin:0 7px" href="opening.html">Opening</a>
 </nav>
+<script src="gate.js?v=16.16.0"></script>
+<script src="eve-bridge-chat.js?v=16.23.0"></script>
 </body>
 </html>
