@@ -1,4 +1,4 @@
-/* ship-tree.css — multi-level ship menu, TTS silo, FPV landing. Steelers black/gold. */
+/* ship-tree.css — multi-level ship menu, Listen silo, FPV landing. Steelers black/gold. */
 :root{--st-black:#101820;--st-gold:#ffb612;--st-panel:#161d24;--st-line:#3a3320;--st-text:#f4ead0;--st-muted:#b8a67a}
 .ship-tree{border:1px solid var(--st-gold);background:var(--st-black);color:var(--st-text);padding:1rem;margin:1.2rem 0;border-radius:10px}
 .ship-tree h2{margin:.1rem 0 .4rem;color:var(--st-gold);text-transform:uppercase;letter-spacing:.06em}
