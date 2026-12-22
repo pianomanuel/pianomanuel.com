@@ -1,0 +1,33 @@
+/* ship-button.css — USS-NIMITZ-FURY normal button-push animation (Dec 22, 2026)
+   Press scale + gold glow + ripple. Focus visible. Reduced-motion respected. */
+button,.btn,a.btn,[role="button"],input[type="button"],input[type="submit"],
+.eve-menu button,.eve-menu a,.menu button,.menu a,nav.menu a{
+  min-height:56px;box-sizing:border-box;position:relative;isolation:isolate;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .12s ease,box-shadow .18s ease,filter .18s ease;
+}
+button:not(:disabled),.btn,[role="button"]{cursor:pointer}
+@media (hover:hover){
+  button:not(:disabled):hover,.btn:hover,a.btn:hover,[role="button"]:hover{
+    filter:brightness(1.12);box-shadow:0 0 0 1px rgba(212,175,55,.55),0 6px 22px rgba(212,175,55,.22);
+  }
+}
+button:not(:disabled):active,.btn:active,a.btn:active,[role="button"]:active,
+input[type="button"]:active,input[type="submit"]:active,.ship-pressed{
+  transform:scale(.97);filter:brightness(1.2);
+  box-shadow:0 0 0 2px rgba(255,217,102,.85),0 0 26px rgba(212,175,55,.55);
+}
+button:focus-visible,.btn:focus-visible,a.btn:focus-visible,[role="button"]:focus-visible,
+input[type="button"]:focus-visible,input[type="submit"]:focus-visible,.menu a:focus-visible,.eve-menu a:focus-visible{
+  outline:3px solid #ffd966;outline-offset:3px;
+}
+.ship-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(255,230,150,.75) 0%,rgba(212,175,55,.35) 45%,transparent 70%);
+  transform:translate(-50%,-50%) scale(0);animation:ship-ripple .45s ease-out forwards}
+@keyframes ship-ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  button,.btn,a.btn,[role="button"],input[type="button"],input[type="submit"],
+  .eve-menu button,.eve-menu a,.menu button,.menu a,nav.menu a{transition:none}
+  button:not(:disabled):active,.btn:active,a.btn:active,[role="button"]:active,.ship-pressed{transform:none}
+  .ship-ripple{display:none;animation:none}
+}
