@@ -22,7 +22,7 @@ const links=[["Bridge","bridge.html"],["Chair","captains-chair.html"],["MemoryBo
 links.forEach(l=>{let a=document.createElement('a');a.className='btn';a.href=l[1];a.textContent=l[0];document.getElementById('links').appendChild(a)});
 let raf,bits=+(localStorage.getItem('memoryBits')||0);
 function draw(t){let c=document.getElementById('v'),x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,720,300);for(let i=0;i<90;i++){x.fillStyle='rgba(255,255,255,'+(.3+((i*37+t/40)%60)/100)+')';x.fillRect((i*83+t/8)%720,(i*47)%300,2,2)}x.strokeStyle='#ffb612';x.beginPath();x.ellipse(360,160,150+Math.sin(t/500)*8,42,0,0,7);x.stroke();x.fillStyle='#fff';x.font='300 30px system-ui';x.textAlign='center';x.fillText(window._title||'USS-NIMITZ-FURY',360,150);raf=requestAnimationFrame(draw)}
-function play(title,text){window._title=title;document.getElementById('line').textContent=text;cancelAnimationFrame(raf);draw(0);if(window.EveVoice)EveVoice.speak(text);else if(speechSynthesis){let u=new SpeechSynthesisUtterance(text);u.rate=.92;speechSynthesis.speak(u)}}
+function play(title,text){window._title=title;document.getElementById('line').textContent=text;cancelAnimationFrame(raf);draw(0);if(window.EveVoice)EveVoice.speak(text);else if(speechSynthesis){speechSynthesis.cancel();document.querySelectorAll('audio,video').forEach(function(m){m.pause()});let u=new SpeechSynthesisUtterance(text);u.rate=.92;speechSynthesis.speak(u)}}
 function stopAll(){cancelAnimationFrame(raf);if(speechSynthesis)speechSynthesis.cancel()}
 function grow(){bits++;localStorage.setItem('memoryBits',bits);document.getElementById('mem').textContent='Memory bits on this device: '+bits+'. Database expands one bit at a time; D1 upload only on Captain approval.'}
 grow();draw(0);
