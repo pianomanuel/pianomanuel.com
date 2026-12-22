@@ -5,7 +5,7 @@
   'use strict';
   var PUBLIC_DECKS = ['bridge.html','captains-chair.html','control.html','memorybox.html',
     'journey.html','music.html','crew.html','library.html','mission.html','all-previous.html',
-    'chat.html','login.html','tree.html','d1.html','opening.html'];
+    'chat.html','login.html','tree.html','files.html','d1.html','opening.html'];
 
   /* Prefetch public decks only — runs during the 45s fly-in on opening.html
      and idle on Bridge. Never Listen/private/gated. Respects save-data/2G. */
@@ -39,11 +39,12 @@
     + '<a href="journey.html">Journey</a><a href="music.html">Music</a><a href="crew.html">Crew</a>'
     + '<a href="library.html">Library</a><a href="mission.html">Mission</a>'
     + '<a href="all-previous.html">All Previous</a><a href="opening.html">Opening / Fly-in</a></div></details>'
-    + '<details><summary>2 · Files — upload / download</summary>'
+    + '<details><summary>2 · Files — export / import</summary>'
     + '<div style="padding:0 .8rem .9rem"><p class="muted">Normal website file tools. Files stay on this device — no server upload endpoint is connected, nothing is sent anywhere. Video MP4; audio MP3 320 kbps + WAV master.</p>'
-    + '<label>Upload files<input type="file" id="shipUpload" multiple accept=".mp4,.mp3,.wav,.pdf,.txt,.md,.json,.png,.jpg,.jpeg,.zip"></label>'
+    + '<label>Upload files<input type="file" id="shipUpload" multiple accept=".mp4,.mp3,.wav,.pdf,.txt,.md,.json,.csv,.png,.jpg,.jpeg,.zip"></label>'
     + '<ul class="files" id="shipFileList"></ul>'
-    + '<div class="links" style="padding:0"><button type="button" id="shipDownloadIndex">Download ship index (JSON)</button>'
+    + '<div class="links" style="padding:0"><a href="files.html">Export / Import — JSON · CSV · Markdown</a>'
+    + '<button type="button" id="shipDownloadIndex">Download ship index (JSON)</button>'
     + '<button type="button" id="shipDownloadList">Download file list</button></div></div></details>'
     + '<details><summary>2 · Ops</summary><div class="links">'
     + '<a href="d1.html">D1 Ship Computer</a><a href="tree.html">Full ship tree</a>'
