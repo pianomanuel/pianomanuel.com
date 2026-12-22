@@ -74,7 +74,7 @@
     var v = pick();
     if (v) u.voice = v;
     u.lang = (v && v.lang) || PROFILE.lang;
-    u.rate = (typeof opts.rate === "number") ? opts.rate : PROFILE.rate;
+    u.rate = Math.min(1, Math.max(0.8, (typeof opts.rate === "number") ? opts.rate : PROFILE.rate));
     u.pitch = (typeof opts.pitch === "number") ? opts.pitch : PROFILE.pitch;
     return u;
   }
@@ -84,6 +84,8 @@
     var sy = synth();
     if (!sy || typeof SpeechSynthesisUtterance === "undefined") return null;
     if (!opts.queue) sy.cancel();
+    /* Eve voice only: pause track/video audio so voices never compete. */
+    try { document.querySelectorAll("audio,video").forEach(function(m){ if(!m.paused) m.pause(); }); } catch(e) {}
     var u = apply(new SpeechSynthesisUtterance(text), opts);
     if (opts.onstart) u.onstart = opts.onstart;
     if (opts.onend) u.onend = opts.onend;
@@ -101,7 +103,8 @@
     }
   }
 
-  var api = { profile: PROFILE, pick: pick, apply: apply, speak: speak, score: score };
+  function stop(){ var sy=synth(); if(sy) sy.cancel(); }
+  var api = { profile: PROFILE, pick: pick, apply: apply, speak: speak, stop: stop, score: score };
   if (root) root.EveVoice = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : this);
