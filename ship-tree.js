@@ -1,4 +1,4 @@
-/* ship-tree.js — multi-level ship menu + TTS silo (gated links only) +
+/* ship-tree.js — two top silos: 1 Bridge landing, 2 TTS gated top level (gated links only) +
    upload/download (device-local, honest) + FPV landing + public prefetch.
    Private/TTS content is NEVER loaded, prefetched, or stored here. */
 (function () {
@@ -27,9 +27,9 @@
 
   var MENU = ''
     + '<section class="ship-tree" id="shipTree" aria-label="Ship tree menu">'
-    + '<h2>Ship Tree — Bridge is the landing page</h2>'
-    + '<p class="muted">Levels under the Bridge. TTS lives in its silo below the Bridge, 18+ passcode gated. Nothing private loads from this menu.</p>'
-    + '<details open><summary>1 · Bridge (landing)</summary><div class="links">'
+    + '<h2>Ship Tree — two top silos</h2>'
+    + '<p class="muted">Silo 1: Bridge, the landing page. Silo 2: TTS, top level beside the Bridge — not under it — 18+ passcode gated. Nothing private loads from this menu.</p>'
+    + '<details open><summary>Silo 1 · Bridge (landing)</summary><div class="links">'
     + '<a href="bridge.html">Bridge</a><a href="bridge.html?fpv=1">FPV landing</a>'
     + '<a href="captains-chair.html">Captain\'s Chair</a><a href="control.html">Control</a></div>'
     + '<details><summary>2 · Eve</summary><div class="links">'
@@ -45,16 +45,17 @@
     + '<ul class="files" id="shipFileList"></ul>'
     + '<div class="links" style="padding:0"><button type="button" id="shipDownloadIndex">Download ship index (JSON)</button>'
     + '<button type="button" id="shipDownloadList">Download file list</button></div></div></details>'
-    + '<details class="silo"><summary>2 · TTS Silo — under the Bridge, gated 🔒</summary>'
-    + '<div class="links"><a href="index.html#listen">Listen — 18+ passcode gate</a>'
-    + '<a href="login.html">Private door / sign in</a></div>'
-    + '<p class="muted" style="padding:0 .8rem .9rem">Silo rule: TTS and private stories sit below the Bridge in the hierarchy, behind the gate. This menu carries only the gated door — no titles, no content, no prefetch.</p></details>'
     + '<details><summary>2 · Ops</summary><div class="links">'
     + '<a href="d1.html">D1 Ship Computer</a><a href="tree.html">Full ship tree</a>'
     + '<a href="https://pianomanuel.atlassian.net/jira/software/projects/USS/boards/37">Jira USS</a>'
     + '<a href="https://pianomanuel.atlassian.net/wiki/spaces/USS/pages/21626882">Confluence Wiki</a>'
     + '<a href="https://github.com/pianomanuel/pianomanuel.com">GitHub</a></div></details>'
-    + '</details></section>';
+    + '</details>'
+    + '<details class="silo"><summary>Silo 2 · TTS — top level, gated 🔒</summary>'
+    + '<div class="links"><a href="index.html#listen">Listen — 18+ passcode gate</a>'
+    + '<a href="login.html">Private door / sign in</a></div>'
+    + '<p class="muted" style="padding:0 .8rem .9rem">Silo rule: TTS is a top-level silo beside the Bridge, behind the gate. This menu carries only the gated door — no titles, no content, no prefetch.</p></details>'
+    + '</section>';
 
   function wireFiles(root) {
     var input = root.querySelector('#shipUpload'), list = root.querySelector('#shipFileList'), picked = [];
@@ -74,8 +75,8 @@
     if (di) di.addEventListener('click', function () {
       download('uss-nimitz-fury-index.json', JSON.stringify({
         ship: 'USS-NIMITZ-FURY', landing: 'bridge.html', version: '2.12.22',
-        decks: PUBLIC_DECKS, ttsSilo: 'under Bridge, gated door only: index.html#listen',
-        database: 'Cloudflare D1 sole database; public metadata only on this site'
+        decks: PUBLIC_DECKS, silos: ['1 Bridge landing','2 TTS top level gated door only: index.html#listen'],
+        database: 'D1 main; public metadata only on this site'
       }, null, 2));
     });
     var dl = root.querySelector('#shipDownloadList');
