@@ -179,6 +179,7 @@
           return;
         }
         synth.cancel();
+        try { document.querySelectorAll("audio,video").forEach(function(m){ if(!m.paused) m.pause(); }); } catch(e) {}
         var u = new SpeechSynthesisUtterance(text);
         if (window.EveVoice) { window.EveVoice.apply(u); }
         else {
