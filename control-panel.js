@@ -3,7 +3,7 @@
    panel for mood and fun characters based on some knowledge."
    Ties tonight's creations: gated private story (v16.19), audio-story
    template (warm Eve primary, Composed Pendulum saved alternate,
-   voice-only, dbx/Dolby-style, 320 kbps), TTS wiki, D1 core rows,
+   voice-only, dbx/Dolby-style, 320 kbps), private wiki, D1 core rows,
    private avatar. Private persona name/greeting ship encoded, never
    plaintext. Panel content renders only after 18+ + Captain passcode.
    No autoplay. Preset saves on-device only. */
@@ -48,7 +48,7 @@
   ];
   var LINKS = [
     { label: "Private story (below)", href: "#page-listen", note: "v16.19 gated story, read-aloud tap-only" },
-    { label: "TTS wiki", href: "https://github.com/pianomanuel/pianomanuel.com/blob/USS-NIMITZ-FURY/wiki/tts.md", note: "gate, template, trifecta — metadata only" },
+    { label: "private wiki", href: "index.html#listen", note: "gated door only — passcode first" },
     { label: "Audio template", href: "https://github.com/pianomanuel/pianomanuel.com/blob/USS-NIMITZ-FURY/templates/audio-story-template.md", note: "warm Eve primary · Composed Pendulum saved" },
     { label: "Tonight specs", href: "https://github.com/pianomanuel/pianomanuel.com/blob/USS-NIMITZ-FURY/specs/tonight-2026-12-16.md", note: "avatar, Atlassian, Cloudflare D1, domain" }
   ];
