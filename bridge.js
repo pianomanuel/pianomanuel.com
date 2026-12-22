@@ -217,11 +217,8 @@
     if (status) { status.textContent = "Eve: “" + line + "”"; }
     if (!("speechSynthesis" in window)) { return; }
     try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(line);
-      if (window.EveVoice) { window.EveVoice.apply(u); } /* Eve, the ship's default voice */
-      else { u.rate = 0.94; u.pitch = 1.02; }
-      window.speechSynthesis.speak(u);
+      if (window.EveVoice && window.EveVoice.speak) window.EveVoice.speak(line);
+      else { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(line); u.rate = 0.94; u.pitch = 1.02; window.speechSynthesis.speak(u); }
     } catch (e) { /* speech is a courtesy here, never a blocker */ }
   }
 
