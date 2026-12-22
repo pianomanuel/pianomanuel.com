@@ -1,0 +1,23 @@
+-- USS-NIMITZ-FURY MSSQL onboard, FULL LINKED SECONDARY (SQL Server Express, no Azure).
+-- Mirror of D1 main + analytics + prediction training. Schema only.
+CREATE TABLE dbo.Users(Id NVARCHAR(64) PRIMARY KEY, Name NVARCHAR(128), Role NVARCHAR(64));
+CREATE TABLE dbo.SourceRecords(Id NVARCHAR(64) PRIMARY KEY, SourceId NVARCHAR(64),
+  ExternalId NVARCHAR(256), Silo NVARCHAR(16), Visibility NVARCHAR(16), Title NVARCHAR(512),
+  Url NVARCHAR(1024), Tags NVARCHAR(1024), OccurredAt DATETIME2, Hash NVARCHAR(128),
+  RowVer ROWVERSION, CONSTRAINT UQ_SR UNIQUE(SourceId,ExternalId));
+CREATE INDEX IX_SR_Time ON dbo.SourceRecords(OccurredAt);
+CREATE TABLE dbo.LifeNodes(Id NVARCHAR(64) PRIMARY KEY, ParentId NVARCHAR(64), Path NVARCHAR(512),
+  ColumnName NVARCHAR(32), Title NVARCHAR(256), Year INT, Visibility NVARCHAR(16));
+CREATE TABLE dbo.CrewMembers(Id NVARCHAR(64) PRIMARY KEY, Name NVARCHAR(128), Role NVARCHAR(128), Deck NVARCHAR(128));
+CREATE TABLE dbo.MemoryBits(Id NVARCHAR(64) PRIMARY KEY, LifeNodeId NVARCHAR(64), OwnerId NVARCHAR(64),
+  Kind NVARCHAR(64), Title NVARCHAR(512), BodyRef NVARCHAR(1024), Visibility NVARCHAR(16), CreatedAt DATETIME2);
+CREATE TABLE dbo.Predictions(Id NVARCHAR(64) PRIMARY KEY, Kind NVARCHAR(64), TargetRef NVARCHAR(256),
+  Confidence FLOAT, Rationale NVARCHAR(1024), CreatedAt DATETIME2, Status NVARCHAR(32));
+CREATE TABLE dbo.PredictionWeights(Feature NVARCHAR(128) PRIMARY KEY, Weight FLOAT, UpdatedAt DATETIME2);
+CREATE TABLE dbo.ExchangeMailIndex(Id NVARCHAR(64) PRIMARY KEY, MessageId NVARCHAR(256) UNIQUE,
+  ThreadId NVARCHAR(256), Subject NVARCHAR(512), SentAt DATETIME2, JiraKey NVARCHAR(32), SyncState NVARCHAR(32));
+CREATE TABLE dbo.SyncInbox(Id NVARCHAR(64) PRIMARY KEY, Entity NVARCHAR(64), EntityId NVARCHAR(64),
+  Op NVARCHAR(16), PayloadHash NVARCHAR(128), ReceivedAt DATETIME2, AppliedAt DATETIME2);
+CREATE TABLE dbo.AuditLog(Id NVARCHAR(64) PRIMARY KEY, UserId NVARCHAR(64), Action NVARCHAR(128),
+  Ref NVARCHAR(256), At DATETIME2);
+-- Sync: D1 outbox -> inbox upsert by GUID, rowversion check, idempotent; weights -> D1.
