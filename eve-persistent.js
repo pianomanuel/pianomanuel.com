@@ -109,13 +109,8 @@
     function speak(text) {
       line.textContent = text;
       if (window.EveVoice && EveVoice.speak) { EveVoice.speak(text); return; }
-      if (!("speechSynthesis" in window)) {
-        state.textContent = "Voice isn't available here — read my words above, or open the TTS room.";
-        return;
-      }
-      var u = new SpeechSynthesisUtterance(text);
-      u.rate = 0.94; u.pitch = 1.02; u.lang = "en-US";
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
+      /* Eve voice only: no bare system-voice fallback. */
+      state.textContent = "Voice isn't available here — read my words above, or open the TTS room.";
     }
     talk.addEventListener("click", function () {
       speak("I'm here, Robert. We're in " + here + ". The crew is at their stations, the mission holds: one memory, one relationship, one day at a time. What shall we do?");
