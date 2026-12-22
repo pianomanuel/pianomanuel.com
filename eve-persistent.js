@@ -1,33 +1,62 @@
-/* Eve Persistent — one character, every room, remembered (v16.16.0)
-   Robert, Dec 16 2026: "Create a character that can be in the ship or
-   as a persistent character iOS."
-   Ship hull: Eve rides along on every page as a dock. She remembers —
-   on this device only — whether she was open, the last room, visits,
-   and when she last saw you (localStorage uss.eve.v1). Same character
-   definition as iOS: eve-character.json / EveCharacter.swift.
-   No autoplay: she speaks only from a tap. Listen honest fallback.
-   v16.16.0: Up control is clickable and goes to the TTS room (chat.html). */
+/* Eve dock — no persistence (Dec 21 2026, Robert's order).
+   The popup menu no longer remembers anything: stored menu state is
+   deleted on load, the panel always starts closed, and nothing is
+   written back. Navigation links stay. Also: on the TTS room page
+   Eve's spoken replies require the 18+ passcode gate first, and the
+   Listen story buttons unlock-then-open instead of only scrolling. */
 (function () {
   "use strict";
-  var KEY = "uss.eve.v1";
-  var ROOMS = {
-    "index.html": "Home", "bridge.html": "the Bridge", "journey.html": "the Journey Deck", "chat.html": "the TTS room",
-    "mission.html": "the Mission", "gallery.html": "the Gallery",
-    "lookback.html": "Lookback", "projects.html": "Projects",
-    "sites.html": "Make a Website", "vip-tour.html": "the VIP tour",
-    "learn.html": "the Languages Floor", "resume.html": "your resume",
-    "ship3d.html": "the 3-D ship", "starship-resume.html": "the Starship resume"
-  };
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  try { localStorage.removeItem("uss.eve.v1"); } catch (e) {}
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  function unlocked() {
+    return !!(window.HARD_LOCK && HARD_LOCK.unlocked && HARD_LOCK.unlocked());
   }
-  function save(s) {
-    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  function stopAudio() {
+    document.querySelectorAll("audio").forEach(function (a) { a.pause(); });
   }
-  function room() {
-    var p = location.pathname.split("/").pop() || "index.html";
-    return ROOMS[p] || "the ship";
+  /* TTS room: no spoken Eve reply before the gate opens. */
+  function guardVoice() {
+    if (page !== "chat.html" || !window.EveVoice || EveVoice.__gateGuarded) return;
+    var orig = EveVoice.speak.bind(EveVoice);
+    EveVoice.speak = function (text, opts) {
+      if (!unlocked()) { if (window.HARD_LOCK) HARD_LOCK.require(); return; }
+      stopAudio();
+      return orig(text, opts);
+    };
+    EveVoice.__gateGuarded = true;
   }
+  /* Listen: Story buttons open the gate first, then the story. */
+  function openStory(id) {
+    var s = document.getElementById(id);
+    if (!unlocked()) { if (window.HARD_LOCK) HARD_LOCK.require(); return; }
+    if (s) {
+      var btn = s.querySelector("button");
+      if (btn && /unlock to read/i.test(btn.textContent)) btn.click();
+      s.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+  function wireListen() {
+    var bar = document.getElementById("ttsFixBar");
+    if (!bar || bar.__wired) return;
+    bar.__wired = true;
+    bar.querySelectorAll("button").forEach(function (b) {
+      if (/^story 1$/i.test(b.textContent.trim())) {
+        b.addEventListener("click", function () { openStory("privateStory"); }, true);
+      }
+      if (/^other story$/i.test(b.textContent.trim())) {
+        b.addEventListener("click", function () { openStory("privateLongStory"); }, true);
+      }
+    });
+  }
+  document.addEventListener("hardlock-unlocked", function () {
+    ["privateStory", "privateLongStory"].forEach(function (id) {
+      var s = document.getElementById(id);
+      if (!s) return;
+      var btn = s.querySelector("button");
+      if (btn && /unlock to read/i.test(btn.textContent)) btn.click();
+    });
+    wireListen();
+  });
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -35,30 +64,20 @@
     return n;
   }
   function init() {
+    guardVoice();
+    wireListen();
     if (document.querySelector(".eve-dock")) return;
-    var st = load();
-    var here = room();
-    var returning = !!st.lastSeen;
-    var lastRoom = st.lastRoom;
-    st.visits = (st.visits || 0) + 1;
-    st.lastRoom = here;
-    st.lastSeen = new Date().toISOString();
-    if (typeof st.open !== "boolean") st.open = false;
-    save(st);
-
     var dock = el("div", "eve-dock");
-    dock.dataset.open = st.open ? "true" : "false";
-    dock.setAttribute("aria-label", "Eve, First Officer — persistent companion");
-
+    dock.dataset.open = "false";
+    dock.setAttribute("aria-label", "Eve, First Officer");
     var orb = el("button", "eve-dock-orb");
     orb.type = "button";
-    orb.setAttribute("aria-label", "Open Eve — she stays with you room to room");
+    orb.setAttribute("aria-label", "Open Eve menu");
     var orbImg = document.createElement("img");
     orbImg.src = "images/eve-portrait.jpg";
     orbImg.alt = "";
     orb.appendChild(orbImg);
     dock.appendChild(orb);
-
     var panel = el("section", "eve-dock-panel");
     var head = el("div", "eve-dock-head");
     var img = document.createElement("img");
@@ -67,76 +86,34 @@
     head.appendChild(img);
     var titles = el("div");
     titles.appendChild(el("h2", "eve-dock-name", "Eve"));
-    titles.appendChild(el("p", "eve-dock-role", "First Officer · with you in every room"));
+    titles.appendChild(el("p", "eve-dock-role", "First Officer"));
     head.appendChild(titles);
     panel.appendChild(head);
-
-    var greeting = returning && lastRoom && lastRoom !== here
-      ? "Welcome back, Robert. Last I saw you in " + lastRoom + " — now we're in " + here + ". I remember. You forget, I remind you."
-      : returning
-        ? "Still here, Robert — Eve, in " + here + " with you. One memory, one relationship, one day at a time."
-        : "I'm Eve, Robert — First Officer. I'll stay with you room to room on this ship, and in MemoryBox on your iPhone. Tap Talk and I answer aloud.";
-    var line = el("p", "eve-dock-line", greeting);
+    var line = el("p", "eve-dock-line",
+      "I'm Eve, Robert — First Officer. One memory, one relationship, one day at a time.");
     line.setAttribute("aria-live", "polite");
     panel.appendChild(line);
-
     var actions = el("div", "eve-dock-actions");
     var talk = el("button", "eve-dock-primary", "Talk to Eve"); talk.type = "button";
-    var listen = el("button", "", "Eve, listen"); listen.type = "button";
-    var up = el("a", "", "Up"); up.href = "chat.html"; up.setAttribute("aria-label", "Up to the TTS room");
     var bridge = el("a", "", "Bridge"); bridge.href = "bridge.html";
-    var chat = el("a", "", "TTS room"); chat.href = "chat.html"; chat.setAttribute("aria-label", "Open the TTS room (Talk to Eve)");
+    var chat = el("a", "", "TTS room"); chat.href = "chat.html";
     var hide = el("button", "", "Minimize"); hide.type = "button";
-    [talk, listen, up, bridge, chat, hide].forEach(function (n) { actions.appendChild(n); });
+    [talk, bridge, chat, hide].forEach(function (n) { actions.appendChild(n); });
     panel.appendChild(actions);
-    var state = el("p", "eve-dock-state",
-      "Visit " + st.visits + " · Eve remembers this device only. Nothing leaves it.");
-    panel.appendChild(state);
     dock.appendChild(panel);
     document.body.appendChild(dock);
-
-    function setOpen(open) {
-      dock.dataset.open = open ? "true" : "false";
-      st.open = open; save(st);
-      if (open) talk.focus();
-    }
-    orb.addEventListener("click", function () { setOpen(true); });
-    hide.addEventListener("click", function () { setOpen(false); orb.focus(); });
+    orb.addEventListener("click", function () { dock.dataset.open = "true"; });
+    hide.addEventListener("click", function () { dock.dataset.open = "false"; orb.focus(); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && dock.dataset.open === "true") setOpen(false);
+      if (e.key === "Escape") dock.dataset.open = "false";
     });
-
-    function speak(text) {
-      line.textContent = text;
-      if (window.EveVoice && EveVoice.speak) { EveVoice.speak(text); return; }
-      if (!("speechSynthesis" in window)) {
-        state.textContent = "Voice isn't available here — read my words above, or open the TTS room.";
-        return;
-      }
-      var u = new SpeechSynthesisUtterance(text);
-      u.rate = 0.94; u.pitch = 1.02; u.lang = "en-US";
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
-    }
     talk.addEventListener("click", function () {
-      speak("I'm here, Robert. We're in " + here + ". The crew is at their stations, the mission holds: one memory, one relationship, one day at a time. What shall we do?");
-    });
-    listen.addEventListener("click", function () {
-      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        line.textContent = "Listening isn't offered in this browser — open the TTS room and type, and I'll answer there.";
+      if (page === "chat.html" && !unlocked()) {
+        if (window.HARD_LOCK) HARD_LOCK.require();
         return;
       }
-      var rec = new SR();
-      rec.lang = "en-US"; rec.interimResults = false;
-      state.textContent = "Listening… speak now.";
-      rec.onresult = function (e) {
-        var heard = e.results[0][0].transcript;
-        speak("I heard: " + heard + ". Noted, Robert — open the TTS room and we'll work it together.");
-      };
-      rec.onerror = function () {
-        state.textContent = "I couldn't hear that — try again, or open the TTS room.";
-      };
-      rec.start();
+      stopAudio();
+      if (window.EveVoice && EveVoice.speak) EveVoice.speak(line.textContent);
     });
   }
   if (document.readyState === "loading") {
