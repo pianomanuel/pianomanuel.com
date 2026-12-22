@@ -49,6 +49,16 @@
     var q = input.value.trim(); if (!q) return;
     input.value = "";
     add("you", q);
+    var m = q.match(/^(?:search|find|look up)\s+(.+)$/i);
+    if (m && window.EveSearch) {
+      var hits = EveSearch.render(m[1]);
+      document.getElementById("eveSearchInput").value = m[1];
+      document.getElementById("eveSearch").scrollIntoView({ behavior: "smooth" });
+      var sa = hits.length
+        ? "Found " + hits.length + " on the ship, Robert. Top match: " + hits[0].title + ". Results below, tappable. Web handoff there too."
+        : "No ship match, Robert. Web search handoff is below the search box.";
+      add("eve", sa); speak(sa); return;
+    }
     var a = answer(q);
     add("eve", a);
     speak(a);
