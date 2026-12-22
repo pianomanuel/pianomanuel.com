@@ -72,11 +72,8 @@
   function speakMission() {
     var line = "The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time.";
     try {
-      var u = new SpeechSynthesisUtterance(line);
-      if (window.EveVoice) window.EveVoice.apply(u, { rate: 0.85 });
-      else u.rate = 0.85;
-      speechSynthesis.cancel();
-      speechSynthesis.speak(u);
+      if (window.EveVoice && window.EveVoice.speak) window.EveVoice.speak(line, { rate: 0.85 });
+      else { var u = new SpeechSynthesisUtterance(line); u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); }
       if (saidEl) saidEl.textContent = "The mission, spoken.";
     } catch (err) {
       if (saidEl) saidEl.textContent = "Speech is not available in this browser. The mission is written above.";
