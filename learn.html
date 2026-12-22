@@ -37,7 +37,7 @@ tr.innerHTML='<td class="es"></td><td></td><td><button>Hear it</button></td>';
 tr.children[0].textContent=w[0];tr.children[1].textContent=w[1];
 tr.querySelector('button').onclick=function(){speakEs(w[0])};t.appendChild(tr);});
 function speakEs(s){try{var u=new SpeechSynthesisUtterance(s);u.lang='es-ES';u.rate=.8;
-var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf('es')===0})[0];
+document.querySelectorAll('audio,video').forEach(function(m){m.pause()});var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf('es')===0})[0];
 if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 var Q=[
 {q:"How do you say Thank you in Spanish?",o:["Hola","Gracias","La nave"],a:1,why:"Gracias — thank you."},

@@ -9,8 +9,8 @@ li{margin:8px 0}.small{opacity:.8;font-size:14px}</style></head><body>
 <p><em>“The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time.”</em> — Robert Manuel</p>
 <p><em>“Eve you and I will make the world a better place one like at a time.”</em> — Robert Manuel</p>
 <div class="card"><h2>First mission</h2>
-<p>Help all people who suffer from clinical dementia — in Robert's words, like what he has, bvFTD — including the aphasia variant, where speech fades. I forget, you remind me: through the test, and TTS, and home-grown Animate Eve. A mission to another world, built while there is time.</p>
-<button onclick="speak()">Hear the mission (TTS)</button>
+<p>Help all people who suffer from clinical dementia — in Robert's words, like what he has, bvFTD — including the aphasia variant, where speech fades. I forget, you remind me: through the test, and Eve’s voice, and home-grown Animate Eve. A mission to another world, built while there is time.</p>
+<button onclick="speak()">Hear the mission</button>
 <a href="bridge.html"><button>Meet Animate Eve on the Bridge</button></a>
 <a href="chat.html"><button>Talk to Eve</button></a></div>
 <div class="card"><h2>Inside the ship — internal architecture = SDLC</h2>
@@ -47,7 +47,7 @@ li{margin:8px 0}.small{opacity:.8;font-size:14px}</style></head><body>
 var QA=[["Where were you born?","Baltimore, Oct 6, 1966"],["Your two columns?","Music on one side, engineering on the other"],["Who stood up for you like a son?","Lee Kjelson, University of Miami Singers"],["Your first signal systems?","Morse code, teletype, CB radio — Hilton Head"],["The mission?","Help people navigate life one memory, one relationship and one day at a time"]],i=-1;
 function quiz(){i=(i+1)%QA.length;document.getElementById('q').textContent=QA[i][0];document.getElementById('a').textContent='';}
 function answer(){if(i>=0)document.getElementById('a').textContent=QA[i][1];}
-function speak(){var u=new SpeechSynthesisUtterance("The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time. I forget, you remind me.");if(window.EveVoice)EveVoice.apply(u,{rate:.85});else u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}
+function speak(){var t="The idea is that the mind is a starship. Its mission is to help people navigate life one memory, one relationship and one day at a time. I forget, you remind me.";if(window.EveVoice&&EveVoice.speak){EveVoice.speak(t,{rate:.85});return;}var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.cancel();document.querySelectorAll("audio,video").forEach(function(m){m.pause()});speechSynthesis.speak(u);}
 setInterval(function(){fetch('mission.html',{method:'HEAD'}).catch(function(){});},60000);
 </script><link rel="stylesheet" href="eve-persistent.css?v=16.15.0" /><script src="eve-persistent.js?v=16.15.0"></script><!-- deck-nav v16.16.0 internal links -->
 <nav data-deck-nav aria-label="Ship decks" style="max-width:980px;margin:28px auto 18px;padding:14px 16px;border:1px solid #d4af3755;border-radius:14px;background:#0a0a0acc;font-family:Georgia,serif;text-align:center;line-height:2">
