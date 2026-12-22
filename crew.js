@@ -34,14 +34,11 @@
       return;
     }
     try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
       var c = CREW[card.getAttribute("data-crew")] || { pitch: 1, rate: 0.95 };
-      /* Eve's voice is the ship default; each seat keeps her own pace/pitch. */
-      if (window.EveVoice) { window.EveVoice.apply(u, { pitch: c.pitch, rate: c.rate }); }
-      else { u.pitch = c.pitch; u.rate = c.rate; }
-      u.onend = u.onerror = function () { card.classList.remove("speaking"); };
-      window.speechSynthesis.speak(u);
+      var done = function () { card.classList.remove("speaking"); };
+      /* Eve voice only, single call; each seat keeps her own pace/pitch. */
+      if (window.EveVoice && window.EveVoice.speak) window.EveVoice.speak(text, { pitch: c.pitch, rate: c.rate, onend: done, onerror: done });
+      else { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.pitch = c.pitch; u.rate = c.rate; u.onend = u.onerror = done; window.speechSynthesis.speak(u); }
     } catch (e) { card.classList.remove("speaking"); }
   }
   function listen(card, name) {

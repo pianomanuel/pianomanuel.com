@@ -81,18 +81,17 @@
         setState("idle", "Voice is not offered by this browser — Eve's words are on screen.");
         return;
       }
+      var onstart = function () { setState("speaking", "Eve is speaking…"); };
+      var onend = function () { setState("idle", "Eve is present. Tap Talk and she answers aloud."); };
+      if (window.EveVoice && window.EveVoice.speak) { window.EveVoice.speak(text, { rate: 0.92, onstart: onstart, onend: onend, onerror: onend }); return; }
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      if (window.EveVoice) { window.EveVoice.apply(u, { rate: 0.92 }); } /* Eve, the ship's default voice */
-      else {
-        u.rate = 0.92; u.pitch = 1.02;
-        var voices = window.speechSynthesis.getVoices();
-        for (var j = 0; j < voices.length; j++) {
-          if (/female|samantha|zira|aria|jenny/i.test(voices[j].name)) { u.voice = voices[j]; break; }
-        }
+      u.rate = 0.92; u.pitch = 1.02;
+      var voices = window.speechSynthesis.getVoices();
+      for (var j = 0; j < voices.length; j++) {
+        if (/female|samantha|zira|aria|jenny/i.test(voices[j].name)) { u.voice = voices[j]; break; }
       }
-      u.onstart = function () { setState("speaking", "Eve is speaking…"); };
-      u.onend = u.onerror = function () { setState("idle", "Eve is present. Tap Talk and she answers aloud."); };
+      u.onstart = onstart; u.onend = u.onerror = onend;
       window.speechSynthesis.speak(u);
     }
     talk.addEventListener("click", function () {
