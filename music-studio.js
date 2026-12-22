@@ -135,6 +135,26 @@
     );
   }
 
+
+  /* 320 kbps MP3 + WAV master ship as .b64 (connector is text-only);
+     decode to Blob URLs. MP3 is not lossless; WAV is the master. */
+  function loadB64(url, type) {
+    return fetch(url).then(function(r){ if(!r.ok) throw new Error(url+" "+r.status); return r.text(); })
+      .then(function(t){ var bin=atob(t.trim()), buf=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++) buf[i]=bin.charCodeAt(i);
+        return URL.createObjectURL(new Blob([buf],{type:type})); });
+  }
+  function loadStudioAudio(audio) {
+    loadB64("media/studio/studio-etude-320.mp3.b64","audio/mpeg").then(function(u){
+      audio.src=u; setText("audioFormatStatus","MP3 320 kbps ready. WAV master below.");
+    }).catch(function(e){ setText("audioFormatStatus","Audio load failed: "+e.message); });
+    var wav=document.getElementById("downloadWav");
+    if(wav) wav.addEventListener("click",function(){
+      loadB64("media/studio/studio-etude.wav.b64","audio/wav").then(function(u){
+        var a=document.createElement("a"); a.href=u; a.download="studio-etude.wav"; a.click();
+      });
+    });
+  }
   function start() {
     var device = detectDevice(
       typeof navigator !== "undefined" ? navigator : {},
@@ -143,6 +163,7 @@
     var audio = document.getElementById("studioAudio");
     var video = document.getElementById("studioVideo");
     prepareAppleMedia(audio, video);
+    if (audio) loadStudioAudio(audio);
 
     setText(
       "deviceStatus",

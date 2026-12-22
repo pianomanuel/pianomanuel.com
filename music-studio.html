@@ -53,20 +53,22 @@
      and iPad plays this without a plugin or a paid player. -->
 <div class="card">
   <h2>Apple audio</h2>
-  <p>Studio Etude — an original public piece for this room. Use the player controls, or the Play button.</p>
+  <p>Studio Etude — MP3 320 kbps. MP3 is not lossless; the WAV master (lossless) is linked below. Re-encoded up from a 35 kbps source, so no detail was added. Use the player controls, or the Play button.</p>
   <audio id="studioAudio" controls playsinline preload="metadata">
-    <source src="media/studio/studio-etude.mp3" type="audio/mpeg" />
+    <source id="studioAudioSource" type="audio/mpeg" />
     Your browser can play this MP3 with the audio element.
   </audio>
   <button type="button" id="playAudio">Play audio</button>
   <button type="button" class="ghost" id="pauseAudio">Pause audio</button>
+  <button type="button" class="ghost" id="downloadWav">WAV master (lossless)</button>
+  <p class="small" id="audioFormatStatus">Loading 320 kbps MP3…</p>
 </div>
 
 <!-- Apple video: H.264 + AAC in MP4, playsinline so iPhone Safari stays
      in the page instead of forcing fullscreen. -->
 <div class="card">
   <h2>Apple video</h2>
-  <p>Studio Slate — an original public slate for this room.</p>
+  <p>Studio Slate — MP4 (H.264 + AAC) only. Videos on this ship are MP4.</p>
   <video id="studioVideo" controls playsinline webkit-playsinline preload="metadata" poster="media/studio/studio-slate.jpg">
     <source src="media/studio/studio-slate.mp4" type="video/mp4" />
     Your browser can play this MP4 with the video element.
@@ -95,7 +97,7 @@
 <a style="color:#ffd966;margin:0 7px" href="index.html">Home</a><a style="color:#ffd966;margin:0 7px" href="bridge.html">Bridge</a><a style="color:#ffd966;margin:0 7px" href="chat.html">Talk to Eve</a><a style="color:#ffd966;margin:0 7px" href="index.html#listen">Listen (gated)</a><a style="color:#ffd966;margin:0 7px" href="mission.html">Mission</a><a style="color:#ffd966;margin:0 7px" href="gallery.html">Gallery</a><a style="color:#ffd966;margin:0 7px" href="learn.html">Languages</a><a style="color:#ffd966;margin:0 7px" href="library.html">Library</a><a style="color:#ffd966;margin:0 7px" href="music-studio.html">Music Studio</a><a style="color:#ffd966;margin:0 7px" href="resume.html">Resume</a><a style="color:#ffd966;margin:0 7px" href="ship3d.html">Ship 3D</a><a style="color:#ffd966;margin:0 7px" href="starship-resume.html">Starship Resume</a><a style="color:#ffd966;margin:0 7px" href="projects.html">Projects</a><a style="color:#ffd966;margin:0 7px" href="lookback.html">Lookback</a><a style="color:#ffd966;margin:0 7px" href="sites.html">Make a Website</a><a style="color:#ffd966;margin:0 7px" href="vip-tour.html">VIP Tour</a><a style="color:#ffd966;margin:0 7px" href="pages100/pages/index.html">Hundred Pages</a><a style="color:#ffd966;margin:0 7px" href="opening.html">Opening</a>
 </nav>
 
-<script src="music-studio.js?v=16.22.1"></script>
+<script src="music-studio.js?v=audio320"></script>
 <script>
   /* Extra Play / Pause buttons sit beside the native controls so a
      visitor on Mac or iOS can start playback with one large tap.
