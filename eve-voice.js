@@ -30,6 +30,8 @@
   var AVOID = /\b(david|daniel|alex|fred|george|james|mark|christopher|eric|guy|ryan|brian|arthur|male)\b/i;
 
   var cached = null;
+  var callGen = 0; /* single-call: only the latest utterance may speak/end */
+  function pauseMedia(){ try { document.querySelectorAll("audio,video").forEach(function(m){ if(!m.paused) m.pause(); }); } catch(e) {} }
 
   function synth() {
     return (root && "speechSynthesis" in root) ? root.speechSynthesis : null;
@@ -83,13 +85,13 @@
     opts = opts || {};
     var sy = synth();
     if (!sy || typeof SpeechSynthesisUtterance === "undefined") return null;
-    if (!opts.queue) sy.cancel();
-    /* Eve voice only: pause track/video audio so voices never compete. */
-    try { document.querySelectorAll("audio,video").forEach(function(m){ if(!m.paused) m.pause(); }); } catch(e) {}
+    var gen = ++callGen;
+    if (!opts.queue) sy.cancel(); /* new call replaces any speaking/queued call */
+    pauseMedia(); /* Eve voice only: media never competes */
     var u = apply(new SpeechSynthesisUtterance(text), opts);
-    if (opts.onstart) u.onstart = opts.onstart;
-    if (opts.onend) u.onend = opts.onend;
-    if (opts.onerror) u.onerror = opts.onerror;
+    if (opts.onstart) u.onstart = function(e){ if(gen===callGen) opts.onstart(e); };
+    u.onend = function(e){ if(gen===callGen && opts.onend) opts.onend(e); };
+    u.onerror = function(e){ if(gen===callGen && opts.onerror) opts.onerror(e); };
     sy.speak(u);
     return u;
   }
@@ -103,8 +105,9 @@
     }
   }
 
-  function stop(){ var sy=synth(); if(sy) sy.cancel(); }
-  var api = { profile: PROFILE, pick: pick, apply: apply, speak: speak, stop: stop, score: score };
+  function stop(){ callGen++; var sy=synth(); if(sy) sy.cancel(); pauseMedia(); }
+  function speaking(){ var sy=synth(); return !!(sy && (sy.speaking || sy.pending)); }
+  var api = { profile: PROFILE, pick: pick, apply: apply, speak: speak, stop: stop, speaking: speaking, pauseMedia: pauseMedia, score: score };
   if (root) root.EveVoice = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : this);
