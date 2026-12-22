@@ -11,7 +11,9 @@ var unlocked=false;var pendingEl=null;
 var ENC_HOST="PScnXT1zYmY1L0kvOnwpRAYPGwg0PSZIImcuJjl1";
 var ENC_TRACKS=["ZWJ+Gn0tKHhhPxxwbTBvSAQAEQQ2ZGRMLHAvZzkqHg==", "ZWF+GC8oe3FjPxolM2ppH19ZFVRiZGsVd3l9ZzkqHg==", "ZWB+Gn5wKXpjPB5/NzM8GQZSTVE0MjdIe355ZzkqHg==", "ZWd+GH4teS1tbB9/NmVuFF9SEV1ta2oae3F7ZzkqHg==", "ZWZ+SC1+fXg2aUt+Y2c6FQRXQ1I3MWcddit1ZzkqHg==", "ZWV+GHh7Ln1gbhgjZzFhTgYAQlNjN2NOe359ZzkqHg==", "ZWR+S3Z7eHpmbR12NGBsHFcCRVFkY2oef3B/ZzkqHg==", "ZWt+Ty9weyhnOxogMTZvHgEER1NhYGtLLXAuZzkqHg==", "ZWp+FXh+f3FtaE5+YGFpHlRQRldlYmMZfH50ZzkqHg==", "ZGN+SSwqeHhiPh1yMTFsSQRYRlI0Z2pLeHl8ZzkqHg==", "ZGJ+FC9/LHg3PBxwZ2JvGANVFVBtMWpLe311ZzkqHg==", "ZGF+G3wvKy03OxtzZzRuSQFZR1NgamIfe3svZzkqHg==", "ZGB+GShxK3Fkb0siYWc7SQNQEVViN2dLeigrZzkqHg==", "ZGd+T398f3xmaUwkZjQ/SVcFFQEwN2dJKi8oZzkqHg==", "ZGZ+Tit8L3g1O0wgNmE7TAZSQVFsYGVJeCgrZzkqHg=="];
 function dec(s){var k="USS-NIMITZ-FURY-gate";var b=atob(s);var o="";for(var i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));return o;}
-function isUnlocked(){return unlocked||(sessionStorage.getItem("hlUnlocked")==="1"&&!!PASSCODE_SHA256);}
+var REMEMBER_MS=30*24*60*60*1000; /* Remember this device 30 days after passcode unlock. Dec 22 2026 Captain pick: keep passcode, remember device. Only an expiry timestamp is stored, never the passcode. */
+function remembered(){try{var until=parseInt(localStorage.getItem("hlUnlockedUntil")||"0",10);if(until>Date.now())return true;if(until)localStorage.removeItem("hlUnlockedUntil");}catch(e){}return false;}
+function isUnlocked(){return !!PASSCODE_SHA256&&(unlocked||remembered()||sessionStorage.getItem("hlUnlocked")==="1");}
 function overlay(){
   if(document.getElementById("hardLock"))return;
   var d=document.createElement("div");d.id="hardLock";
@@ -22,6 +24,7 @@ function overlay(){
    +'<p>Listen / TTS audio is adults-only and passcode-locked by the Captain.</p>'
    +'<p style="font-size:.9em">This is not Apple or Google sign-in \u2014 that is not configured on pianomanuel.com yet. No credit card, no payment. Just 18+ and the Captain passcode.</p>'
    +'<label style="display:block;margin:1rem 0"><input type="checkbox" id="hlAge"> I affirm I am 18 or older</label>'
+   +'<label style="display:block;margin:1rem 0"><input type="checkbox" id="hlRemember" checked> Remember this device for 30 days</label>'
    +'<input type="password" id="hlPass" placeholder="Captain passcode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;padding:.7rem;background:#111;color:#f5e6c4;border:1px solid #c9a227;box-sizing:border-box">'
    +'<p id="hlMsg" style="min-height:1.2em"></p>'
    +'<button id="hlGo" style="background:#c9a227;color:#000;border:0;padding:.8rem 2rem;cursor:pointer;font-weight:bold">Unlock</button> '
@@ -37,11 +40,11 @@ function overlay(){
     var v=document.getElementById("hlPass").value.trim();
     var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));
     var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-    if(hex===PASSCODE_SHA256){unlocked=true;d.remove();sessionStorage.setItem("hlUnlocked","1");document.dispatchEvent(new CustomEvent("hardlock-unlocked"));if(pendingEl){var p=pendingEl;pendingEl=null;p.click();}}
+    if(hex===PASSCODE_SHA256){var remember=document.getElementById("hlRemember").checked;unlocked=true;d.remove();sessionStorage.setItem("hlUnlocked","1");try{if(remember)localStorage.setItem("hlUnlockedUntil",String(Date.now()+REMEMBER_MS));else localStorage.removeItem("hlUnlockedUntil");}catch(e){}document.dispatchEvent(new CustomEvent("hardlock-unlocked"));if(pendingEl){var p=pendingEl;pendingEl=null;p.click();}}
     else msg.textContent="Wrong passcode. Door stays closed.";
   };
 }
-window.HARD_LOCK={require:function(){if(isUnlocked()){unlocked=true;return true;}overlay();return false;},unlocked:isUnlocked,trackUrl:function(i){if(!isUnlocked()||!ENC_TRACKS[i])return "";return dec(ENC_HOST)+dec(ENC_TRACKS[i]);}};
+window.HARD_LOCK={lock:function(){unlocked=false;try{localStorage.removeItem("hlUnlockedUntil");sessionStorage.removeItem("hlUnlocked");}catch(e){}},require:function(){if(isUnlocked()){unlocked=true;return true;}overlay();return false;},unlocked:isUnlocked,trackUrl:function(i){if(!isUnlocked()||!ENC_TRACKS[i])return "";return dec(ENC_HOST)+dec(ENC_TRACKS[i]);}};
 document.addEventListener("click",function(e){
   var t=e.target.closest('[data-page="listen"],[data-goto="listen"],.track,#btnPlay,#btnNext,#btnPrev,[data-eve-say*="Listen"],[data-eve-say*="prologue"]');
   if(t&&!isUnlocked()){pendingEl=t;e.preventDefault();e.stopPropagation();window.HARD_LOCK.require();}
