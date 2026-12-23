@@ -33,7 +33,7 @@
 <a class="btn" href="https://pianomanuel.atlassian.net/wiki/spaces/USS/pages/21626882">Confluence Wiki</a>
 <a class="btn" href="https://github.com/pianomanuel/pianomanuel.com">GitHub</a></div></details>
 <p class="muted">© 2026 Joseph Robert Manuel IV. Private gated 18+ passcode. v2.12.22</p></div>
-<script src="gate.js"></script><script src="eve-voice.js"></script><script src="soundscapes.js"></script><script src="bridge3d.js"></script>
+<script src="gate.js"></script><script src="eve-voice.js"></script><script src="ship-media.js"></script><script src="soundscapes.js"></script><script src="bridge3d.js"></script>
 <script>
 const LLMS=[["Eve (this ship)","Manifest + search, works now, no key"],["Local Mac Ollama","3–8B on your Mac, private, $0"],["iPhone WebLLM","1B in browser/PWA, private"],["Muse cloud","Via Muse app, batched builds"],["Grok / xAI","Server key in Secure Vault only"],["OpenRouter","Server key only, many models"],["ChatGPT","Separate, not Eve"]];
 let llm=LLMS[0][0];
@@ -54,8 +54,7 @@ document.getElementById("send").onclick=()=>{const q=document.getElementById("as
  if(q.includes("listen")||q.includes("story"))return say("Listen is private and gated. Unlock with your Captain passcode first.");
  say("I'm Eve, using "+llm+". I heard: "+q+". Full cloud brain connects server-side, never with a key in this page.");};
 document.getElementById("stopvoice").onclick=()=>{if(window.EveVoice&&EveVoice.stop)EveVoice.stop();speechSynthesis&&speechSynthesis.cancel();};
-document.getElementById("talk").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return say("Talk needs Safari speech. Type instead, I'm here.");
- const r=new R();r.lang="en-US";r.onresult=e=>{document.getElementById("ask").value=e.results[0][0].transcript;document.getElementById("send").click();};r.start();};
+document.getElementById("talk").onclick=()=>{if(!window.ShipMedia||!ShipMedia.listen(t=>{document.getElementById("ask").value=t;document.getElementById("send").click();}))return say("Talk needs Safari speech. Type instead, I'm here.");};
 let mems=JSON.parse(localStorage.getItem("memorybox.local.v1")||"[]");
 function render(){document.getElementById("memlist").innerHTML=mems.map((m,i)=>`<li><b>${m.t}</b> — ${m.b} <button data-d="${i}">Remove</button></li>`).join("");
  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{mems.splice(+b.dataset.d,1);save();});}

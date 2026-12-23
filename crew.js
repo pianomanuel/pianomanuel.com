@@ -1,8 +1,8 @@
 /* crew.js — AI characters on the Bridge (USS-NIMITZ-FURY v16.3.0)
    Animated presence for the 12 seats: Eve, Mira, Jordana, Sera Quinn,
    Talla, Willa, Deanna, Beverly, Aurelia Voss, Kaia Solenne, Noor Amara, Celeste Marlowe.
-   Talk = speechSynthesis, each character her own pace/pitch/line.
-   Listen = SpeechRecognition where the browser offers it; otherwise
+   Talk/Listen route through ShipMedia, the one driver; each seat
+   keeps her own pace/pitch/line. Where listening is not offered,
    the character answers in text and points to Talk to Eve chat.
    Public deck only. Private/gated material stays behind gate.js —
    nothing private is loaded, named, or linked here. */
@@ -38,27 +38,24 @@
       var done = function () { card.classList.remove("speaking"); };
       /* Eve voice only, single call; each seat keeps her own pace/pitch. */
       if (window.EveVoice && window.EveVoice.speak) window.EveVoice.speak(text, { pitch: c.pitch, rate: c.rate, onend: done, onerror: done });
-      else { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.pitch = c.pitch; u.rate = c.rate; u.onend = u.onerror = done; window.speechSynthesis.speak(u); }
+      else if (window.ShipMedia) window.ShipMedia.speak(text, { pitch: c.pitch, rate: c.rate, onend: done, onerror: done });
+      else done();
     } catch (e) { card.classList.remove("speaking"); }
   }
   function listen(card, name) {
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     var out = card.querySelector(".crew-said");
-    if (!SR) {
-      if (out) { out.textContent = name + ": Listening by voice is not offered in this browser — tap Talk, or use Talk to Eve to type."; }
+    if (!window.ShipMedia || !ShipMedia.listen) {
+      if (out) { out.textContent = name + ": Listening needs the ship driver — tap Talk, or use Talk to Eve to type."; }
       return;
     }
-    var rec = new SR();
-    rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
     card.classList.add("listening");
     if (out) { out.textContent = name + " is listening\u2026 speak now."; }
-    rec.onresult = function (ev) {
-      var heard = ev.results[0][0].transcript;
+    var ok = ShipMedia.listen(function (heard) {
       card.classList.remove("listening");
       say(card, name, "I heard you, Captain: " + heard + ". Eve carries the full ship's knowledge in Talk to Eve — I will keep your place here on the Bridge.");
-    };
-    rec.onerror = rec.onend = function () { card.classList.remove("listening"); };
-    try { rec.start(); } catch (e) { card.classList.remove("listening"); }
+    }, function () { card.classList.remove("listening"); },
+    { onEnd: function () { card.classList.remove("listening"); } });
+    if (!ok) { card.classList.remove("listening"); if (out) out.textContent = name + ": Listening by voice is not offered in this browser — tap Talk, or use Talk to Eve to type."; }
   }
   function enhance() {
     document.querySelectorAll("#seatGrid .seat").forEach(function (card, i) {

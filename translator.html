@@ -71,7 +71,7 @@ else{$("out").textContent="Not in the onboard phrasebook yet.";$("note").textCon
 function speak(){var txt=$("out").textContent;if(!txt||txt.indexOf("Not in")===0)return;
 var lang=$("to").value;
 if(lang.indexOf("en")===0&&window.EveVoice){EveVoice.speak(txt);return;}
-try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=0.92;
+if(window.ShipMedia)ShipMedia.stopListening();try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=0.92;
 var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf(lang.split("-")[0])===0;})[0];
 if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
 $("go").onclick=translate;$("speak").onclick=speak;
@@ -81,13 +81,9 @@ var o=$("out").textContent;if(o&&o.indexOf("Not in")!==0&&o.indexOf("Translation
 $("inp").oninput=gLink;$("from").onchange=gLink;$("to").onchange=gLink;gLink();
 $("listen").onclick=function(){var lang=$("from").value;
 var done=function(t){if(t){$("inp").value=t;translate();speak();}};
-if(window.ShipMedia&&ShipMedia.listen){ShipMedia.listen(lang,done);return;}
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){$("note").textContent="Listening is not available in this browser — type instead, or use the Google/Apple Translate app live.";return;}
-var r=new SR();r.lang=lang;r.interimResults=false;
-r.onresult=function(e){done(e.results[0][0].transcript);};
-r.onerror=function(){$("note").textContent="Did not catch that — tap Listen and try again, close to the phone.";};
-try{r.start();$("note").textContent="Listening in "+lang+"… speak now.";}catch(e){}};
+var ok=window.ShipMedia&&ShipMedia.listen(done,function(){$("note").textContent="Did not catch that — tap Listen and try again, close to the phone.";},{lang:lang});
+if(ok){$("note").textContent="Listening in "+lang+"… speak now.";}
+else{$("note").textContent="Listening is not available in this browser — type instead, or use the Google/Apple Translate app live.";}};
 Object.keys(BOOK).slice(0,12).forEach(function(k){var b=document.createElement("button");b.className="phrase";
 b.textContent=k+" → "+BOOK[k];
 b.onclick=function(){$("from").value="en-US";$("to").value="es-US";$("inp").value=k;translate();speak();};
