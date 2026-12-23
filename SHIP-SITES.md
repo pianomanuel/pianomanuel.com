@@ -23,3 +23,15 @@ ship itself keep their top-level URLs working. New subsites are
 mirrored into `sites/<slug>/` without breaking the originals.
 Listen stays gated; public pages carry no gate.js and no private
 content. Eve leads; her voice only, never the system voice.
+
+## D1 hub + hybrid rule (Dec 23, 2026)
+
+Requirements = Commands = D1 hub. Every AI command hits D1 first
+(ship-hub Worker /command: hub_commands + ship_index in uss-public),
+then online (Workers AI) only on a D1 miss; commands are logged.
+Every new site is hybrid online+offline: service worker caches public
+pages only, offline commands queue and sync to the hub, gated Listen
+and private pages are never cached. Hub: sites/hub/ ·
+API: ship-hub.pianomanuel.workers.dev (/health /command /search
+/tickets/predict), CORS pianomanuel.com only, no secrets, no private data.
+Research everything always: verify live exact URLs before claiming.

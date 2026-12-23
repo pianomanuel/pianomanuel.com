@@ -14,6 +14,7 @@ var ITEMS=[
  ["Card Factory — instant personalized site","sites/card-factory/",""],
  ["Crew org chart","sites/crew-org/",""],
  ["Sites — subfolder registry","sites/",""],
+ ["Ship Hub — D1 first, hybrid offline","sites/hub/",""],
  ["Listen — gated door, 18+ passcode","listen-room.html","gated"]
 ];
 var BASE=(function(){var s=document.currentScript&&document.currentScript.src||"";var i=s.indexOf("ship-menu.js");return i>=0?s.slice(0,i):"";})();
@@ -39,5 +40,6 @@ function render(el){
 }
 function init(){document.querySelectorAll("[data-ship-menu]").forEach(render);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register(BASE+"sw.js",{scope:BASE||"/"}).catch(function(){});});}
 window.ShipMenu={items:ITEMS.map(function(i){return{label:i[0],href:BASE+i[1]};})};
 })();
