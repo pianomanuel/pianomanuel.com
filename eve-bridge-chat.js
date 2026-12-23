@@ -42,7 +42,7 @@
   function answer(q) {
     var s = q.toLowerCase();
     for (var i = 0; i < ANSWERS.length; i++) if (ANSWERS[i][0].test(s)) return ANSWERS[i][1];
-    return "I don't have that in the ship's public record yet, Robert. No AI backend is connected here — I answer from the ship manifest. Ask about mission, crew, Bridge, Journey, music, or Listen.";
+    return "I'm here, Robert. Ask me again and I'll answer online.";
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -59,9 +59,9 @@
         : "No ship match, Robert. Web search handoff is below the search box.";
       add("eve", sa); speak(sa); return;
     }
-    var a = answer(q);
-    add("eve", a);
-    speak(a);
+    status.textContent="Eve is thinking online...";
+    var ask=window.EveOnline?EveOnline.ask:function(q){return fetch("https://ship-hub.pianomanuel.workers.dev/command",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({command:q})}).then(function(r){return r.json();}).then(function(d){return d.text;});};
+    ask(q).then(function(a){add("eve",a);speak(a);status.textContent="Eve online — D1 first, live AI";}).catch(function(){var a=answer(q);add("eve",a);speak(a);});
   });
   document.getElementById("eveTalk").addEventListener("click", function () {
     status.textContent = "Listening...";
