@@ -11,8 +11,10 @@ var ITEMS=[
  ["Crew book and video","crew-operations.html",""],
  ["Merry Christmas — Bridge greeting and recording","christmas.html",""],
  ["Email and personalized groups","groups.html",""],
+ ["Sites — subfolder registry","sites/",""],
  ["Listen — gated door, 18+ passcode","listen-room.html","gated"]
 ];
+var BASE=(function(){var s=document.currentScript&&document.currentScript.src||"";var i=s.indexOf("ship-menu.js");return i>=0?s.slice(0,i):"";})();
 function render(el){
  var where=el.getAttribute("data-ship-menu")||"public";
  var nav=document.createElement("nav");
@@ -26,7 +28,7 @@ function render(el){
   :"Eve leads the ship, Robert. One menu on the Bridge, in the gated Listen room after unlock, and on every public deck it is attached to.";
  p.style.cssText="margin:0 0 10px;line-height:1.45";nav.appendChild(p);
  ITEMS.forEach(function(it){
-  var a=document.createElement("a");a.href=it[1];a.textContent=it[0];
+  var a=document.createElement("a");a.href=BASE+it[1];a.textContent=it[0];
   a.style.cssText="display:flex;align-items:center;min-height:56px;padding:14px 16px;margin:8px 0;border:1px solid #ffb612;border-radius:14px;color:#ffb612;background:#101820;text-decoration:none;font-size:17px;font-weight:650;box-sizing:border-box";
   if(it[2]==="Eve"){a.style.background="#ffb612";a.style.color="#101820";}
   nav.appendChild(a);
@@ -35,5 +37,5 @@ function render(el){
 }
 function init(){document.querySelectorAll("[data-ship-menu]").forEach(render);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-window.ShipMenu={items:ITEMS.map(function(i){return{label:i[0],href:i[1]};})};
+window.ShipMenu={items:ITEMS.map(function(i){return{label:i[0],href:BASE+i[1]};})};
 })();

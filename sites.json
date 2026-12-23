@@ -10,6 +10,47 @@
       "branch": "site/template",
       "url": "sites/template/",
       "status": "template"
+    },
+    {
+      "slug": "groups",
+      "name": "Email and Personalized Groups",
+      "branch": "site/groups",
+      "url": "sites/groups/",
+      "status": "live",
+      "mirror_of": "groups.html"
+    },
+    {
+      "slug": "christmas-video",
+      "name": "Merry Christmas Video",
+      "branch": "site/christmas-video",
+      "url": "sites/christmas-video/",
+      "status": "live",
+      "mirror_of": "christmas-video.html"
+    },
+    {
+      "slug": "christmas",
+      "name": "Merry Christmas Greeting and Recording",
+      "branch": "site/christmas",
+      "url": "sites/christmas/",
+      "status": "live",
+      "mirror_of": "christmas.html"
+    },
+    {
+      "slug": "crew-operations",
+      "name": "Crew Book, Video Series, iOS App",
+      "branch": "site/crew-operations",
+      "url": "sites/crew-operations/",
+      "status": "live",
+      "mirror_of": "crew-operations.html"
+    },
+    {
+      "slug": "locations",
+      "name": "Ship Locations and Smart Links",
+      "branch": "site/locations",
+      "url": "sites/locations/",
+      "status": "live",
+      "mirror_of": "locations.html"
     }
-  ]
+  ],
+  "rule": "Every new site created from within the ship publishes as a subfolder sites/<slug>/ (branch site/<slug>, build sites/<slug>/, verify, squash-merge). Top-level originals of older decks stay working."
 }
