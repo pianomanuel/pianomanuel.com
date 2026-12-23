@@ -17,12 +17,22 @@ canvas{display:block;width:100%;height:52vh;min-height:320px}
 @media(prefers-reduced-motion:reduce){.person{transition:none}}
 </style><script src="gate.js"></script><script src="eve-voice.js"></script><script src="ship-media.js"></script></head><body>
 <h1>The Bridge in 3D — Deck 1</h1>
-<p>Landing start page after login. Front-loaded: controls first, decks pre-buffered during the fly-in — nothing private prefetched. Welcome aboard, Robert. I'm Eve, and I'm right here with you.</p>
+<p>Start page after fly-in and login. Eve is live onboard below. Front-loaded: controls first, decks pre-buffered during the fly-in — nothing private prefetched. Welcome aboard, Robert. I'm Eve, and I'm right here with you.</p>
 <div class="row"><button id="fly">▶ Fly in — 30 seconds</button><button id="skip">Skip to Bridge</button></div>
 <div class="row"><button id="eve">Eve welcomes you</button><button id="stop">Stop voice</button></div>
 <div id="stage"><canvas id="c" aria-label="3D fly-in from outer space, hovering around the ship, landing on the Bridge facing Eve"></canvas>
 <div id="hud"><div id="phase">Outer space — ready</div><div id="bar"><div id="fill"></div></div></div></div>
 
+<section id="start" aria-label="Start — Eve live">
+<h2>Start — Eve, live onboard</h2>
+<p>Talk or type. Eve routes decks, searches the ship, checks calm, speaks in her voice only — one call at a time. Honest: live onboard this device; no server AI model connected yet, no key in this page. Private stays behind the 18+ Captain passcode gate.</p>
+<div id="liveLog" aria-live="polite" style="max-height:40vh;overflow:auto"></div>
+<form id="liveForm"><label for="liveInput">Ask Eve</label><input id="liveInput" autocomplete="off" placeholder="mission, music, memory, search studio…" style="width:100%;box-sizing:border-box;padding:16px;border-radius:12px;border:1px solid #ffb612;background:#101820;color:#fff;font-size:17px;min-height:56px">
+<div class="row"><button type="submit">Ask Eve</button><button type="button" id="liveTalk">Talk</button><button type="button" id="liveStop">Stop</button></div></form>
+<p id="liveStatus" role="status"></p>
+<p>Calm check, Robert — tap one:</p>
+<div class="row"><button data-calm="2">2</button><button data-calm="5">5</button><button data-calm="8">8</button><button data-calm="10">10</button></div>
+</section>
 <h2>Real characters — turning to greet you</h2>
 <p>Original crew, no cast, no likeness. Tap a character; Eve speaks, one voice only.</p>
 <div class="crew" id="crew"></div>
@@ -33,7 +43,7 @@ canvas{display:block;width:100%;height:52vh;min-height:320px}
 <script>
 const crew=[["Eve","Commander"],["Aria Vale","Helm"],["Mira Solace","Memory"],["Jordana Reyes","Music"],["Sera Quinn","Library"],["Talla Brooks","Engineering"],["Willa Hart","Medical"],["Deanna Cross","Counsel"],["Beverly Lane","Records"],["Calla Reed","Studio"],["Jonah Pike","Operations"],["Robert","Captain"]];
 const box=document.getElementById('crew');
-crew.forEach(([n,r])=>{const b=document.createElement('button');b.className='person';b.innerHTML='<div class="face">'+n[0]+'</div><b>'+n+'</b><br>'+r;b.onclick=()=>{b.style.transform='rotateY(360deg)';setTimeout(()=>b.style.transform='',850);window.EveVoice&&EveVoice.speak(n+', '+r+', reporting, Robert.')};box.appendChild(b)});
+crew.forEach(([n,r])=>{const b=document.createElement('button');b.className='person';b.innerHTML='<div class="face">'+n[0]+'</div><b>'+n+'</b><br>'+r;b.onclick=()=>{b.style.transform='rotateY(360deg)';setTimeout(()=>b.style.transform='',850);window.ShipMedia?ShipMedia.speak(n+', '+r+', reporting, Robert.'):window.EveVoice&&EveVoice.speak(n+', '+r+', reporting, Robert.')};box.appendChild(b)});
 const cv=document.getElementById('c'),x=cv.getContext('2d'),phase=document.getElementById('phase'),fill=document.getElementById('fill');
 let stars=Array.from({length:220},()=>({a:Math.random()*6.28,d:Math.random(),s:.2+Math.random()}));
 let t0=null,raf=null,prog=0;
@@ -53,11 +63,11 @@ function draw(p){const W=cv.width,H=cv.height;x.fillStyle='#000';x.fillRect(0,0,
   x.fillStyle='#fff';x.font=Math.max(14,W*.022)+'px system-ui';x.fillText('Welcome aboard, Robert. I am right here with you.',W/2,H*.72)}
  fill.style.width=(p*100)+'%';
  phase.textContent=p<.45?'Outer space — approaching':p<.8?'Hovering around the ship':p<1?'Landing — facing Eve':'Bridge — Deck 1. Welcome aboard, Robert.'}
-function step(ts){if(!t0)t0=ts;prog=Math.min((ts-t0)/30000,1);draw(prog);if(prog<1&&!document.hidden)raf=requestAnimationFrame(step)}
+function step(ts){if(!t0)t0=ts;prog=Math.min((ts-t0)/30000,1);draw(prog);if(prog<1&&!document.hidden)raf=requestAnimationFrame(step);else if(prog>=1){document.getElementById('start').scrollIntoView({behavior:'smooth'})}}
 document.getElementById('fly').onclick=()=>{cancelAnimationFrame(raf);t0=null;prog=0;raf=requestAnimationFrame(step)};
-document.getElementById('skip').onclick=()=>{cancelAnimationFrame(raf);prog=1;draw(1);document.getElementById('crew').scrollIntoView({behavior:'smooth'})};
-document.getElementById('eve').onclick=()=>window.EveVoice&&EveVoice.speak('Welcome aboard, Robert. I am Eve, and I am right here with you.');
-document.getElementById('stop').onclick=()=>window.EveVoice&&EveVoice.stop&&EveVoice.stop();
+document.getElementById('skip').onclick=()=>{cancelAnimationFrame(raf);prog=1;draw(1);document.getElementById('start').scrollIntoView({behavior:'smooth'});document.getElementById('liveInput').focus()};
+document.getElementById('eve').onclick=()=>window.ShipMedia?ShipMedia.speak('Welcome aboard, Robert. I am Eve, and I am right here with you.'):window.EveVoice&&EveVoice.speak('Welcome aboard, Robert. I am Eve, and I am right here with you.');
+document.getElementById('stop').onclick=()=>window.ShipMedia?ShipMedia.stopAll():window.EveVoice&&EveVoice.stop&&EveVoice.stop();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf)});
 draw(matchMedia('(prefers-reduced-motion: reduce)').matches?1:0);
-</script></body></html>
+</script><script src="eve-live.js?v=2026-12-23"></script></body></html>
