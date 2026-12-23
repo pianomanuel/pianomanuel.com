@@ -66,16 +66,24 @@
     clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
   }
   .card { background: var(--panel); border: 1px solid var(--line); padding: 0.9rem; }
-</style><link rel="stylesheet" href="ship-button.css?v=2.12.22-1"><link rel="stylesheet" href="ship-slim.css"><link rel="stylesheet" href="ship-tree.css?v=2.12.22"><link rel="stylesheet" href="ship-design.css"></head>
+</style><link rel="stylesheet" href="ship-button.css?v=2.12.22-1"><link rel="stylesheet" href="ship-slim.css"><link rel="stylesheet" href="ship-tree.css?v=2.12.22"><link rel="stylesheet" href="ship-design.css"><link rel="stylesheet" href="ship-template.css"></head>
 <body><nav class="ship-topbar" aria-label="Ship"><a class="ship-home" href="deck1.html">Deck 1 Start</a><a href="bridge.html">Bridge</a><a href="nav.html">All decks</a><a href="listen-room.html">Listen — gated</a></nav>
 <div class="wrap">
+<section class="ship-hero" aria-label="Eve on the Bridge"><div class="ship-hero-inner">
+<img class="ship-hero-eve" src="images/eve-portrait.jpg" alt="Eve, Commander, black and gold uniform with gear-shield patch">
+<div class="ship-hero-copy"><p class="ship-hero-kicker">USS-NIMITZ-FURY · Deck 1 · The Alpha</p>
+<h1 class="ship-hero-title">The Bridge</h1>
+<p>Welcome aboard, Robert. I'm Eve, and I'm right here with you.</p>
+<p class="ship-hero-sub">The Captain holds the conn; Eve stands beside him. One room, the crew inside, purple nebula beyond the glass.</p>
+<hr class="ship-gold-rule">
+<div class="ship-hero-actions"><a href="deck1.html">Ask Eve — Deck 1</a><a class="ghost" href="nav.html">All decks</a><a class="ghost" href="listen-room.html">Listen — gated</a></div>
+<div class="ship-crew-strip" aria-label="Crew stations"><span>Eve · First Officer</span><span>Captain Robert</span><span>Bridge crew</span><span>D1 Ship Computer</span></div>
+</div></div></section>
+
   <nav class="topmenu" aria-label="Top menu"><a href="index.html">Home</a><a href="bridge.html" aria-current="page">Bridge</a><a href="captains-chair.html">Chair</a><a href="control.html">Control</a><a href="journey.html">Journey</a><a href="music.html">Music</a><a href="crew.html">Crew</a><a href="index.html#listen">Listen</a></nav>
   <div class="nav-beam" aria-hidden="true"></div>
   <div data-ship-menu="bridge"></div>
 
-  <h1>The Bridge</h1>
-  <p class="lede">Deck 1 — the Alpha. One room, with the characters inside. The Captain holds the conn; Eve stands beside him as First Officer.</p>
-  <hr class="rule" />
   <details class="submenu" open><summary>Eve Menu</summary><div class="body"><section id="eveMenu" aria-label="Eve menu" style="margin:1.4rem 0;border:1px solid var(--gold-dim);background:var(--panel);padding:1rem">
     <h2 style="margin-top:0">Eve Menu</h2>
     <p class="muted">Welcome aboard, Robert. I'm Eve, and I'm right here with you. Choose: Story, Listen, General Chat, or Search. Complete database at my disposal: D1 public metadata, ship index, clean timeline — private database only after your 18+ Captain passcode gate. <a href="d1.html">D1 Ship Computer</a></p>
