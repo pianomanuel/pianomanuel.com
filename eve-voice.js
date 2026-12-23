@@ -1,113 +1,81 @@
-/* eve-voice.js — Eve is the ship's default voice (USS-NIMITZ-FURY v16.12.0)
-   Robert's order, Dec 16, 2026: "now use it as default on the ship."
-   The voice he chose for Eve: warm, smooth, medium-pitched, calm and
-   professional, at a moderate pace. A web page cannot carry that exact
-   voice, so every English utterance on the ship picks the closest voice
-   the visitor's own device offers — a warm female en-US voice first,
-   never the device's bare default when a closer match exists — and
-   speaks at Eve's pace. Spanish on the Languages floor keeps its own
-   Spanish voice; this module only defaults English.
-   Public deck only. Nothing is recorded or sent anywhere. */
+/* eve-voice.js — Eve voice only, live AI voice. Dec 23 2026.
+   Robert's order: "do not use the system voice."
+   Eve speaks through the eve-live-ai Worker (Workers AI TTS, asteria —
+   warm female) as audio. The device/system voice is never used: if the
+   live voice is unavailable, Eve's words stay on screen and onend fires
+   so callers never hang. One call at a time; a new call replaces the old
+   unless opts.queue. Long text is chunked and played in order.
+   Spanish (opts.lang es*) routes to the Worker's Spanish voice. */
 (function (root) {
   "use strict";
+  var ENDPOINT = (root && root.EVE_AI_ENDPOINT) || "https://eve-live-ai.pianomanuel.workers.dev";
+  var PROFILE = { name: "Eve", description: "Warm, smooth, medium-pitched, calm — Eve, First Officer (live AI voice)", lang: "en-US", rate: 0.94, pitch: 1.02 };
+  var callGen = 0, audio = null, queue = [], playing = false, paused = false, currentOpts = null;
 
-  var PROFILE = {
-    name: "Eve",
-    description: "Warm, smooth, medium-pitched, calm — Eve, First Officer",
-    lang: "en-US",
-    rate: 0.94,  /* Eve's pace: unhurried, with room in the pauses */
-    pitch: 1.02
-  };
-
-  /* Closest device matches to Eve, best first (macOS/iOS, Windows, Chrome). */
-  var PREFERRED = [
-    "Samantha", "Microsoft Aria", "Aria", "Microsoft Jenny", "Jenny",
-    "Microsoft Zira", "Zira", "Google US English", "Karen", "Moira",
-    "Tessa", "Fiona", "Serena", "Allison", "Ava", "Susan", "Catherine",
-    "Female"
-  ];
-  /* Never Eve: clearly male device voices. */
-  var AVOID = /\b(david|daniel|alex|fred|george|james|mark|christopher|eric|guy|ryan|brian|arthur|male)\b/i;
-
-  var cached = null;
-  var callGen = 0; /* single-call: only the latest utterance may speak/end */
-  function pauseMedia(){ try { document.querySelectorAll("audio,video").forEach(function(m){ if(!m.paused) m.pause(); }); } catch(e) {} }
-
-  function synth() {
-    return (root && "speechSynthesis" in root) ? root.speechSynthesis : null;
+  function pauseMedia() { try { document.querySelectorAll("audio,video").forEach(function (m) { if (m !== audio && !m.paused) m.pause(); }); } catch (e) {} }
+  function chunks(text) {
+    var parts = String(text || "").replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+    var out = [], cur = "";
+    parts.forEach(function (p) {
+      if ((cur + " " + p).trim().length > 500 && cur) { out.push(cur.trim()); cur = p; }
+      else cur = (cur + " " + p).trim();
+    });
+    if (cur) out.push(cur);
+    return out.length ? out : [String(text || "")];
   }
-
-  function score(voice) {
-    if (!voice) return -Infinity;
-    var name = voice.name || "";
-    var lang = (voice.lang || "").replace("_", "-");
-    if (AVOID.test(name) && !/female/i.test(name)) return -Infinity;
-    var s = 0;
-    if (/^en-US/i.test(lang)) s += 50;
-    else if (/^en/i.test(lang)) s += 30;
-    else return -Infinity; /* Eve defaults English only */
-    for (var i = 0; i < PREFERRED.length; i++) {
-      if (name.indexOf(PREFERRED[i]) !== -1) { s += 100 - i * 4; break; }
-    }
-    if (/female/i.test(name)) s += 40;
-    if (/natural|neural|premium|enhanced/i.test(name)) s += 10;
-    if (voice.localService) s += 5;
-    if (voice.default) s += 2; /* a tiebreak only — never the bare default by itself */
-    return s;
+  function finish(gen, err) {
+    playing = false; paused = false; audio = null;
+    var opts = currentOpts; currentOpts = null;
+    if (gen !== callGen || !opts) return;
+    if (err && opts.onerror) opts.onerror(err);
+    else if (opts.onend) opts.onend();
   }
-
-  function pick() {
-    var sy = synth();
-    if (!sy) return null;
-    var voices = sy.getVoices() || [];
-    var best = null, bestScore = -Infinity;
-    for (var i = 0; i < voices.length; i++) {
-      var s = score(voices[i]);
-      if (s > bestScore) { bestScore = s; best = voices[i]; }
-    }
-    if (best) cached = best;
-    return best || cached;
+  function playNext(gen) {
+    if (gen !== callGen) return;
+    var item = queue.shift();
+    if (!item) { finish(gen); return; }
+    fetch(ENDPOINT + "/speak", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: item.text, lang: item.lang })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("voice_" + r.status);
+      return r.blob();
+    }).then(function (blob) {
+      if (gen !== callGen) return;
+      var url = URL.createObjectURL(blob);
+      audio = new Audio(url);
+      audio.playbackRate = Math.min(1.05, Math.max(0.8, item.rate || PROFILE.rate)) / 0.94;
+      audio.onended = function () { URL.revokeObjectURL(url); if (gen === callGen) playNext(gen); };
+      audio.onerror = function () { URL.revokeObjectURL(url); finish(gen, new Error("audio_error")); };
+      var p = audio.play();
+      if (p && p.catch) p.catch(function (e) { finish(gen, e); });
+    }).catch(function (e) { finish(gen, e); });
   }
-
-  /* Apply Eve to an utterance. opts may carry a crew member's own
-     rate/pitch — her voice stays the ship default, her pace her own. */
-  function apply(u, opts) {
-    opts = opts || {};
-    var v = pick();
-    if (v) u.voice = v;
-    u.lang = (v && v.lang) || PROFILE.lang;
-    u.rate = Math.min(1, Math.max(0.8, (typeof opts.rate === "number") ? opts.rate : PROFILE.rate));
-    u.pitch = (typeof opts.pitch === "number") ? opts.pitch : PROFILE.pitch;
-    return u;
-  }
-
   function speak(text, opts) {
     opts = opts || {};
-    var sy = synth();
-    if (!sy || typeof SpeechSynthesisUtterance === "undefined") return null;
-    var gen = ++callGen;
-    if (!opts.queue) sy.cancel(); /* new call replaces any speaking/queued call */
-    pauseMedia(); /* Eve voice only: media never competes */
-    var u = apply(new SpeechSynthesisUtterance(text), opts);
-    if (opts.onstart) u.onstart = function(e){ if(gen===callGen) opts.onstart(e); };
-    u.onend = function(e){ if(gen===callGen && opts.onend) opts.onend(e); };
-    u.onerror = function(e){ if(gen===callGen && opts.onerror) opts.onerror(e); };
-    sy.speak(u);
-    return u;
-  }
-
-  /* Warm the voice list early; browsers fill it asynchronously. */
-  var sy = synth();
-  if (sy) {
-    pick();
-    if (typeof sy.addEventListener === "function") {
-      sy.addEventListener("voiceschanged", pick);
+    if (!text) return null;
+    if (!opts.queue) stop();
+    var gen = opts.queue && playing ? callGen : ++callGen;
+    pauseMedia();
+    currentOpts = opts;
+    var lang = opts.lang || PROFILE.lang;
+    chunks(text).forEach(function (c) { queue.push({ text: c, lang: lang, rate: opts.rate }); });
+    if (!playing) {
+      playing = true; paused = false;
+      if (opts.onstart) opts.onstart();
+      playNext(gen);
     }
+    return { live: true, backend: "workers-ai-tts" };
   }
-
-  function stop(){ callGen++; var sy=synth(); if(sy) sy.cancel(); pauseMedia(); }
-  function speaking(){ var sy=synth(); return !!(sy && (sy.speaking || sy.pending)); }
-  var api = { profile: PROFILE, pick: pick, apply: apply, speak: speak, stop: stop, speaking: speaking, pauseMedia: pauseMedia, score: score };
+  function stop() {
+    callGen++; queue = []; playing = false; paused = false; currentOpts = null;
+    if (audio) { try { audio.pause(); audio.removeAttribute("src"); } catch (e) {} audio = null; }
+    pauseMedia();
+  }
+  function pause() { if (audio && playing) { audio.pause(); paused = true; } }
+  function resume() { if (audio && paused) { paused = false; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
+  function speaking() { return playing && !paused; }
+  var api = { profile: PROFILE, speak: speak, stop: stop, pause: pause, resume: resume, speaking: speaking, pauseMedia: pauseMedia, endpoint: ENDPOINT, systemVoice: false };
   if (root) root.EveVoice = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : this);

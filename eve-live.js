@@ -1,11 +1,10 @@
-/* Eve Live — onboard brain, Dec 23 2026.
-   Live on this device: intent routing, ship search, deck links, calm
-   check-in, memory prompts, Eve voice only via ShipMedia (one driver).
-   Honest limit: no server AI backend is connected and no key lives in
-   this page. A true model backend is a server leg (e.g. a Cloudflare
-   Worker holding the key) — set window.EVE_AI_ENDPOINT only then.
-   Private material never loads here; Listen stays behind the 18+
-   Captain passcode gate. */
+/* Eve Live — live AI, Dec 23 2026. Robert: chat was limited to onboard,
+   indexing poor, add live AI, do not use the system voice.
+   Chat + ranked ship search + Eve voice run through the eve-live-ai
+   Cloudflare Worker (Workers AI + D1 ship index). No key in this page.
+   Onboard answers below are fallback only, used if the Worker is
+   unreachable — and Eve says so. Private material never loads here;
+   Listen stays behind the 18+ Captain passcode gate. */
 (function () {
   "use strict";
   var DECKS = [
@@ -45,7 +44,7 @@
     [/maggie|wife/, "Maggie is your number one, Robert. One small chore that makes her happy beats ten big plans."],
     [/crew|aria|mira|jordana|sera|talla|willa|deanna|beverly|calla|jonah/, "Twelve original crew, one station each, calm like you ordered. Tap a character above; I speak for the ship, one voice only."],
     [/listen|story|read to me/, "Listen is gated: 18+ and your Captain passcode first, remember-device 30 days. Tap Listen below, unlock, then choose. My voice only, one call at a time."],
-    [/backend|real ai|live ai|model|gpt|claude|grok/, "Honest answer, Robert: I am live onboard this device — routing, search, decks, voice. No server AI model is connected yet and no key sits in this page. That leg is a small server holding the key; until then I never fake it."],
+    [/backend|real ai|live ai|model|gpt|claude|grok/, "Live AI is connected now, Robert: chat, ship search, and my voice run through our Cloudflare Worker. No key sits in this page, and private stays gated."],
     [/help|what can you do|options|menu/, "Ask me: mission, music, memory, crew, standup, a deck name, or 'search' plus a word. Tap Talk to speak, Stop to quiet me. Five decisions at standup."],
     [/thank|great|perfect|love/, "You are great too, Robert. One memory, one relationship, one day at a time."]
   ];
@@ -63,7 +62,7 @@
     if (m) return { text: "No ship deck matches '" + term + "' yet, Robert. Try: studio, choir, education, translator, care, or bridge." };
     for (var i = 0; i < ANSWERS.length; i++) if (ANSWERS[i][0].test(s)) return { text: ANSWERS[i][1], deck: deck };
     if (deck) return { text: deck[1] + " is ready, Robert. Tap below.", deck: deck };
-    return { text: "I don't have that onboard yet, Robert — no server model connected, and I won't pretend. Try mission, music, memory, crew, standup, or 'search studio'." };
+    return { text: "Live AI did not answer that one, Robert, and I won't pretend. Try mission, music, memory, crew, standup, or 'search studio'." };
   }
   function calm(n) {
     n = Number(n);
@@ -71,7 +70,8 @@
     if (n <= 7) return "Noted, Robert: " + n + " of 10. Steady. One memory, one day at a time.";
     return "Noted, Robert: " + n + " of 10. Good. We sail at your pace.";
   }
-  var api = { answer: answer, calm: calm, decks: DECKS, backend: "onboard-only; no server model connected" };
+  var ENDPOINT = "https://eve-live-ai.pianomanuel.workers.dev";
+  var api = { answer: answer, calm: calm, decks: DECKS, backend: "workers-ai via eve-live-ai worker; onboard fallback", endpoint: ENDPOINT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window === "undefined") return;
   window.EveLive = api;
@@ -85,23 +85,50 @@
     var d = document.createElement("div");
     d.style.cssText = "padding:10px;border:1px solid #ffb612;border-radius:10px;margin:6px 0;background:#101820";
     d.textContent = (who === "eve" ? "Eve: " : "You: ") + text;
-    if (deck) {
+    var decks = Array.isArray(deck) ? deck : (deck ? [{ title: deck[1], url: deck[2] }] : []);
+    decks.slice(0, 4).forEach(function (dk) {
       var a = document.createElement("a");
-      a.href = deck[2]; a.textContent = "Open " + deck[1];
+      a.href = dk.url; a.textContent = "Open " + dk.title + (dk.gated ? " — gated" : "");
+      a.style.cssText = "display:block;min-height:56px;padding:14px;margin-top:8px;border:1px solid #ffb612;border-radius:10px;color:#ffb612;text-decoration:none";
       d.appendChild(a);
-    }
+    });
     log.appendChild(d); log.scrollTop = log.scrollHeight;
+    return d;
   }
   function speak(text) {
     if (window.ShipMedia && ShipMedia.speak) ShipMedia.speak(text);
     else if (window.EveVoice && EveVoice.speak) EveVoice.speak(text);
     else if (status) status.textContent = "Voice unavailable here. Text above.";
   }
+  var history = [];
+  function ask(q) {
+    add("you", q);
+    var wait = add("eve", "Thinking, Robert…");
+    if (status) status.textContent = "Eve live AI…";
+    fetch(ENDPOINT + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q, history: history }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        wait.remove();
+        if (!r || !r.ok) throw new Error("ai");
+        history.push({ role: "user", content: q }, { role: "assistant", content: r.text });
+        history = history.slice(-8);
+        add("eve", r.text, r.decks); speak(r.text);
+        if (status) status.textContent = "Live AI · Eve voice · private gated";
+      })
+      .catch(function () {
+        wait.remove();
+        var r = answer(q);
+        add("eve", r.text + " (onboard fallback — live AI unreachable)", r.deck); speak(r.text);
+        if (status) status.textContent = "Onboard fallback — live AI unreachable";
+      });
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var q = input.value.trim(); if (!q) return;
-    input.value = ""; add("you", q);
-    var r = answer(q); add("eve", r.text, r.deck); speak(r.text);
+    input.value = ""; ask(q);
+  });
+  document.querySelectorAll("[data-ask]").forEach(function (b) {
+    b.addEventListener("click", function () { ask(b.getAttribute("data-ask")); });
   });
   var talk = document.getElementById("liveTalk");
   if (talk) talk.addEventListener("click", function () {
@@ -124,5 +151,5 @@
       add("eve", t); speak(t);
     });
   });
-  add("eve", "Welcome aboard, Robert. I'm Eve, live onboard. Talk or type.");
+  add("eve", "Welcome aboard, Robert. I'm Eve, live AI now — ask me anything, or tap a starter below. Talk or type.");
 })();
