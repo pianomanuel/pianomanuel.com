@@ -1,9 +1,8 @@
-/* Eve Search — Dec 22, 2026. One realistic Eve, Bridge search.
-   Honest limits: no AI/search backend or API key in client. Ship + clean
-   timeline search runs locally from the public index below. Web search is
-   a labeled handoff link to a public search engine, opened by the user.
-   Private content is excluded from this public index. Private search
-   reveals only the gated Listen door, and only after 18+ passcode unlock. */
+/* Eve Search — live ship index, Dec 23 2026. Ranked search over all
+   decks runs in the eve-live-ai Worker against D1 ship_index (70 public /
+   gated-door rows, synonyms + ranking). Local index below is fallback
+   only. Web search stays a labeled handoff. Private content is never in
+   the index; private search reveals only the gated Listen door. */
 (function () {
   "use strict";
   var form = document.getElementById("eveSearchForm");
@@ -60,8 +59,8 @@
     }).filter(function (r) { return r.score > 0; })
       .sort(function (a, b) { return b.score - a.score; }).slice(0, 8);
   }
-  function render(q) {
-    var hits = search(q);
+  function render(q, hits, live) {
+    hits = hits || search(q);
     var web = "https://duckduckgo.com/?q=" + encodeURIComponent(q);
     var html = "";
     if (hits.length) {
@@ -75,20 +74,30 @@
     html += '<a class="btn" style="display:block;margin:.5rem 0;min-height:56px" target="_blank" rel="noopener noreferrer" href="' +
       esc(web) + '">Search the web: ' + esc(q) + " (opens DuckDuckGo)</a>";
     results.innerHTML = html;
-    status.textContent = hits.length + " ship result(s). Web search is a handoff link — no search backend is connected here.";
+    status.textContent = hits.length + " ship result(s)" + (live ? " — live ship index." : " — local fallback index.") + " Web search is a handoff link.";
     return hits;
   }
   window.EveSearch = { search: search, render: render };
 
+  function run(q) {
+    status.textContent = "Searching the ship, Robert…";
+    fetch("https://eve-live-ai.pianomanuel.workers.dev/search?q=" + encodeURIComponent(q))
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error("search");
+        render(q, (r.results || []).map(function (x) { return { title: x.title + (x.gated ? " — gated" : ""), href: x.url, score: x.score }; }), true);
+      })
+      .catch(function () { render(q); });
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var q = input.value.trim(); if (!q) return;
-    render(q);
+    run(q);
   });
   var talk = document.getElementById("eveSearchTalk");
   if (talk) talk.addEventListener("click", function () {
     status.textContent = "Listening for search...";
-    if (!window.ShipMedia || !ShipMedia.listen(function (t) { input.value = t; render(t); }, function () { status.textContent = "Didn't catch that. Type instead."; })) { status.textContent = "Talk search not supported here. Type instead."; input.focus(); }
+    if (!window.ShipMedia || !ShipMedia.listen(function (t) { input.value = t; run(t); }, function () { status.textContent = "Didn't catch that. Type instead."; })) { status.textContent = "Talk search not supported here. Type instead."; input.focus(); }
   });
   var priv = document.getElementById("eveSearchPrivate");
   if (priv) priv.addEventListener("click", function () {

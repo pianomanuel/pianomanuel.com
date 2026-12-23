@@ -18,22 +18,11 @@
     if (text === lastSpeak && now - lastSpeakAt < 800) return true; /* duplicate tap, one call */
     lastSpeak = text; lastSpeakAt = now;
     stopListening();
+    /* Eve live AI voice only — never the system voice (Dec 23 2026). */
     if (window.EveVoice && EveVoice.speak) return EveVoice.speak(text, opts || {});
     pauseMedia();
-    if (!("speechSynthesis" in window)) return false;
-    opts = opts || {};
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.rate = opts.rate || 0.92; u.pitch = opts.pitch || 1.02; u.lang = opts.lang || "en-US";
-    var v = speechSynthesis.getVoices().find(function (x) {
-      return x.lang && x.lang.indexOf(u.lang.split("-")[0]) === 0 &&
-        (u.lang.indexOf("en") !== 0 || /female|samantha|zira|aria|jenny/i.test(x.name));
-    });
-    if (v) u.voice = v;
-    if (opts.onstart) u.onstart = opts.onstart;
-    if (opts.onend) u.onend = opts.onend;
-    if (opts.onerror) u.onerror = opts.onerror;
-    speechSynthesis.speak(u); return true;
+    if (opts && opts.onend) opts.onend();
+    return false;
   }
   /* listen(onText, onError, opts) or listen(lang, onText, onError).
      opts: {lang, interim, onInterim, onEnd}. A new listen replaces the
@@ -45,7 +34,6 @@
     if (!SR) return false;
     stopListening(); /* replace, never stack */
     if (window.EveVoice && EveVoice.stop) EveVoice.stop();
-    else if ("speechSynthesis" in window) speechSynthesis.cancel();
     pauseMedia();
     var gen = ++recGen, r = new SR(); rec = r;
     r.lang = opts.lang || "en-US"; r.interimResults = !!opts.interim; r.continuous = false;
@@ -82,7 +70,6 @@
   function stopAll() {
     stopListening();
     if (window.EveVoice && EveVoice.stop) EveVoice.stop();
-    else if ("speechSynthesis" in window) speechSynthesis.cancel();
     pauseMedia(); release("camera"); release("mic");
   }
   window.addEventListener("pagehide", stopAll);
@@ -95,6 +82,6 @@
     micStream: function () { return stream("mic"); },
     releaseCamera: function () { release("camera"); },
     releaseMic: function () { release("mic"); },
-    state: function () { return { listening: !!rec, camera: !!camS, mic: !!micS, speaking: ("speechSynthesis" in window) && speechSynthesis.speaking }; }
+    state: function () { return { listening: !!rec, camera: !!camS, mic: !!micS, speaking: !!(window.EveVoice && EveVoice.speaking && EveVoice.speaking()) }; }
   };
 })();
