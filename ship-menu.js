@@ -56,5 +56,6 @@ function render(el){
 function init(){document.querySelectorAll("[data-ship-menu]").forEach(render);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register(BASE+"sw.js",{scope:BASE||"/"}).catch(function(){});});}
+var _eo=document.createElement("script");_eo.src=BASE+"eve-online.js?v=20261223";document.head.appendChild(_eo);
 window.ShipMenu={items:ITEMS.map(function(i){return{label:i[0],href:BASE+i[1]};})};
 })();
