@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listen Room — gated — USS-NIMITZ-FURY</title>
+<meta name="description" content="Room 13 private door. 18+ and Captain passcode required. No private content before unlock.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{background:#05080d;color:#fff;font-family:system-ui;margin:0;padding:16px;max-width:860px;margin:auto}
+h1,h2{color:#ffb612}a,button{color:#ffb612;display:flex;align-items:center;width:100%;padding:16px;border:1px solid #ffb612;border-radius:12px;margin:8px 0;text-decoration:none;min-height:56px;background:#101820;font-size:17px;text-align:left;cursor:pointer}
+button[aria-disabled="true"]{opacity:.55}
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;background:#05080d;padding:8px 0}.bar>*{flex:1;justify-content:center;text-align:center}
+.card{border:1px solid #ffb612;border-radius:16px;padding:16px;margin:16px 0;background:#101820}
+</style><script src="gate.js"></script><script src="eve-voice.js"></script><script src="ship-media.js"></script></head><body>
+<nav class="bar" aria-label="Listen Room controls"><a href="first-rooms.html">First Rooms</a><a href="deck1.html">Bridge</a><button id="stop" type="button">Stop</button></nav>
+<h1>Listen Room 🔒</h1>
+<p>Room 13, Floor 13 — Silo 2, beside the Bridge. This page is the door only: no titles, no media, and no private content are on it or prefetched by it.</p>
+<section class="card" aria-label="Private door">
+<h2>Private door — 18+</h2>
+<p id="state" role="status">Locked. Affirm 18+, enter the Captain passcode, and choose whether this device is remembered for 30 days.</p>
+<button id="unlock" type="button">Unlock — 18+ passcode</button>
+<a id="enter" href="index.html#listen" aria-disabled="true">Enter Listen Room</a>
+<button id="eve" type="button">Eve explains the door</button>
+<a href="room13.html">Room 13 — design and redundancy</a>
+<a href="bridge.html">Back to the Bridge — Silo 1</a>
+</section>
+<p>Wrong passcode: door stays closed. Playback and controls are verified only by Robert's iPhone test after unlock. © 2026 Joseph Robert Manuel IV</p>
+<script>
+var state=document.getElementById('state'),enter=document.getElementById('enter');
+function unlocked(){return !!(window.HARD_LOCK&&HARD_LOCK.unlocked&&HARD_LOCK.unlocked());}
+function refresh(){var u=unlocked();enter.setAttribute('aria-disabled',u?'false':'true');state.textContent=u?'Unlocked on this device. Enter when ready, Robert.':'Locked. Affirm 18+, enter the Captain passcode, and choose whether this device is remembered for 30 days.';}
+document.getElementById('unlock').onclick=function(){if(window.HARD_LOCK)HARD_LOCK.require();refresh();};
+enter.onclick=function(e){if(!unlocked()){e.preventDefault();if(window.HARD_LOCK)HARD_LOCK.require();refresh();}};
+document.addEventListener('hardlock-unlocked',refresh);
+function say(t){if(window.ShipMedia&&ShipMedia.speak)ShipMedia.speak(t);else if(window.EveVoice&&EveVoice.speak)EveVoice.speak(t);}
+document.getElementById('eve').onclick=function(){say('Room 13, Robert. Private door only. Eighteen plus and your passcode, then the room opens. Calm, one day at a time.');};
+document.getElementById('stop').onclick=function(){if(window.ShipMedia&&ShipMedia.stopAll)ShipMedia.stopAll();else if(window.EveVoice&&EveVoice.stop)EveVoice.stop();};
+refresh();
+</script></body></html>
