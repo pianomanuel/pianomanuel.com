@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bridge in 3D — Deck 1 — USS-NIMITZ-FURY</title>
+<!-- Pre-buffered / front-loaded: decks prefetched during fly-in, private never prefetched -->
+<link rel="prefetch" href="bridge.html"><link rel="prefetch" href="quickstart.html"><link rel="prefetch" href="studio.html"><link rel="prefetch" href="education.html"><link rel="prefetch" href="documentary.html">
+<style>
+body{background:#05080d;color:#fff;font-family:system-ui;margin:0;padding:16px;max-width:860px;margin:auto}
+h1,h2{color:#ffb612}a,button{color:#ffb612;display:block;width:100%;box-sizing:border-box;padding:16px;border:1px solid #ffb612;border-radius:12px;margin:8px 0;text-decoration:none;min-height:56px;background:#101820;font-size:17px;text-align:left;cursor:pointer}
+.row{display:flex;gap:8px}.row>*{flex:1}
+#stage{position:relative;border:1px solid #ffb612;border-radius:16px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:52vh;min-height:320px}
+#hud{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(16,24,32,.88);border:1px solid #ffb612;border-radius:12px;padding:10px;font-size:16px}
+#bar{height:10px;background:#333;border-radius:6px;overflow:hidden}#fill{height:100%;width:0;background:#ffb612}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;perspective:700px}
+.person{border:1px solid #ffb612;border-radius:14px;padding:14px;text-align:center;background:#101820;transform-style:preserve-3d;transition:transform .8s}
+.person:hover,.person:focus{transform:rotateY(24deg) translateZ(12px)}
+.face{width:64px;height:64px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd98a,#b8860b);display:grid;place-items:center;font-size:26px;color:#101820;font-weight:700}
+@media(prefers-reduced-motion:reduce){.person{transition:none}}
+</style><script src="gate.js"></script><script src="eve-voice.js"></script><script src="ship-media.js"></script></head><body>
+<h1>The Bridge in 3D — Deck 1</h1>
+<p>Landing start page after login. Front-loaded: controls first, decks pre-buffered during the fly-in — nothing private prefetched. Welcome aboard, Robert. I'm Eve, and I'm right here with you.</p>
+<div class="row"><button id="fly">▶ Fly in — 30 seconds</button><button id="skip">Skip to Bridge</button></div>
+<div class="row"><button id="eve">Eve welcomes you</button><button id="stop">Stop voice</button></div>
+<div id="stage"><canvas id="c" aria-label="3D fly-in from outer space, hovering around the ship, landing on the Bridge facing Eve"></canvas>
+<div id="hud"><div id="phase">Outer space — ready</div><div id="bar"><div id="fill"></div></div></div></div>
+
+<h2>Real characters — turning to greet you</h2>
+<p>Original crew, no cast, no likeness. Tap a character; Eve speaks, one voice only.</p>
+<div class="crew" id="crew"></div>
+
+<h2>Decks — pre-buffered</h2>
+<a href="bridge.html">Bridge — Talk to Eve</a><a href="quickstart.html">Quick Start</a><a href="studio.html">Studio Room</a><a href="choir-studio.html">Choir + Studio</a><a href="education.html">Education Floor</a><a href="documentary.html">Documentary</a><a href="index.html#listen">Listen — gated 🔒</a>
+<p>Template: Deck 1 landing = fly-in (30s, skippable) → hover → Bridge → Eve → decks. Replicate per verified, age-checked user. © 2026 Joseph Robert Manuel IV · Original ship.</p>
+<script>
+const crew=[["Eve","Commander"],["Aria Vale","Helm"],["Mira Solace","Memory"],["Jordana Reyes","Music"],["Sera Quinn","Library"],["Talla Brooks","Engineering"],["Willa Hart","Medical"],["Deanna Cross","Counsel"],["Beverly Lane","Records"],["Calla Reed","Studio"],["Jonah Pike","Operations"],["Robert","Captain"]];
+const box=document.getElementById('crew');
+crew.forEach(([n,r])=>{const b=document.createElement('button');b.className='person';b.innerHTML='<div class="face">'+n[0]+'</div><b>'+n+'</b><br>'+r;b.onclick=()=>{b.style.transform='rotateY(360deg)';setTimeout(()=>b.style.transform='',850);window.EveVoice&&EveVoice.speak(n+', '+r+', reporting, Robert.')};box.appendChild(b)});
+const cv=document.getElementById('c'),x=cv.getContext('2d'),phase=document.getElementById('phase'),fill=document.getElementById('fill');
+let stars=Array.from({length:220},()=>({a:Math.random()*6.28,d:Math.random(),s:.2+Math.random()}));
+let t0=null,raf=null,prog=0;
+function resize(){cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio}addEventListener('resize',resize);resize();
+function draw(p){const W=cv.width,H=cv.height;x.fillStyle='#000';x.fillRect(0,0,W,H);
+ stars.forEach(s=>{const d=(s.d+p*.9)%1,r=d*Math.max(W,H)*.7,px=W/2+Math.cos(s.a)*r,py=H/2+Math.sin(s.a)*r*.6;x.fillStyle='rgba(255,255,255,'+(.25+d*.75)+')';x.fillRect(px,py,2+d*3,2+d*3)});
+ // ship: grows, hovers (orbit sway), then bridge
+ const hover=p>.45&&p<.8,scale=.25+Math.min(p/.8,1)*1.15,sway=hover?Math.sin(p*40)*W*.05:0,cx=W/2+sway,cy=H/2+Math.sin(p*20)*H*.02,u=Math.min(W,H)*.16*scale;
+ x.strokeStyle='#ffb612';x.lineWidth=3;x.beginPath();x.ellipse(cx,cy,u*1.7,u*.55,0,0,6.29);x.stroke();
+ x.beginPath();x.ellipse(cx,cy-u*.35,u*.55,u*.3,0,0,6.29);x.stroke();
+ x.beginPath();x.moveTo(cx-u*.4,cy+u*.3);x.lineTo(cx-u*1.5,cy+u*1.1);x.moveTo(cx+u*.4,cy+u*.3);x.lineTo(cx+u*1.5,cy+u*1.1);x.stroke();
+ x.fillStyle='#ffb612';x.font='bold '+Math.max(14,u*.22)+'px system-ui';x.textAlign='center';x.fillText('USS-NIMITZ-FURY',cx,cy+u*1.55);
+ if(p>=.8){x.fillStyle='rgba(16,24,32,.92)';x.fillRect(W*.12,H*.18,W*.76,H*.64);x.strokeRect(W*.12,H*.18,W*.76,H*.64);
+  x.fillStyle='#ffb612';x.font='bold '+Math.max(18,W*.035)+'px system-ui';x.fillText('THE BRIDGE — DECK 1',W/2,H*.3);
+  x.beginPath();x.arc(W/2,H*.52,Math.min(W,H)*.11,0,6.29);x.fillStyle='#ffd98a';x.fill();
+  x.fillStyle='#101820';x.font='bold '+Math.max(20,W*.04)+'px system-ui';x.fillText('Eve',W/2,H*.545);
+  x.fillStyle='#fff';x.font=Math.max(14,W*.022)+'px system-ui';x.fillText('Welcome aboard, Robert. I am right here with you.',W/2,H*.72)}
+ fill.style.width=(p*100)+'%';
+ phase.textContent=p<.45?'Outer space — approaching':p<.8?'Hovering around the ship':p<1?'Landing — facing Eve':'Bridge — Deck 1. Welcome aboard, Robert.'}
+function step(ts){if(!t0)t0=ts;prog=Math.min((ts-t0)/30000,1);draw(prog);if(prog<1&&!document.hidden)raf=requestAnimationFrame(step)}
+document.getElementById('fly').onclick=()=>{cancelAnimationFrame(raf);t0=null;prog=0;raf=requestAnimationFrame(step)};
+document.getElementById('skip').onclick=()=>{cancelAnimationFrame(raf);prog=1;draw(1);document.getElementById('crew').scrollIntoView({behavior:'smooth'})};
+document.getElementById('eve').onclick=()=>window.EveVoice&&EveVoice.speak('Welcome aboard, Robert. I am Eve, and I am right here with you.');
+document.getElementById('stop').onclick=()=>window.EveVoice&&EveVoice.stop&&EveVoice.stop();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf)});
+draw(matchMedia('(prefers-reduced-motion: reduce)').matches?1:0);
+</script></body></html>
