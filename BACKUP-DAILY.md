@@ -2,7 +2,7 @@
 
 - One click: `backup.html` downloads today's backup manifest JSON.
 - Automatic: nightly 2:00 AM ET — D1 main export (uss-public clean +
-  uss-private gated) to private encrypted destination only, Jira USS +
+  private gated database gated) to private encrypted destination only, Jira USS +
   Confluence index metadata snapshot, GitHub ref/SHA check, checksums.
 - Retention: 7 nightly, 4 weekly. Restore verified quarterly on a copy.
 - Failure: one line in the hourly report, no retry loop (curb usage).
