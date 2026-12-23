@@ -8,8 +8,7 @@
 <video id="view" autoplay playsinline muted></video>
 <p id="heard"></p></div>
 <p><a href="bridge.html">Bridge</a> · <a href="index.html#listen">Listen — gated 🔒</a></p>
-</main><script src="eve-voice.js"></script><script src="ship-media.js"></script><script src="gate.js"></script>
-<script>
+</main><script src="eve-voice.js"></script><script src="ship-media.js"></script><script>
 var st=document.getElementById('state');
 function show(){st.textContent='State: '+JSON.stringify(ShipMedia.state())}
 document.getElementById('speak').onclick=function(){ShipMedia.speak("Welcome aboard, Robert. I'm Eve, and I'm right here with you.");show()};
