@@ -49,4 +49,20 @@ var $=function(id){return document.getElementById(id)};
 $("read").onclick=function(){var t="Welcome aboard, Robert. This is the foundation. Clarity, deference, depth — your memories front and center, the ship quiet around them. One source of truth, one voice, one gate. Code first, design on top, deck by deck, tested on your iPhone. A ship is only as good as her crew and her Captain. We build on rock, not sand. One memory, one relationship, one day at a time.";
 if(window.EveVoice){EveVoice.speak(t);}else{try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=0.92;speechSynthesis.speak(u);}catch(e){}}};
 $("stop").onclick=function(){try{speechSynthesis.cancel();}catch(e){}if(window.ShipMedia&&ShipMedia.stopAll)ShipMedia.stopAll();if(window.EveVoice&&EveVoice.stop)EveVoice.stop();};
-</script></body></html>
+</script><footer class="social-footer" aria-label="Robert Manuel on social media">
+  <p>Robert Manuel — Piano Manuel</p>
+  <p>
+    <a href="https://www.instagram.com/pianomanuel/" rel="me noopener">Instagram @pianomanuel</a> ·
+    <a href="https://www.threads.net/@pianomanuel" rel="me noopener">Threads @pianomanuel</a> ·
+    <a href="https://www.facebook.com/pianomanuel" rel="me noopener">Facebook pianomanuel</a> ·
+    <a href="https://www.tiktok.com/@pianomanuel88" rel="me noopener">TikTok @pianomanuel88</a> ·
+    <a href="https://soundcloud.com/pianomanuel" rel="me noopener">SoundCloud pianomanuel</a> ·
+    <a href="https://www.linkedin.com/in/pianomanuel" rel="me noopener">LinkedIn pianomanuel</a>
+  </p>
+  <p>© 2026 Joseph Robert Manuel IV</p>
+</footer>
+<style>
+.social-footer{border-top:1px solid #d4af3755;margin-top:32px;padding:18px 4px;color:#c6bda3;font-size:16px;line-height:1.6}
+.social-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+</style>
+</body></html>

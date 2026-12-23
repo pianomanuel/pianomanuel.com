@@ -85,6 +85,48 @@
       "branch": "site/lookback",
       "url": "sites/lookback/",
       "status": "live"
+    },
+    {
+      "slug": "owners-manual",
+      "name": "Owners Manual \u2014 USS-NIMITZ-FURY",
+      "branch": "site/owners-manual",
+      "url": "sites/owners-manual/",
+      "status": "live"
+    },
+    {
+      "slug": "music-room",
+      "name": "Music Room \u2014 Sheet Music Catalog",
+      "branch": "site/music-room",
+      "url": "sites/music-room/",
+      "status": "live"
+    },
+    {
+      "slug": "brain",
+      "name": "Brain \u2014 D1 Memory Graph",
+      "branch": "site/brain",
+      "url": "sites/brain/",
+      "status": "live"
+    },
+    {
+      "slug": "wiki",
+      "name": "Ship Wiki",
+      "branch": "site/wiki",
+      "url": "sites/wiki/",
+      "status": "live"
+    },
+    {
+      "slug": "legal",
+      "name": "Acknowledgement and Legal",
+      "branch": "site/legal",
+      "url": "sites/legal/",
+      "status": "live"
+    },
+    {
+      "slug": "login",
+      "name": "Board the Ship \u2014 Standard Login",
+      "branch": "site/login",
+      "url": "sites/login/",
+      "status": "live"
     }
   ],
   "rule": "Every new site created from within the ship publishes as a subfolder sites/<slug>/ (branch site/<slug>, build sites/<slug>/, verify, squash-merge), hybrid online+offline (public cache only, gated never cached), D1-first command path (Requirements = Commands = D1 hub; online only on D1 miss). Top-level originals of older decks stay working."

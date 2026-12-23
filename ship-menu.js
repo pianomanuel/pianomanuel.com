@@ -15,6 +15,12 @@ var ITEMS=[
  ["Crew org chart","sites/crew-org/",""],
  ["Sites — subfolder registry","sites/",""],
  ["Ship Hub — D1 first, hybrid offline","sites/hub/",""],
+ ["Ship Wiki","sites/wiki/",""],
+ ["Owner's Manual","sites/owners-manual/",""],
+ ["Music Room","sites/music-room/",""],
+ ["Brain — D1 memory graph","sites/brain/",""],
+ ["Acknowledgement and Legal","sites/legal/",""],
+ ["Board / Sign in — standard login","sites/login/",""],
  ["Listen — gated door, 18+ passcode","listen-room.html","gated"]
 ];
 var BASE=(function(){var s=document.currentScript&&document.currentScript.src||"";var i=s.indexOf("ship-menu.js");return i>=0?s.slice(0,i):"";})();
