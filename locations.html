@@ -8,9 +8,9 @@
 <a class="card" href="listen-room.html">Listen Room (gated)<span>listen-room.html</span></a>
 <a class="card" href="room13.html">Room 13 (gated)<span>room13.html</span></a>
 <a class="card" href="build-status.html">Build Status<span>build-status.html</span></a>
-<a class="card" href="crew.html">Crew Book & Video<span>crew.html</span></a>
+<a class="card" href="crew-operations.html">Crew Book & Video<span>crew-operations.html</span></a>
 <a class="card" href="locations.html">Locations & Smart Links<span>locations.html</span></a>
-<a class="card" href="studio.html">Studio<span>studio.html</span></a>
+<a class="card" href="crew.html">Crew Rooms<span>crew.html</span></a><a class="card" href="studio.html">Studio<span>studio.html</span></a>
 <a class="card" href="translator.html">Translator<span>translator.html</span></a>
 <a class="card" href="welcome.html">Welcome<span>welcome.html</span></a>
 <a class="card" href="login.html">Login doors<span>login.html</span></a>
@@ -24,5 +24,5 @@
 <a class="card" href="https://dash.cloudflare.com/">Cloudflare dashboard<span>https://dash.cloudflare.com/</span></a></div>
 <h2>Smart links</h2><p>Use <code>locations.html?go=eve</code>, <code>?go=bridge</code>, <code>?go=book</code>, <code>?go=listen</code> (gated door), <code>?go=jira</code>, <code>?go=github</code>.</p>
 <p><a class="card" href="deck1.html">Back to Eve on Deck 1</a></p></main>
-<script>var SMART={"deck": "deck1.html", "bridge": "bridge.html", "first": "first-rooms.html", "all": "nav.html", "listen": "listen-room.html", "room": "room13.html", "build": "build-status.html", "crew": "crew.html", "locations": "locations.html", "studio": "studio.html", "translator": "translator.html", "welcome": "welcome.html", "login": "login.html", "home": "index.html", "eve": "deck1.html", "start": "deck1.html", "decks": "nav.html", "book": "crew.html", "video": "crew.html#video", "ios": "crew.html#ios", "jira": "https://pianomanuel.atlassian.net/browse/USS-3685", "github": "https://github.com/pianomanuel/pianomanuel.com"};var go=new URLSearchParams(location.search).get('go');if(go&&SMART[go.toLowerCase()])location.replace(SMART[go.toLowerCase()]);
+<script>var SMART={"deck": "deck1.html", "bridge": "bridge.html", "first": "first-rooms.html", "all": "nav.html", "listen": "listen-room.html", "room": "room13.html", "build": "build-status.html", "crew": "crew-operations.html", "locations": "locations.html", "studio": "studio.html", "translator": "translator.html", "welcome": "welcome.html", "login": "login.html", "home": "index.html", "eve": "deck1.html", "start": "deck1.html", "decks": "nav.html", "book": "crew-operations.html", "video": "crew-operations.html#video", "ios": "crew-operations.html#ios", "jira": "https://pianomanuel.atlassian.net/browse/USS-3685", "github": "https://github.com/pianomanuel/pianomanuel.com"};var go=new URLSearchParams(location.search).get('go');if(go&&SMART[go.toLowerCase()])location.replace(SMART[go.toLowerCase()]);
 document.getElementById('q').addEventListener('input',function(e){var q=e.target.value.toLowerCase();document.querySelectorAll('.card').forEach(function(c){c.style.display=c.textContent.toLowerCase().includes(q)?'':'none'})});</script></body></html>
