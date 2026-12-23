@@ -50,6 +50,34 @@
       "url": "sites/locations/",
       "status": "live",
       "mirror_of": "locations.html"
+    },
+    {
+      "slug": "card-factory",
+      "name": "Card Factory \u2014 Instant Personalized Site",
+      "branch": "site/card-factory",
+      "url": "sites/card-factory/",
+      "status": "live"
+    },
+    {
+      "slug": "card",
+      "name": "Personalized Card from the Bridge",
+      "branch": "site/card",
+      "url": "sites/card/",
+      "status": "live"
+    },
+    {
+      "slug": "crew-org",
+      "name": "Crew Org Chart",
+      "branch": "site/crew-org",
+      "url": "sites/crew-org/",
+      "status": "live"
+    },
+    {
+      "slug": "lookback",
+      "name": "Lookback \u2014 Request to Ticket to Link",
+      "branch": "site/lookback",
+      "url": "sites/lookback/",
+      "status": "live"
     }
   ],
   "rule": "Every new site created from within the ship publishes as a subfolder sites/<slug>/ (branch site/<slug>, build sites/<slug>/, verify, squash-merge). Top-level originals of older decks stay working."

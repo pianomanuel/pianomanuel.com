@@ -11,6 +11,8 @@ var ITEMS=[
  ["Crew book and video","crew-operations.html",""],
  ["Merry Christmas — Bridge greeting and recording","christmas.html",""],
  ["Email and personalized groups","groups.html",""],
+ ["Card Factory — instant personalized site","sites/card-factory/",""],
+ ["Crew org chart","sites/crew-org/",""],
  ["Sites — subfolder registry","sites/",""],
  ["Listen — gated door, 18+ passcode","listen-room.html","gated"]
 ];
