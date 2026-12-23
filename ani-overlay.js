@@ -1,4 +1,4 @@
-/* Ani Live — free character. Grok is Ani: Grok route via ship-mcp-public + Commander Eve pigeon until Robert adds Grok connector.
+/* Ani Live — free character. Grok is Ani: Free ship Ani, Grok station: ship MCP + Atlassian MCP work in Grok (Dec 23, 2026), Commander Eve pigeon backup. Animates paid skipped, not real Ani.
    Chat brain free: ship-hub D1-first, then online Workers AI. Ani voice via eve-live-ai /speak if available, else captions. Never system voice. */
 (function(){
  if(window.__aniOverlay)return; window.__aniOverlay=true;
@@ -14,7 +14,7 @@
  '@media(prefers-reduced-motion:reduce){.ani-ov img{animation:none}}';
  document.head.appendChild(css);
  var d=document.createElement('section');d.className='ani-ov';d.setAttribute('aria-label','Ani live companion');
- d.innerHTML='<img alt="Ani, Comms officer, black and gold comms uniform" src="'+base+'images/crew-uhura.jpg"><div class="st" id="aniSt">Ani — idle. Comms open, Robert.</div><div class="tx" id="aniTx"></div><input id="aniIn" placeholder="Ask Ani (D1 first, Grok station)" aria-label="Ask Ani"><button id="aniAsk">Ask Ani</button><button id="aniMic">Tap: Ani always listening</button><button id="aniStop" hidden>Stop listening</button><button id="aniHide">Hide</button>';
+ d.innerHTML='<img alt="Ani, Comms officer, black and gold comms uniform" src="'+base+'images/crew-uhura.jpg"><div class="st" id="aniSt">Ani (ship Ani, free) — idle. Grok station open, Robert.</div><div class="tx" id="aniTx"></div><input id="aniIn" placeholder="Ask Ani (D1 first, Grok station)" aria-label="Ask Ani"><button id="aniAsk">Ask Ani</button><button id="aniMic">Tap: Ani always listening</button><button id="aniStop" hidden>Stop listening</button><button id="aniHide">Hide</button>';
  document.body.appendChild(d);
  var st=d.querySelector('#aniSt'),tx=d.querySelector('#aniTx'),rec=null,listening=false;
  function setState(s,msg){d.className='ani-ov '+s;st.textContent='Ani — '+s+(msg?'. '+msg:'');}
@@ -25,7 +25,7 @@
  function ask(q){if(!q)return;setState('thinking','D1 first, Grok station');
   fetch('https://ship-hub.pianomanuel.workers.dev/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command:q})})
   .then(function(r){return r.json()}).then(function(j){
-    var a=j.answer||j.reply||j.text||'Comms received, Robert. Grok link opens when you add the ship connector in Grok.';
+    var a=j.answer||j.reply||j.text||'Comms received, Robert. For Grok Ani, paste a prompt from Ani Live Grok station.';
     speak(a);})
   .catch(function(){speak('Offline queue, Robert. I will relay when comms return.');});}
  d.querySelector('#aniAsk').onclick=function(){ask(d.querySelector('#aniIn').value.trim());};
