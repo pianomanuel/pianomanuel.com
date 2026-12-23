@@ -20,6 +20,12 @@ var ITEMS=[
  ["Demo — Prod, Dev, Subfolder","sites/demo/",""],
  ["Connectors — Ship Actions","sites/connectors/",""],
  ["Merry Christmas Video — 5 Minutes","sites/christmas-video-5min/",""],
+ ["Ship Wiki","sites/wiki/",""],
+ ["Owner's Manual","sites/owners-manual/",""],
+ ["Music Room","sites/music-room/",""],
+ ["Brain — D1 memory graph","sites/brain/",""],
+ ["Acknowledgement and Legal","sites/legal/",""],
+ ["Board / Sign in — standard login","sites/login/",""],
  ["Listen — gated door, 18+ passcode","listen-room.html","gated"]
 ];
 var BASE=(function(){var s=document.currentScript&&document.currentScript.src||"";var i=s.indexOf("ship-menu.js");return i>=0?s.slice(0,i):"";})();
