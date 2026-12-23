@@ -20,13 +20,11 @@
       var eveTypeRow = document.getElementById("eveTypeRow");
       var eveTypeInput = document.getElementById("eveTypeInput");
 
-      var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
       var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
       var eveInCall = false;
       var eveCallGen = 0; /* Bugbot PR6 #5: stale turns after hangup */
       var eveListening = false;
       var eveSpeaking = false;
-      var eveRec = null;
       var eveVoice = null;
       var eveNoSpeechTries = 0;
       var eveInterimEl = null;
@@ -178,68 +176,39 @@
           if (after) after();
           return;
         }
-        synth.cancel();
-        try { document.querySelectorAll("audio,video").forEach(function(m){ if(!m.paused) m.pause(); }); } catch(e) {}
-        var u = new SpeechSynthesisUtterance(text);
-        if (window.EveVoice) { window.EveVoice.apply(u); }
-        else {
-          if (eveVoice) u.voice = eveVoice;
-          u.lang = (eveVoice && eveVoice.lang) || "en-US";
-          u.rate = 0.94; /* Eve's pace: unhurried, with room in the pauses */
-          u.pitch = 1.02;
-        }
         eveSpeaking = true;
         eveStopBtn.hidden = false;
         eveSetState("speaking", "Eve is speaking");
-        eveCallLabel.textContent = "Eve is speaking…";
-        u.onend = u.onerror = function () {
-          if (gen !== undefined && gen !== eveCallGen) return; /* call ended: no act/navigate */
+        var finished = false;
+        var done = function () {
+          if (finished) return; finished = true;
           eveSpeaking = false;
           eveStopBtn.hidden = true;
           if (after) after();
         };
-        synth.speak(u);
+        /* One driver: ShipMedia stops listening, EveVoice speaks alone. */
+        var spoke = window.ShipMedia && ShipMedia.speak(text, { onend: done, onerror: done });
+        if (!spoke) done();
       }
 
       /* ----- Listening ----- */
       function eveListen() {
         if (!eveInCall) return;
-        if (!SpeechRec) {
-          eveSetState("idle", "In call · type to talk");
+        if (!window.ShipMedia || !ShipMedia.listen) {
+          eveSetState("idle", "In call \u00b7 type to talk");
           eveCallLabel.textContent = "Type below — Eve answers aloud";
           if (eveTypeRow.hidden) { eveTypeRow.hidden = false; eveTypeToggle.setAttribute("aria-expanded", "true"); }
           eveTypeInput.focus();
           return;
         }
         if (eveListening || eveSpeaking) return;
-        try {
-          eveRec = new SpeechRec();
-        } catch (e) {
-          eveAddNote("Voice listening isn't available in this browser — type below instead, and Eve will still answer aloud.");
-          eveSetState("idle", "In call · type to talk");
-          return;
-        }
-        eveRec.lang = "en-US";
-        eveRec.interimResults = true;
-        eveRec.continuous = false;
-        eveRec.onresult = function (ev) {
-          var interim = "", finalText = "";
-          for (var i = ev.resultIndex; i < ev.results.length; i++) {
-            if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
-            else interim += ev.results[i][0].transcript;
-          }
-          if (interim) {
-            if (!eveInterimEl) {
-              eveInterimEl = eveAddMsg("You · Captain", "", "from-you interim");
-            }
-            eveInterimEl.querySelector("p").textContent = interim;
-          }
-          if (finalText.trim()) {
-            eveNoSpeechTries = 0;
-            eveHeard(finalText.trim());
-          }
-        };
-        eveRec.onerror = function (ev) {
+        eveListening = true;
+        eveSetState("listening", "Listening");
+        eveCallLabel.textContent = "Listening… speak now, Captain";
+        var ok = ShipMedia.listen(function (finalText) {
+          eveNoSpeechTries = 0;
+          eveHeard(finalText.trim());
+        }, function (ev) {
           eveListening = false;
           if (!eveInCall) return;
           if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
@@ -256,23 +225,24 @@
               eveNoSpeechTries++;
               if (eveNoSpeechTries <= 3) { setTimeout(eveListen, 350); }
               else {
-                eveSetState("idle", "In call · tap to talk");
+                eveSetState("idle", "In call \u00b7 tap to talk");
                 eveCallLabel.textContent = "I'm here — tap the phone to talk again";
               }
             }
           }
-        };
-        eveRec.onend = function () { eveListening = false; };
-        eveListening = true;
-        eveSetState("listening", "Listening");
-        eveCallLabel.textContent = "Listening… speak now, Captain";
-        try { eveRec.start(); } catch (e) { eveListening = false; }
+        }, { interim: true,
+             onInterim: function (interim) {
+               if (!eveInterimEl) eveInterimEl = eveAddMsg("You \u00b7 Captain", "", "from-you interim");
+               eveInterimEl.querySelector("p").textContent = interim;
+             },
+             onEnd: function () { eveListening = false; } });
+        if (!ok) { eveListening = false; eveSetState("idle", "In call \u00b7 type to talk"); }
       }
 
       /* ----- One conversational turn ----- */
       function eveHeard(text) {
         eveClearInterim();
-        if (eveRec) { try { eveRec.abort(); } catch (e) {} eveListening = false; }
+        if (window.ShipMedia) ShipMedia.stopListening(); eveListening = false;
         eveAddMsg("You · Captain", text, "from-you");
         eveSetState("thinking", "Eve is thinking");
         eveCallLabel.textContent = "Eve is thinking…";
@@ -304,7 +274,7 @@
         eveCallGen++;
         eveInCall = false;
         eveListening = false;
-        if (eveRec) { try { eveRec.abort(); } catch (e) {} }
+        if (window.ShipMedia) ShipMedia.stopListening();
         if (synth) synth.cancel();
         eveSpeaking = false;
         eveStopBtn.hidden = true;

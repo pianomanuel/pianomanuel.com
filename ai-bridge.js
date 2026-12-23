@@ -62,8 +62,8 @@
   }
   function speak(text) {
     if (!("speechSynthesis" in root)) return;
-    try { if (root.EveVoice && root.EveVoice.speak) root.EveVoice.speak(text);
-      else { root.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.pitch = 1.02; u.rate = 0.94; root.speechSynthesis.speak(u); } } catch (e) {}
+    try { if (root.ShipMedia && root.ShipMedia.speak) root.ShipMedia.speak(text);
+      else if (root.EveVoice && root.EveVoice.speak) root.EveVoice.speak(text); } catch (e) {}
   }
   function init() {
     var mount = document.querySelector("[data-ai-bridge]");
@@ -128,14 +128,11 @@
       if (voiceOn) speak("Voice on, Captain. I have the conn beside you.");
     });
     mount.querySelector("#abMic").addEventListener("click", function () {
-      var SR = root.SpeechRecognition || root.webkitSpeechRecognition;
-      if (!SR) { show("This browser does not offer listening, Captain. Type to me, or open Talk to Eve.", "chat.html", "Talk to Eve"); return; }
-      var rec = new SR(); rec.lang = "en-US"; rec.interimResults = false;
+      if (!window.ShipMedia || !ShipMedia.listen) { show("This browser does not offer listening, Captain. Type to me, or open Talk to Eve.", "chat.html", "Talk to Eve"); return; }
       show("Listening, Captain…");
-      rec.onresult = function (ev) { var said = ev.results[0][0].transcript;
-        input.value = said; ask(said); };
-      rec.onerror = function () { show("I did not catch that, Captain. Type it and I will answer."); };
-      try { rec.start(); } catch (e) { show("Listening did not start, Captain. Type to me instead."); }
+      var ok = ShipMedia.listen(function (said) { input.value = said; ask(said); },
+        function () { show("I did not catch that, Captain. Type it and I will answer."); });
+      if (!ok) show("Listening did not start, Captain. Type to me instead.");
     });
     var status = mount.querySelector("#abStatus");
     [["Bridge","bridge.html"],["Eve chat","chat.html"],["Hundred pages","pages100/pages/index.html"]]

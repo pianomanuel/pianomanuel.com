@@ -1,4 +1,6 @@
-/* ShipMedia — one elegant manager for her voice, ears, and eyes.
+/* ShipMedia — THE driver. One elegant manager for her voice, ears, eyes.
+   No page makes its own mic/camera/speech call: all route through here,
+   so calls never stack, compete, or confuse the driver (Dec 22 2026).
    The ship is a lady: one call at a time, never competing with herself.
    - speak(): stops listening first, Eve voice only, pauses media.
    - listen(): singleton SpeechRecognition; a new request replaces the old.
@@ -8,20 +10,37 @@
 (function () {
   "use strict";
   var rec = null, recGen = 0, camP = null, camS = null, micP = null, micS = null;
+  var lastSpeak = "", lastSpeakAt = 0;
   function pauseMedia() { document.querySelectorAll("audio,video").forEach(function (m) { try { m.pause(); } catch (e) {} }); }
   function stopListening() { recGen++; if (rec) { try { rec.abort(); } catch (e) {} rec = null; } }
   function speak(text, opts) {
+    var now = Date.now();
+    if (text === lastSpeak && now - lastSpeakAt < 800) return true; /* duplicate tap, one call */
+    lastSpeak = text; lastSpeakAt = now;
     stopListening();
     if (window.EveVoice && EveVoice.speak) return EveVoice.speak(text, opts || {});
     pauseMedia();
     if (!("speechSynthesis" in window)) return false;
+    opts = opts || {};
     speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text); u.rate = 0.92; u.pitch = 1.02;
-    var v = speechSynthesis.getVoices().find(function (x) { return /female|samantha|zira|aria|jenny/i.test(x.name); });
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = opts.rate || 0.92; u.pitch = opts.pitch || 1.02; u.lang = opts.lang || "en-US";
+    var v = speechSynthesis.getVoices().find(function (x) {
+      return x.lang && x.lang.indexOf(u.lang.split("-")[0]) === 0 &&
+        (u.lang.indexOf("en") !== 0 || /female|samantha|zira|aria|jenny/i.test(x.name));
+    });
     if (v) u.voice = v;
+    if (opts.onstart) u.onstart = opts.onstart;
+    if (opts.onend) u.onend = opts.onend;
+    if (opts.onerror) u.onerror = opts.onerror;
     speechSynthesis.speak(u); return true;
   }
-  function listen(onText, onError) {
+  /* listen(onText, onError, opts) or listen(lang, onText, onError).
+     opts: {lang, interim, onInterim, onEnd}. A new listen replaces the
+     old one — never two recognizers, never listening while speaking. */
+  function listen(onText, onError, opts) {
+    if (typeof onText === "string") { opts = { lang: onText }; onText = onError; onError = null; }
+    opts = opts || {};
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) return false;
     stopListening(); /* replace, never stack */
@@ -29,10 +48,19 @@
     else if ("speechSynthesis" in window) speechSynthesis.cancel();
     pauseMedia();
     var gen = ++recGen, r = new SR(); rec = r;
-    r.lang = "en-US"; r.interimResults = false;
-    r.onresult = function (ev) { if (gen === recGen && onText) onText(ev.results[0][0].transcript); };
+    r.lang = opts.lang || "en-US"; r.interimResults = !!opts.interim; r.continuous = false;
+    r.onresult = function (ev) {
+      if (gen !== recGen) return;
+      var interim = "", finalText = "";
+      for (var i = ev.resultIndex || 0; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
+        else interim += ev.results[i][0].transcript;
+      }
+      if (interim && opts.onInterim) opts.onInterim(interim);
+      if (finalText && onText) onText(finalText);
+    };
     r.onerror = function (e) { if (gen === recGen && onError) onError(e); };
-    r.onend = function () { if (rec === r) rec = null; };
+    r.onend = function () { if (rec === r) rec = null; if (gen === recGen && opts.onEnd) opts.onEnd(); };
     try { r.start(); } catch (e) { rec = null; return false; }
     return true;
   }
@@ -58,6 +86,9 @@
     pauseMedia(); release("camera"); release("mic");
   }
   window.addEventListener("pagehide", stopAll);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { stopListening(); if (window.EveVoice && EveVoice.stop) EveVoice.stop(); }
+  });
   window.ShipMedia = {
     speak: speak, listen: listen, stopListening: stopListening, stopAll: stopAll,
     camera: function () { return stream("camera"); },

@@ -83,16 +83,9 @@
       }
       var onstart = function () { setState("speaking", "Eve is speaking…"); };
       var onend = function () { setState("idle", "Eve is present. Tap Talk and she answers aloud."); };
+      if (window.ShipMedia && window.ShipMedia.speak) { window.ShipMedia.speak(text, { rate: 0.92, onstart: onstart, onend: onend, onerror: onend }); return; }
       if (window.EveVoice && window.EveVoice.speak) { window.EveVoice.speak(text, { rate: 0.92, onstart: onstart, onend: onend, onerror: onend }); return; }
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.rate = 0.92; u.pitch = 1.02;
-      var voices = window.speechSynthesis.getVoices();
-      for (var j = 0; j < voices.length; j++) {
-        if (/female|samantha|zira|aria|jenny/i.test(voices[j].name)) { u.voice = voices[j]; break; }
-      }
-      u.onstart = onstart; u.onend = u.onerror = onend;
-      window.speechSynthesis.speak(u);
+      onend();
     }
     talk.addEventListener("click", function () {
       speak(mode === "landed"
@@ -100,22 +93,17 @@
         : "I'm listening, Robert. One memory, one relationship, one day at a time — what's next?");
     });
     listen.addEventListener("click", function () {
-      var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!Rec) {
+      if (!window.ShipMedia || !ShipMedia.listen) {
         speak("This browser does not offer listening, Robert. Open chat and type to me — I will answer there.");
         return;
       }
-      var rec = new Rec();
-      rec.lang = "en-US"; rec.interimResults = false;
       setState("listening", "Eve is listening… speak now.");
-      rec.onresult = function (ev) {
-        var heard = ev.results[0][0].transcript;
+      var ok = ShipMedia.listen(function (heard) {
         setState("thinking", "Eve heard you.");
         speak("I heard: " + heard + ". Logged on the Bridge, Robert.");
-      };
-      rec.onerror = function () { setState("idle", "Eve could not hear that — tap Listen and try again."); };
-      rec.onend = function () { if (card.dataset.state === "listening") setState("idle"); };
-      try { rec.start(); } catch (e) { setState("idle", "Listening could not start here — open chat instead."); }
+      }, function () { setState("idle", "Eve could not hear that — tap Listen and try again."); },
+      { onEnd: function () { if (card.dataset.state === "listening") setState("idle"); } });
+      if (!ok) setState("idle", "Listening could not start here — open chat instead.");
     });
     return { card: card, line: line, setState: setState };
   }
