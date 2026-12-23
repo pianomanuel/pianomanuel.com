@@ -5,32 +5,123 @@
 <style>
 *{box-sizing:border-box}body{background:#05080d;color:#fff;font-family:system-ui;margin:0;padding:16px;max-width:860px;margin:auto}
 h1,h2{color:#ffb612}a,button{color:#ffb612;display:flex;align-items:center;width:100%;padding:16px;border:1px solid #ffb612;border-radius:12px;margin:8px 0;text-decoration:none;min-height:56px;background:#101820;font-size:17px;text-align:left;cursor:pointer}
-button[aria-disabled="true"]{opacity:.55}
+button[aria-disabled="true"],a[aria-disabled="true"]{opacity:.55}
 .bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;background:#05080d;padding:8px 0}.bar>*{flex:1;justify-content:center;text-align:center}
 .card{border:1px solid #ffb612;border-radius:16px;padding:16px;margin:16px 0;background:#101820}
-</style><script src="gate.js"></script><script src="eve-voice.js"></script><script src="ship-media.js"></script></head><body>
+textarea,input[type=text]{width:100%;padding:14px;border:1px solid #ffb612;border-radius:12px;background:#05080d;color:#fff;font-size:17px;margin:8px 0}
+.row{display:flex;gap:8px}.row>*{flex:1;justify-content:center;text-align:center}
+.log div{padding:10px;border:1px solid #ffb612;border-radius:10px;margin:6px 0;background:#05080d}
+[hidden]{display:none!important}
+</style><script src="gate.js"></script><script src="eve-voice.js"></script><script src="ship-media.js"></script><script src="eve-live.js"></script><script src="eve-narrate.js"></script></head><body>
 <nav class="bar" aria-label="Listen Room controls"><a href="first-rooms.html">First Rooms</a><a href="deck1.html">Bridge</a><button id="stop" type="button">Stop</button></nav>
 <h1>Listen Room 🔒</h1>
-<p>Room 13, Floor 13 — Silo 2, beside the Bridge. This page is the door only: no titles, no media, and no private content are on it or prefetched by it.</p>
+<p>Room 13, Floor 13 — Silo 2, beside the Bridge. Door first: no titles, no media, and no private content on this page or prefetched by it. The room below opens only after unlock.</p>
 <section class="card" aria-label="Private door">
 <h2>Private door — 18+</h2>
 <p id="state" role="status">Locked. Affirm 18+, enter the Captain passcode, and choose whether this device is remembered for 30 days.</p>
 <button id="unlock" type="button">Unlock — 18+ passcode</button>
-<a id="enter" href="index.html#listen" aria-disabled="true">Enter Listen Room</a>
 <button id="eve" type="button">Eve explains the door</button>
 <a href="room13.html">Room 13 — design and redundancy</a>
 <a href="bridge.html">Back to the Bridge — Silo 1</a>
 </section>
+
+<div id="room" hidden>
+<section class="card" aria-label="Your collection">
+<h2>Your collection</h2>
+<p id="dbState" role="status">Private catalog lives in the ship database (D1 uss-private): 420 private files catalogued, metadata only, content never on public pages. Playback stays behind this door.</p>
+<a id="enter" href="index.html#listen">Enter Listen collection</a>
+<button id="lock" type="button">Lock the door again</button>
+</section>
+
+<section class="card" aria-label="Eve narrates">
+<h2>Eve narrates — your words</h2>
+<p>Paste or type anything and Eve reads it back slowly, paragraph by paragraph, her voice only. Text stays on this device — never sent, never stored.</p>
+<textarea id="narrateText" rows="6" placeholder="Your words here, Robert…"></textarea>
+<div class="row"><button id="narrateGo" type="button">Eve, read it</button><button id="narratePause" type="button">Pause</button><button id="narrateResume" type="button">Resume</button></div>
+<p id="narrateState" role="status"></p>
+</section>
+
+<section class="card" aria-label="Talk with Eve">
+<h2>Talk with Eve</h2>
+<p>Eve is live onboard this device — mission, music, memory, crew, decks, calm. No server model is connected yet and she will not pretend otherwise.</p>
+<div class="log" id="roomLog" aria-live="polite"></div>
+<input type="text" id="roomInput" placeholder="Talk or type, Robert…" autocomplete="off">
+<div class="row"><button id="roomSend" type="button">Send</button><button id="roomTalk" type="button">Talk</button></div>
+<p id="roomState" role="status"></p>
+</section>
+
+<section class="card" aria-label="Fun deck">
+<h2>Fun deck</h2>
+<button data-fun="memory" type="button">Memory prompt</button>
+<button data-fun="gratitude" type="button">One good thing</button>
+<button data-fun="breathe" type="button">Breathe with Eve</button>
+<button data-fun="piano" type="button">Piano prompt</button>
+<button data-fun="joke" type="button">Ship joke</button>
+<button data-fun="calm" type="button">Calm check — tap, then a number 1–10 in Talk</button>
+<p id="funState" role="status"></p>
+</section>
+</div>
 <p>Wrong passcode: door stays closed. Playback and controls are verified only by Robert's iPhone test after unlock. © 2026 Joseph Robert Manuel IV</p>
 <script>
-var state=document.getElementById('state'),enter=document.getElementById('enter');
+var state=document.getElementById('state'),room=document.getElementById('room');
 function unlocked(){return !!(window.HARD_LOCK&&HARD_LOCK.unlocked&&HARD_LOCK.unlocked());}
-function refresh(){var u=unlocked();enter.setAttribute('aria-disabled',u?'false':'true');state.textContent=u?'Unlocked on this device. Enter when ready, Robert.':'Locked. Affirm 18+, enter the Captain passcode, and choose whether this device is remembered for 30 days.';}
+function refresh(){var u=unlocked();room.hidden=!u;state.textContent=u?'Unlocked on this device. The room is open, Robert.':'Locked. Affirm 18+, enter the Captain passcode, and choose whether this device is remembered for 30 days.';}
 document.getElementById('unlock').onclick=function(){if(window.HARD_LOCK)HARD_LOCK.require();refresh();};
-enter.onclick=function(e){if(!unlocked()){e.preventDefault();if(window.HARD_LOCK)HARD_LOCK.require();refresh();}};
 document.addEventListener('hardlock-unlocked',refresh);
 function say(t){if(window.ShipMedia&&ShipMedia.speak)ShipMedia.speak(t);else if(window.EveVoice&&EveVoice.speak)EveVoice.speak(t);}
 document.getElementById('eve').onclick=function(){say('Room 13, Robert. Private door only. Eighteen plus and your passcode, then the room opens. Calm, one day at a time.');};
-document.getElementById('stop').onclick=function(){if(window.ShipMedia&&ShipMedia.stopAll)ShipMedia.stopAll();else if(window.EveVoice&&EveVoice.stop)EveVoice.stop();};
+document.getElementById('stop').onclick=function(){if(window.EveNarrate)EveNarrate.stop();else if(window.ShipMedia&&ShipMedia.stopAll)ShipMedia.stopAll();};
+document.getElementById('lock').onclick=function(){if(window.EveNarrate)EveNarrate.stop();if(window.HARD_LOCK&&HARD_LOCK.lock)HARD_LOCK.lock();refresh();say('Door locked, Robert.');};
+/* Narrate */
+var nState=document.getElementById('narrateState');
+document.getElementById('narrateGo').onclick=function(){
+  if(!unlocked()){if(window.HARD_LOCK)HARD_LOCK.require();return;}
+  var t=document.getElementById('narrateText').value.trim();
+  if(!t){nState.textContent='Paste your words first, Robert.';return;}
+  EveNarrate.narrate(t,function(s,at,of){
+    nState.textContent=s==='reading'?('Eve reading — part '+(at+1)+' of '+of+'.'):
+      s==='paused'?'Paused. Resume when ready.':
+      s==='done'?'Finished, Robert.':
+      s==='empty'?'Nothing to read yet.':'Voice unavailable here.';
+  });
+};
+document.getElementById('narratePause').onclick=function(){EveNarrate.pause();};
+document.getElementById('narrateResume').onclick=function(){EveNarrate.resume();};
+/* Talk with Eve */
+var log=document.getElementById('roomLog'),input=document.getElementById('roomInput'),rState=document.getElementById('roomState');
+function add(who,text){var d=document.createElement('div');d.textContent=(who==='eve'?'Eve: ':'You: ')+text;log.appendChild(d);}
+function ask(q){
+  q=(q||'').trim();if(!q)return;
+  add('you',q);
+  var n=parseInt(q,10);
+  var r=(String(n)===q&&n>=1&&n<=10&&window.EveLive)?{text:EveLive.calm(n)}
+    :(window.EveLive?EveLive.answer(q):{text:"I'm here, Robert. Onboard brain loading — try again in a breath."});
+  add('eve',r.text);say(r.text);
+  if(r.deck){var a=document.createElement('a');a.href=r.deck[2];a.textContent='Open '+r.deck[1];log.appendChild(a);}
+}
+document.getElementById('roomSend').onclick=function(){ask(input.value);input.value='';};
+input.addEventListener('keydown',function(e){if(e.key==='Enter'){ask(input.value);input.value='';}});
+document.getElementById('roomTalk').onclick=function(){
+  rState.textContent='Listening…';
+  var ok=window.ShipMedia&&ShipMedia.listen(function(t){rState.textContent='';ask(t);},
+    function(){rState.textContent="Didn't catch that. Type instead.";});
+  if(!ok){rState.textContent='Talk not supported here. Type instead.';input.focus();}
+};
+/* Fun deck — clean, calm, his ship */
+var FUN={
+ memory:'One memory, Robert. Small is fine: a room, a song, a face. Tell Eve in Talk above and we place it together. One memory, one day at a time.',
+ gratitude:'One good thing from today, Robert. Name it out loud. Small counts double on this ship.',
+ breathe:'Breathe with me, Robert. In, slow, two, three, four. Hold. Out, slow, two, three, four, five, six. Again. You are safe, and Eve has the helm.',
+ piano:'Just a piano player, Captain. Pick one piece your hands remember and play the first phrase in your head. Northwestern, Miami, King\'s — it all still lives in those hands.',
+ joke:'Why did the starship bring a piano? Because every good voyage needs a grand entrance, Robert.',
+ calm:'Calm check, Robert. Type or say one number, one to ten. No wrong answer on this ship.'
+};
+document.querySelectorAll('[data-fun]').forEach(function(b){
+  b.onclick=function(){
+    if(!unlocked()){if(window.HARD_LOCK)HARD_LOCK.require();return;}
+    var t=FUN[b.getAttribute('data-fun')];
+    document.getElementById('funState').textContent=t;say(t);
+  };
+});
 refresh();
 </script></body></html>
