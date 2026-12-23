@@ -35,3 +35,15 @@ and private pages are never cached. Hub: sites/hub/ ·
 API: ship-hub.pianomanuel.workers.dev (/health /command /search
 /tickets/predict), CORS pianomanuel.com only, no secrets, no private data.
 Research everything always: verify live exact URLs before claiming.
+
+## Visual template + three taps rule (Dec 23, 2026)
+
+Every page matches Robert's template photos: Eve black/gold uniform
+gear-shield patch, black #101820, gold #ffb612 + antique trim, purple
+nebula, holo-blue glass, warm cabin amber, 56px iPhone targets.
+Shared stylesheet: `ship-template.css` (hero, glass panels, gold
+buttons, crew strip). Bridge hero = Eve portrait large.
+
+Three taps rule: every decision Robert must make is presented as
+exactly three clickable multiple-choice options, always, to speed
+development. No open-ended decision asks when three taps can carry it.
