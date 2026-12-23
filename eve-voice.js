@@ -79,10 +79,25 @@
     return u;
   }
 
+  /* Eve voice ONLY (Robert, Dec 22 2026): pause every track before
+     Eve speaks, snapshot for audio backout, never a competing voice. */
+  function pauseTracks() {
+    try {
+      if (root.ShipAudioBackout && root.ShipAudioBackout.beforeEve) {
+        root.ShipAudioBackout.beforeEve(); return;
+      }
+    } catch (e) {}
+    try {
+      var els = root.document.querySelectorAll("audio,video");
+      for (var i = 0; i < els.length; i++) { try { els[i].pause(); } catch (e) {} }
+    } catch (e) {}
+  }
+
   function speak(text, opts) {
     opts = opts || {};
     var sy = synth();
     if (!sy || typeof SpeechSynthesisUtterance === "undefined") return null;
+    pauseTracks();
     if (!opts.queue) sy.cancel();
     var u = apply(new SpeechSynthesisUtterance(text), opts);
     if (opts.onstart) u.onstart = opts.onstart;
@@ -91,6 +106,28 @@
     sy.speak(u);
     return u;
   }
+
+  function stop() { var sy = synth(); if (sy) try { sy.cancel(); } catch (e) {} }
+
+  /* Sole-route guard: ANY English utterance anywhere on the ship is
+     re-voiced as Eve and tracks pause first — no bare system/default
+     voice, no crew pitch variants. Spanish lessons keep Spanish. */
+  (function guard() {
+    var sy = synth();
+    if (!sy || sy.__eveOnly) return;
+    var orig = sy.speak.bind(sy);
+    sy.speak = function (u) {
+      try {
+        if (u && !/^es/i.test(u.lang || "")) {
+          pauseTracks();
+          var rate = (typeof u.rate === "number" && u.rate > 0) ? u.rate : PROFILE.rate;
+          apply(u, { rate: Math.min(1, Math.max(0.8, rate)), pitch: PROFILE.pitch });
+        }
+      } catch (e) {}
+      return orig(u);
+    };
+    try { sy.__eveOnly = true; } catch (e) {}
+  })();
 
   /* Warm the voice list early; browsers fill it asynchronously. */
   var sy = synth();
@@ -101,7 +138,7 @@
     }
   }
 
-  var api = { profile: PROFILE, pick: pick, apply: apply, speak: speak, score: score };
+  var api = { profile: PROFILE, pick: pick, apply: apply, speak: speak, stop: stop, pauseTracks: pauseTracks, score: score };
   if (root) root.EveVoice = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : this);
