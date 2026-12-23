@@ -67,7 +67,7 @@ function build(){
  var email="Subject: "+t.title+", "+name+"\n\n"+t.greet+", "+name+".\n\n"+body+"\n\nYour card from the Bridge:\n"+link+"\n\nWith warmth,\nRobert and Eve\nUSS-NIMITZ-FURY";
  var post=t.greet+", "+name+". "+body+" "+link;
  var ref="CARD-"+occ.toUpperCase().replace(/[^A-Z]/g,"")+"-"+name.toUpperCase().replace(/[^A-Z]/g,"")+"-20261223";
- var ticket="Summary: Personalized "+occ+" card site for "+name+" (Christmas Card template)\nType: Story\nParent epic: USS-3685\nAssignee: myeve@muse.ai\nLabels: card-factory, personalized-site, one-link-email\nsource_ref="+ref+"\nLive link: "+link+"\nFlow: Request > Predict ticket > Build sites/"+t.slug+"/ > Zephyr test > Squash-merge > Live verify > One-link draft > Robert tap > Send > Reply check\nSQA: exact live URL 200; private absent (tts-room 404); gate present (Listen locked 18+ door); one link in email draft; no system voice; 56px targets; iPhone verdict by Robert before send.";
+ var ticket="Summary: Personalized "+occ+" card site for "+name+" (Christmas Card template)\nType: Story\nParent epic: USS-3685\nAssignee: myeve@muse.ai\nLabels: card-factory, personalized-site, one-link-email\nsource_ref="+ref+"\nLive link: "+link+"\nFlow: Request > Predict ticket > Build sites/"+t.slug+"/ > Zephyr test > Squash-merge > Live verify > One-link draft > Robert tap > Send > Reply check\nSQA: exact live URL 200; private absent (private path 404); gate present (Listen locked 18+ door); one link in email draft; no system voice; 56px targets; iPhone verdict by Robert before send.";
  document.getElementById("linkOut").textContent=link;
  document.getElementById("emailOut").textContent=email;
  document.getElementById("postOut").textContent=post;
