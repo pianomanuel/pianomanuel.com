@@ -15,6 +15,11 @@ var ITEMS=[
  ["Crew org chart","sites/crew-org/",""],
  ["Sites — subfolder registry","sites/",""],
  ["Ship Hub — D1 first, hybrid offline","sites/hub/",""],
+ ["Ship's Log","sites/ships-log/",""],
+ ["Sandbox — Hybrid Engine Test","sites/sandbox/",""],
+ ["Demo — Prod, Dev, Subfolder","sites/demo/",""],
+ ["Connectors — Ship Actions","sites/connectors/",""],
+ ["Merry Christmas Video — 5 Minutes","sites/christmas-video-5min/",""],
  ["Listen — gated door, 18+ passcode","listen-room.html","gated"]
 ];
 var BASE=(function(){var s=document.currentScript&&document.currentScript.src||"";var i=s.indexOf("ship-menu.js");return i>=0?s.slice(0,i):"";})();
