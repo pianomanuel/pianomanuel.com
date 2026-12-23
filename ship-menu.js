@@ -6,6 +6,7 @@
 var ITEMS=[
  ["Eve — lead AI, Talk / Ask","deck1.html?opening=1#start","Eve"],
  ["Bridge — 3D room","bridge.html",""],
+ ["Zen Bridge — 68s fly-in","sites/zen-bridge/",""],
  ["All decks — Navigation","nav.html",""],
  ["Locations — smart links","locations.html",""],
  ["Crew book and video","crew-operations.html",""],
