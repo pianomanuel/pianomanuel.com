@@ -27,4 +27,4 @@ eps.forEach((e,i)=>{const btn=document.createElement('button');btn.textContent=e
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/female|samantha|zira|aria/i.test(v.name));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 const stop=document.createElement('button');stop.textContent='Stop voice';stop.onclick=()=>speechSynthesis.cancel();b.appendChild(stop);
 s.innerHTML='<h2>'+eps[0][0]+'</h2><p>'+eps[0][2]+'</p>';
-</script><script src="gate.js"></script></main></body></html>
+</script></main></body></html>
