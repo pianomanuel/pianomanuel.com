@@ -12,7 +12,7 @@ textarea,input[type=text]{width:100%;padding:14px;border:1px solid #ffb612;borde
 .row{display:flex;gap:8px}.row>*{flex:1;justify-content:center;text-align:center}
 .log div{padding:10px;border:1px solid #ffb612;border-radius:10px;margin:6px 0;background:#05080d}
 [hidden]{display:none!important}
-</style><script src="gate.js"></script><script src="eve-voice.js"></script><script src="ship-media.js"></script><script src="eve-live.js"></script><script src="eve-narrate.js"></script><link rel="stylesheet" href="ship-design.css"></head><body><nav class="ship-topbar" aria-label="Ship"><a class="ship-home" href="deck1.html">Deck 1 Start</a><a href="bridge.html">Bridge</a><a href="nav.html">All decks</a><a href="listen-room.html">Listen — gated</a></nav>
+</style><script src="gate.js"></script><script src="eve-voice.js"></script><script src="ship-media.js"></script><script src="eve-live.js"></script><script src="eve-narrate.js"></script><script src="ship-menu.js" defer></script><link rel="stylesheet" href="ship-design.css"></head><body><nav class="ship-topbar" aria-label="Ship"><a class="ship-home" href="deck1.html">Deck 1 Start</a><a href="bridge.html">Bridge</a><a href="nav.html">All decks</a><a href="listen-room.html">Listen — gated</a></nav>
 <nav class="bar" aria-label="Listen Room controls"><a href="first-rooms.html">First Rooms</a><a href="deck1.html">Bridge</a><button id="stop" type="button">Stop</button></nav>
 <h1>Listen Room</h1>
 <p>Room 13, Floor 13 — Silo 2, beside the Bridge. Door first: no titles, no media, and no private content on this page or prefetched by it. The room below opens only after unlock.</p>
@@ -26,6 +26,7 @@ textarea,input[type=text]{width:100%;padding:14px;border:1px solid #ffb612;borde
 </section>
 
 <div id="room" hidden>
+<div data-ship-menu="listen"></div>
 <section class="card" aria-label="Your collection">
 <h2>Your collection</h2>
 <p id="dbState" role="status">420 private files catalogued for the ship database (D1 uss-private), metadata only, content never on public pages. Playback stays behind this door.</p>
@@ -43,7 +44,7 @@ textarea,input[type=text]{width:100%;padding:14px;border:1px solid #ffb612;borde
 
 <section class="card" aria-label="Talk with Eve">
 <h2>Talk with Eve</h2>
-<p>Eve is live onboard this device — mission, music, memory, crew, decks, calm. No server model is connected yet and she will not pretend otherwise.</p>
+<p>Eve leads here too, Robert — mission, music, memory, crew, decks, calm, her voice only. Private stays behind this door.</p>
 <div class="log" id="roomLog" aria-live="polite"></div>
 <input type="text" id="roomInput" placeholder="Talk or type, Robert…" autocomplete="off">
 <div class="row"><button id="roomSend" type="button">Send</button><button id="roomTalk" type="button">Talk</button></div>
