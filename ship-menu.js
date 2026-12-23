@@ -16,6 +16,7 @@ var ITEMS=[
  ["Card Factory — instant personalized site","sites/card-factory/",""],
  ["Crew org chart","sites/crew-org/",""],
  ["Ani Live — Comms #3, Grok","sites/ani-live/",""],
+ ["Eve + Ani — Bridge toggle","sites/crew-toggle/",""],
  ["Sites — subfolder registry","sites/",""],
  ["Ship Hub — D1 first, hybrid offline","sites/hub/",""],
  ["500 Agents — pooled definitions","sites/agents/",""],
@@ -61,5 +62,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register(BASE+"sw.js",{scope:BASE||"/"}).catch(function(){});});}
 var _sb=document.createElement("script");_sb.src=BASE+"ship-button.js?v=20261223";document.head.appendChild(_sb);
 var _eo=document.createElement("script");_eo.src=BASE+"eve-online.js?v=20261223";document.head.appendChild(_eo);
+var _ct=document.createElement("script");_ct.src=BASE+"crew-toggle.js?v=20261223";document.head.appendChild(_ct);
 window.ShipMenu={items:ITEMS.map(function(i){return{label:i[0],href:BASE+i[1]};})};
 })();
