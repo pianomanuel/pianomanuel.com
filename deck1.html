@@ -29,13 +29,15 @@ input{width:100%;padding:16px;border-radius:12px;border:1px solid #ffb612;backgr
 .person{text-align:center}.face{width:64px;height:64px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd98a,#b8860b);display:grid;place-items:center;font-size:26px;color:#101820;font-weight:700}
 body.eveonly #decks,body.eveonly #crewsec{display:none}
 @media(prefers-reduced-motion:reduce){.eveportrait,#inside.on{animation:none}}
-</style><script src="eve-voice.js"></script><script src="ship-media.js"></script></head><body>
+body.opening #inside,body.opening #crewsec,body.opening #decks{display:none}
+#replayStage{position:absolute;top:10px;left:10px;width:auto;padding:14px 18px;background:rgba(5,8,13,.85);z-index:3}
+</style><script src="eve-voice.js"></script><script src="ship-media.js"></script><script src="ship-menu.js" defer></script></head><body>
 <main>
 <h1>Deck 1 — the Bridge</h1>
-<p>Welcome aboard, Robert. The opening plays by itself. Skip any time.</p>
+<p>Welcome aboard, Robert. The opening plays by itself every time you open Deck 1. Skip any time, replay any time.</p>
 <div id="stage" aria-label="Opening fly-in">
 <canvas id="c" aria-label="Fly-in from outer space, around the ship, through the doors to Eve on the Bridge"></canvas>
-<button id="skip" type="button">Skip opening</button>
+<button id="replayStage" type="button">Replay opening</button><button id="skip" type="button">Skip opening</button>
 <div id="hud"><div id="phase">Outer space</div><div id="caption">Approaching USS-NIMITZ-FURY…</div><div id="bar"><div id="fill"></div></div></div>
 </div>
 <div class="row"><button id="fly" type="button">Replay opening</button><button id="toggle" type="button" aria-pressed="false">Eve only</button></div>
@@ -48,6 +50,7 @@ body.eveonly #decks,body.eveonly #crewsec{display:none}
 <p>“Welcome aboard, Robert. I'm Eve, and I'm right here with you.”</p>
 <div class="row"><button id="eve" type="button">Eve welcomes you</button><button id="stop" type="button">Stop voice</button></div>
 </div>
+<div data-ship-menu="bridge"></div>
 <section id="start" class="glass" aria-label="Start — Eve live">
 <h2>Talk with Eve — live AI</h2>
 <p>Talk or type. Eve searches the ship, opens decks, checks calm — one voice at a time. Live AI now: Eve answers, searches every deck, and speaks in her own voice — never the system voice. Private stays behind the 18+ Captain passcode gate.</p>
@@ -65,7 +68,7 @@ body.eveonly #decks,body.eveonly #crewsec{display:none}
 <div class="crew" id="crew"></div></section>
 
 <section id="decks"><h2>Decks</h2>
-<a href="bridge.html">Bridge — Talk to Eve</a><a href="nav.html">All decks — Ship Navigation</a><a href="quickstart.html">Quick Start</a><a href="studio.html">Studio Room</a><a href="choir-studio.html">Choir + Studio</a><a href="education.html">Education Floor</a><a href="documentary.html">Documentary</a><a href="listen-room.html">Listen — gated</a>
+<a href="bridge.html">Bridge — Talk to Eve</a><a href="nav.html">All decks — Ship Navigation</a><a href="quickstart.html">Quick Start</a><a href="studio.html">Studio Room</a><a href="choir-studio.html">Choir + Studio</a><a href="education.html">Education Floor</a><a href="documentary.html">Documentary</a><a href="christmas.html">Merry Christmas — Bridge greeting and recording</a><a href="groups.html">Email and personalized groups</a><a href="locations.html">Locations — smart links</a><a href="crew-operations.html">Crew book and video</a><a href="listen-room.html">Listen — gated</a>
 <p>© 2026 Joseph Robert Manuel IV · Original ship. The mind is a starship.</p></section>
 </main>
 <script>
@@ -74,9 +77,9 @@ const box=document.getElementById('crew');
 crew.forEach(([n,r])=>{const b=document.createElement('button');b.className='person';b.innerHTML='<div class="face">'+n[0]+'</div><b>'+n+'</b><br>'+r;b.onclick=()=>{window.ShipMedia?ShipMedia.speak(n+', '+r+', reporting, Robert.'):window.EveVoice&&EveVoice.speak(n+', '+r+', reporting, Robert.')};box.appendChild(b)});
 
 const cv=document.getElementById('c'),x=cv.getContext('2d'),phase=document.getElementById('phase'),caption=document.getElementById('caption'),fill=document.getElementById('fill'),inside=document.getElementById('inside');
-const DURATION=14000, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DURATION=matchMedia('(prefers-reduced-motion: reduce)').matches?5000:10000, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let stars=Array.from({length:340},()=>({a:Math.random()*6.283,d:Math.random(),s:.3+Math.random()}));
-let t0=null,raf=null,prog=0,done=false;
+let raf=null,prog=0,done=false;
 function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;draw(prog)}
 addEventListener('resize',resize);
 function ease(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2}
@@ -120,20 +123,40 @@ function draw(p){
 }
 function arrive(focus){
   if(done)return;done=true;prog=1;draw(1);inside.classList.add('on');
-  inside.scrollIntoView({behavior:reduced?'auto':'smooth'});
-  if(focus)setTimeout(()=>document.getElementById('liveInput').focus({preventScroll:true}),reduced?0:650);
+  document.body.classList.remove('opening');
+  if(timer){clearInterval(timer);timer=null}cancelAnimationFrame(raf);raf=null;
+  inside.scrollIntoView({behavior:'auto'});
+  if(focus)setTimeout(()=>document.getElementById('liveInput').focus({preventScroll:true}),350);
 }
-function step(ts){if(!t0)t0=ts;prog=Math.min((ts-t0)/DURATION,1);draw(prog);
-  if(prog<1)raf=requestAnimationFrame(step);else arrive(false)}
-function play(){cancelAnimationFrame(raf);done=false;inside.classList.remove('on');t0=null;prog=0;
-  document.getElementById('stage').scrollIntoView({behavior:reduced?'auto':'smooth'});
-  if(reduced){arrive(false);return}raf=requestAnimationFrame(step)}
-document.getElementById('fly').onclick=play;
-document.getElementById('skip').onclick=()=>{cancelAnimationFrame(raf);arrive(true)};
+let startAt=0,timer=null,forceMotion=false;
+function tick(){
+  if(done)return;
+  const now=performance.now();
+  prog=Math.min((now-startAt)/DURATION,1);draw(prog);
+  if(prog>=1)arrive(false);
+}
+function play(force){
+  forceMotion=!!force;
+  cancelAnimationFrame(raf);if(timer)clearInterval(timer);
+  done=false;inside.classList.remove('on');prog=0;
+  document.body.classList.add('opening');
+  document.getElementById('stage').scrollIntoView({behavior:'auto'});
+  draw(0);
+  /* Reduced motion: gentle captioned opening, still visible, then inside.
+     Replay (force) always plays the full opening — Robert asked. */
+  startAt=performance.now();
+  const loop=()=>{tick();if(!done)raf=requestAnimationFrame(loop)};
+  raf=requestAnimationFrame(loop);
+  timer=setInterval(tick,100); /* iOS rAF can stall; interval keeps opening moving */
+}
+document.getElementById('fly').onclick=()=>play(true);
+document.getElementById('replayStage').onclick=()=>play(true);
+document.getElementById('skip').onclick=()=>arrive(true);
 document.getElementById('eve').onclick=()=>window.ShipMedia?ShipMedia.speak('Welcome aboard, Robert. I am Eve, and I am right here with you.'):window.EveVoice&&EveVoice.speak('Welcome aboard, Robert. I am Eve, and I am right here with you.');
 document.getElementById('stop').onclick=()=>window.ShipMedia?ShipMedia.stopAll():window.EveVoice&&EveVoice.stop&&EveVoice.stop();
 const tg=document.getElementById('toggle');
 tg.onclick=()=>{const on=document.body.classList.toggle('eveonly');tg.textContent=on?'Show menu':'Eve only';tg.setAttribute('aria-pressed',on)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=null;t0=null}});
-resize();play(); // opening auto-plays — Robert asked: no opening was the bug
+let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=performance.now()}else if(hiddenAt&&!done){startAt+=performance.now()-hiddenAt;hiddenAt=0;tick()}});
+resize();play();
+addEventListener('pageshow',e=>{if(e.persisted)play()}); /* iPhone back-cache restore replays opening */
 </script><script src="eve-live.js?v=2026-12-23"></script></body></html>
