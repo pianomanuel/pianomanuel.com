@@ -12,6 +12,13 @@
       "status": "template"
     },
     {
+      "slug": "hub",
+      "name": "Ship Hub \u2014 D1 First, Hybrid Offline",
+      "branch": "site/hub",
+      "url": "sites/hub/",
+      "status": "live"
+    },
+    {
       "slug": "groups",
       "name": "Email and Personalized Groups",
       "branch": "site/groups",
@@ -80,5 +87,5 @@
       "status": "live"
     }
   ],
-  "rule": "Every new site created from within the ship publishes as a subfolder sites/<slug>/ (branch site/<slug>, build sites/<slug>/, verify, squash-merge). Top-level originals of older decks stay working."
+  "rule": "Every new site created from within the ship publishes as a subfolder sites/<slug>/ (branch site/<slug>, build sites/<slug>/, verify, squash-merge), hybrid online+offline (public cache only, gated never cached), D1-first command path (Requirements = Commands = D1 hub; online only on D1 miss). Top-level originals of older decks stay working."
 }
