@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Card — USS-NIMITZ-FURY</title><style>body{margin:0;background:#101820;color:#f5f0e1;font-family:system-ui}main{max-width:900px;margin:auto;padding:20px}h1{color:#ffb612}.card{background:#18222e;border:1px solid #ffb612;border-radius:16px;padding:18px;margin:14px 0}a,button{display:inline-flex;min-height:56px;align-items:center;padding:0 18px;margin:6px;border-radius:12px;background:#ffb612;color:#101820;font-weight:700;text-decoration:none;border:0;font-size:17px}.ghost{background:transparent;color:#ffb612;border:1px solid #ffb612}canvas{width:100%;height:320px;background:#05080c;border-radius:14px}.q{font-size:20px;color:#ffd970}</style><script src="gate.js"></script><script src="eve-voice.js"></script></head><body><main>
+<h1>Merry Christmas from the Bridge</h1>
+<p class="q">“The idea is that the mind is a starship.” — Robert</p>
+<p class="q">“One memory, one relationship, and one day at a time.” — Robert</p>
+<div class="card"><h2>Personalized Christmas video card</h2><canvas id="c" width="900" height="420"></canvas>
+<p><label>For: <input id="name" value="friend" style="font-size:18px;padding:12px;border-radius:10px"></label></p>
+<button id="play">Play card — Eve speaks</button><button id="stop" class="ghost">Stop voice</button><button id="dl" class="ghost">Download card image</button>
+<p>Animated in-browser card. Record/export MP4 on device; MP3 320 + WAV when recorded. Eve voice only, single call.</p>
+<p><a href="https://facebook.com/1780140615/posts/pfbid067JhRWLdZAiw3h33TMhB7uAcvGb2Bsy3mabptRFbKs3ji9uynKzpVcXi6skWLw7Cl/">Robert's Christmas light on Facebook</a></p></div>
+<div class="card"><h2>Contact card</h2><p>Robert Manuel — Captain, USS-NIMITZ-FURY. Just a piano player.</p>
+<a href="https://pianomanuel.com/">pianomanuel.com</a><a class="ghost" href="https://github.com/pianomanuel">GitHub</a><a class="ghost" href="https://www.instagram.com/pianomanuel/">Instagram</a><a class="ghost" href="https://facebook.com/1780140615">Facebook</a></div>
+<div class="card"><h2>Battle stations — automated development</h2>
+<p>Sentinel watches. Eve builds. Robert taps. Trust by strength: Eve structure/logic, Robert vision/music, Sentinel verification, Jira record, Confluence memory, GitHub code, D1 main data.</p>
+<p>Pipeline: command → Jira story → Confluence page → build → SQA/Zephyr → publish → 10:00 AM standup report. No redundant labels: one label per thing, checked before adding.</p>
+<a href="bridge.html">Bridge</a><a class="ghost" href="education.html">Education floor</a><a class="ghost" href="index.html#listen">Listen — gated 🔒</a></div>
+<div class="card"><h2>Holodeck floors — 100 ready</h2><p>Each life item its own floor: music, engineering, family, faith, ship. 100 stations ready in the pipeline registry; open one at a time, calmly.</p><div id="floors"></div></div>
+<div class="card"><h2>Right brain / left brain algorithm</h2>
+<p>Right: memory, music, story, feeling — collects moments. Left: logic, tags, dates, verification — links them 1:1. Together: prompt later, correct gently, never invent.</p></div>
+<div class="card"><h2>Marketing + grants — honest</h2>
+<p>Dementia-memory app, author and patient. Grant targets first: places Robert worked — Philips Respironics, Bayer, MSA, Omnicell, K&amp;L Gates — plus dementia foundations. Apply only on Robert tap; no claims beyond verified facts.</p></div>
+<div class="card"><h2>Chapters, verified</h2>
+<p>Baltimore 1966. Northwestern B.M. 1988. Miami / King's College 1990. St. Stephen's about 18 years. Computer Housecall, then SQA from 2011. Maggie, Oliver born Oct 28, 2026. The starship, 2026. Approximate dates marked; open items stay open — verification to a lawyer's standard means nothing invented.</p></div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');let t=0;
+function draw(){t+=.02;x.fillStyle='#05080c';x.fillRect(0,0,900,420);for(let i=0;i<140;i++){x.fillStyle=i%7?'#fff':'#ffb612';x.fillRect((i*73+t*20)%900,(i*41)%420,2,2)}
+x.fillStyle='#ffb612';x.font='bold 54px system-ui';x.textAlign='center';x.fillText('Merry Christmas',450,150);
+x.fillStyle='#f5f0e1';x.font='30px system-ui';x.fillText('For '+document.getElementById('name').value,450,210);
+x.font='24px system-ui';x.fillText('Welcome aboard USS-NIMITZ-FURY',450,270);x.fillText('One memory, one relationship, one day at a time.',450,315);
+requestAnimationFrame(draw)}draw();
+document.getElementById('play').onclick=()=>{const n=document.getElementById('name').value;if(window.EveVoice)EveVoice.speak('Merry Christmas, '+n+'. Welcome aboard, from Robert and Eve. One memory, one relationship, and one day at a time.')};
+document.getElementById('stop').onclick=()=>{if(window.EveVoice&&EveVoice.stop)EveVoice.stop();speechSynthesis.cancel()};
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.download='christmas-card.png';a.href=cv.toDataURL('image/png');a.click()};
+let f='';for(let i=1;i<=100;i++)f+='<button class="ghost" style="min-height:44px;padding:0 10px">Floor '+i+'</button>';document.getElementById('floors').innerHTML=f;
+</script></main></body></html>
