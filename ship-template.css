@@ -72,3 +72,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ship-holo);outline-
   .ship-hero-eve{width:100%;min-height:480px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* master template additions Dec 23 2026 */
+/* ship-template.css — master USS-NIMITZ-FURY template, Dec 23 2026.
+   Eve lead, black/gold, 56px targets, hybrid offline, D1-first, MCP linked.
+   Public-clean only. Listen is a gated door label; no private titles. */
+:root{--ship-bg:#101820;--ship-panel:#1b2733;--ship-gold:#ffb612;--ship-text:#f5f0e1;--ship-muted:#d8c98a}
+.ship-template{box-sizing:border-box}.ship-template main{max-width:980px;margin:auto;padding:20px}
+.ship-template h1,.ship-template h2{color:var(--ship-gold)}
+.ship-card{display:block;min-height:56px;padding:16px;margin:10px 0;background:var(--ship-panel);border:1px solid var(--ship-gold);border-radius:14px;color:var(--ship-text);text-decoration:none;box-sizing:border-box}
+.ship-card span{display:block;color:var(--ship-muted);font-size:.9em;word-break:break-word}
+.ship-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ship-grid .ship-card{margin:0}.ship-eve{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid var(--ship-gold)}
+.ship-search{width:100%;min-height:56px;font-size:18px;border-radius:12px;padding:12px;box-sizing:border-box}
+.ship-btn{min-height:56px;padding:14px 18px;border-radius:14px;border:1px solid var(--ship-gold);background:var(--ship-gold);color:#101820;font-size:17px;font-weight:700;cursor:pointer}
+.ship-btn.secondary{background:var(--ship-panel);color:var(--ship-gold)}
+.ship-footer{border-top:1px solid rgba(255,182,18,.45);margin-top:36px;padding:20px 4px;color:#c6bda3;line-height:1.6}
+.ship-footer a{color:#ffd966;display:inline-flex;align-items:center;min-height:56px;padding:0 6px}
+.ship-template a:focus-visible,.ship-template button:focus-visible,.ship-template input:focus-visible,.ship-template select:focus-visible{outline:3px solid var(--ship-gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ship-template *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

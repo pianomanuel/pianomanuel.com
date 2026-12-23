@@ -47,3 +47,18 @@ buttons, crew strip). Bridge hero = Eve portrait large.
 Three taps rule: every decision Robert must make is presented as
 exactly three clickable multiple-choice options, always, to speed
 development. No open-ended decision asks when three taps can carry it.
+
+## 500 agents, mind map, commands wiki, master template (Dec 23, 2026)
+
+- 500 pooled agent definitions: sites/agents/ + D1 agent_registry.
+  Eve spawns as needed; not 500 running processes. Database Agent
+  carries the micro-site quick-recall recipe.
+- Mind map: sites/mind-map/. Commands wiki: sites/commands-wiki/.
+- Master template: sites/template/ + ship-template.css/js. Every new
+  micro-site: Eve lead, shared menu, social footer, hybrid offline,
+  D1-first, MCP linked, predicted Jira ticket.
+- Public pages never show private database/table titles or private
+  collection titles. Listen is a gated door label only; interior is
+  built after unlock.
+- Cloudflare clone route: free Pages/Workers/D1, no DNS change until
+  Robert taps cutover.

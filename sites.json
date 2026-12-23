@@ -6,10 +6,10 @@
   "sites": [
     {
       "slug": "template",
-      "name": "Starter Template",
+      "name": "Master Site Template",
       "branch": "site/template",
       "url": "sites/template/",
-      "status": "template"
+      "status": "live"
     },
     {
       "slug": "hub",
@@ -161,6 +161,27 @@
       "name": "Board the Ship \u2014 Standard Login",
       "branch": "site/login",
       "url": "sites/login/",
+      "status": "live"
+    },
+    {
+      "slug": "agents",
+      "name": "500 Agents \u2014 Pooled Definitions",
+      "branch": "site/agents",
+      "url": "sites/agents/",
+      "status": "live"
+    },
+    {
+      "slug": "mind-map",
+      "name": "Ship Mind Map",
+      "branch": "site/mind-map",
+      "url": "sites/mind-map/",
+      "status": "live"
+    },
+    {
+      "slug": "commands-wiki",
+      "name": "Commands Wiki \u2014 Dec 16-23",
+      "branch": "site/commands-wiki",
+      "url": "sites/commands-wiki/",
       "status": "live"
     }
   ],
