@@ -8,8 +8,8 @@ h1,h2{color:#ffb612}a,button{color:#ffb612;display:flex;align-items:center;width
 .bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;background:#05080d;padding:8px 0}.bar>*{flex:1;justify-content:center;text-align:center}
 .card{border:1px solid #ffb612;border-radius:16px;padding:16px;margin:16px 0;background:#101820}
 details{border:1px solid #554411;border-radius:12px;padding:12px;margin:12px 0}summary{min-height:56px;display:flex;align-items:center;cursor:pointer;color:#ffb612;font-size:17px}
-</style><script src="eve-voice.js"></script><script src="ship-media.js"></script></head><body>
-<nav class="bar" aria-label="First rooms"><a href="deck1.html">1 · Bridge</a><a href="listen-room.html">2 · Listen 🔒</a><button id="stop" type="button">Stop</button></nav>
+</style><script src="eve-voice.js"></script><script src="ship-media.js"></script><link rel="stylesheet" href="ship-design.css"></head><body><nav class="ship-topbar" aria-label="Ship"><a class="ship-home" href="deck1.html">Deck 1 Start</a><a href="bridge.html">Bridge</a><a href="nav.html">All decks</a><a href="listen-room.html">Listen — gated</a></nav>
+<nav class="bar" aria-label="First rooms"><a href="deck1.html">1 · Bridge</a><a href="listen-room.html">2 · Listen</a><button id="stop" type="button">Stop</button></nav>
 <h1>First Rooms</h1>
 <p>Foundation first, Robert: the Bridge, then the gated Listen Room. Two top silos, side by side — the private side is never underneath the Bridge, and nothing private is prefetched or shown here.</p>
 
@@ -23,9 +23,9 @@ details{border:1px solid #554411;border-radius:12px;padding:12px;margin:12px 0}s
 </section>
 
 <section class="card" aria-label="Silo 2 Listen Room gated">
-<h2>2 · Listen Room — Silo 2, gated 🔒</h2>
+<h2>2 · Listen Room — Silo 2, gated</h2>
 <p>Room 13, Floor 13. A top-level door beside the Bridge. 18+ affirmation and Captain passcode open it; remember this device for 30 days if you choose. No titles, no media, and no private content load before unlock.</p>
-<a href="listen-room.html">Listen Room door — gated 🔒</a>
+<a href="listen-room.html">Listen Room door — gated</a>
 <a href="room13.html">Room 13 — design and redundancy</a>
 <button id="eveListen" type="button">Eve: how the door works</button>
 <details><summary>Gate rule</summary><p>Wrong passcode: door stays closed. Right passcode: only then does the room open. Anyone holding a remembered device within 30 days can open it — that is the plain trade of remember-device.</p></details>

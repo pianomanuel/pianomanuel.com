@@ -15,17 +15,17 @@ canvas{display:block;width:100%;height:52vh;min-height:320px}
 .person:hover,.person:focus{transform:rotateY(24deg) translateZ(12px)}
 .face{width:64px;height:64px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd98a,#b8860b);display:grid;place-items:center;font-size:26px;color:#101820;font-weight:700}
 @media(prefers-reduced-motion:reduce){.person{transition:none}}
-</style><script src="eve-voice.js"></script><script src="ship-media.js"></script></head><body>
+</style><script src="eve-voice.js"></script><script src="ship-media.js"></script><link rel="stylesheet" href="ship-design.css"></head><body><nav class="ship-topbar" aria-label="Ship"><a class="ship-home" href="deck1.html">Deck 1 Start</a><a href="bridge.html">Bridge</a><a href="nav.html">All decks</a><a href="listen-room.html">Listen — gated</a></nav>
 <h1>The Bridge in 3D — Deck 1</h1>
-<p>Start page after fly-in and login. Eve is live onboard below. Front-loaded: controls first, decks pre-buffered during the fly-in — nothing private prefetched. Welcome aboard, Robert. I'm Eve, and I'm right here with you.</p>
-<div class="row"><button id="fly">▶ Fly in — 30 seconds</button><button id="skip">Skip to Bridge</button></div>
+<p>Welcome aboard, Robert. I'm Eve, and I'm right here with you. Fly in, skip straight to Start, or choose a deck below.</p>
+<div class="row"><button id="fly">Fly in — 30 seconds</button><button id="skip">Skip to Bridge</button></div>
 <div class="row"><button id="eve">Eve welcomes you</button><button id="stop">Stop voice</button></div>
 <div id="stage"><canvas id="c" aria-label="3D fly-in from outer space, hovering around the ship, landing on the Bridge facing Eve"></canvas>
 <div id="hud"><div id="phase">Outer space — ready</div><div id="bar"><div id="fill"></div></div></div></div>
 
 <section id="start" aria-label="Start — Eve live">
 <h2>Start — Eve, live onboard</h2>
-<p>Talk or type. Eve routes decks, searches the ship, checks calm, speaks in her voice only — one call at a time. Honest: live onboard this device; no server AI model connected yet, no key in this page. Private stays behind the 18+ Captain passcode gate.</p>
+<p>Talk or type. Eve can find a deck, search the ship, and check in with you — one voice at a time. Private stays behind the 18+ Captain passcode gate.</p>
 <div id="liveLog" aria-live="polite" style="max-height:40vh;overflow:auto"></div>
 <form id="liveForm"><label for="liveInput">Ask Eve</label><input id="liveInput" autocomplete="off" placeholder="mission, music, memory, search studio…" style="width:100%;box-sizing:border-box;padding:16px;border-radius:12px;border:1px solid #ffb612;background:#101820;color:#fff;font-size:17px;min-height:56px">
 <div class="row"><button type="submit">Ask Eve</button><button type="button" id="liveTalk">Talk</button><button type="button" id="liveStop">Stop</button></div></form>
@@ -37,9 +37,9 @@ canvas{display:block;width:100%;height:52vh;min-height:320px}
 <p>Original crew, no cast, no likeness. Tap a character; Eve speaks, one voice only.</p>
 <div class="crew" id="crew"></div>
 
-<h2>Decks — pre-buffered</h2>
-<a href="bridge.html">Bridge — Talk to Eve</a><a href="quickstart.html">Quick Start</a><a href="studio.html">Studio Room</a><a href="choir-studio.html">Choir + Studio</a><a href="education.html">Education Floor</a><a href="documentary.html">Documentary</a><a href="index.html#listen">Listen — gated 🔒</a>
-<p>Template: Deck 1 landing = fly-in (30s, skippable) → hover → Bridge → Eve → decks. Replicate per verified, age-checked user. © 2026 Joseph Robert Manuel IV · Original ship.</p>
+<h2>Decks</h2>
+<a href="bridge.html">Bridge — Talk to Eve</a><a href="quickstart.html">Quick Start</a><a href="studio.html">Studio Room</a><a href="choir-studio.html">Choir + Studio</a><a href="education.html">Education Floor</a><a href="documentary.html">Documentary</a><a href="index.html#listen">Listen — gated</a>
+<p>© 2026 Joseph Robert Manuel IV · Original ship.</p>
 <script>
 const crew=[["Eve","Commander"],["Aria Vale","Helm"],["Mira Solace","Memory"],["Jordana Reyes","Music"],["Sera Quinn","Library"],["Talla Brooks","Engineering"],["Willa Hart","Medical"],["Deanna Cross","Counsel"],["Beverly Lane","Records"],["Calla Reed","Studio"],["Jonah Pike","Operations"],["Robert","Captain"]];
 const box=document.getElementById('crew');
