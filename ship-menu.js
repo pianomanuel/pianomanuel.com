@@ -1,41 +1,9 @@
-/* ship-menu.js — one shared ship menu, Eve lead. Dec 23 2026.
-   Public-clean links only. Listen is a gated door link, never content.
-   No prefetch, no private titles, no system voice. */
+/* ship-menu.js — one shared ship menu, Eve lead. Dec 23 2026 Eve AI.
+   Public-clean links only. Listen gated door link, never content/titles.
+   No prefetch, no system voice. Loads Eve AI crew toggle bottom right. */
 (function(){
 "use strict";
-var ITEMS=[
- ["Eve — lead AI, Talk / Ask","deck1.html?opening=1#start","Eve"],
- ["Bridge — 3D room","bridge.html",""],
- ["Ship Map — everything clickable","sites/ship-map/",""],
- ["Zen Bridge — 68s fly-in","sites/zen-bridge/",""],
- ["All decks — Navigation","nav.html",""],
- ["Locations — smart links","locations.html",""],
- ["Crew book and video","crew-operations.html",""],
- ["Merry Christmas — Bridge greeting and recording","christmas.html",""],
- ["Email and personalized groups","groups.html",""],
- ["Card Factory — instant personalized site","sites/card-factory/",""],
- ["Crew org chart","sites/crew-org/",""],
- ["Ani Live — Comms #3, Grok","sites/ani-live/",""],
- ["Eve + Ani — Bridge toggle","sites/crew-toggle/",""],
- ["Sites — subfolder registry","sites/",""],
- ["Ship Hub — D1 first, hybrid offline","sites/hub/",""],
- ["500 Agents — pooled definitions","sites/agents/",""],
- ["Mind Map — whole ship","sites/mind-map/",""],
- ["Commands Wiki — Dec 16-23","sites/commands-wiki/",""],
- ["Master Template — new micro-site","sites/template/",""],
- ["Ship's Log","sites/ships-log/",""],
- ["Sandbox — Hybrid Engine Test","sites/sandbox/",""],
- ["Demo — Prod, Dev, Subfolder","sites/demo/",""],
- ["Connectors — Ship Actions","sites/connectors/",""],
- ["Merry Christmas Video — 5 Minutes","sites/christmas-video-5min/",""],
- ["Ship Wiki","sites/wiki/",""],
- ["Owner's Manual","sites/owners-manual/",""],
- ["Music Room","sites/music-room/",""],
- ["Brain — D1 memory graph","sites/brain/",""],
- ["Acknowledgement and Legal","sites/legal/",""],
- ["Board / Sign in — standard login","sites/login/",""],
- ["Listen — gated door, 18+ passcode","listen-room.html","gated"]
-];
+var ITEMS=[["Eve AI \u2014 talk, predictive menu", "sites/eve-ai/", "Eve"], ["Eve \u2014 lead AI, Talk / Ask", "deck1.html?opening=1#start", "Eve"], ["Bridge \u2014 3D room", "bridge.html", ""], ["Ship Map \u2014 everything clickable", "sites/ship-map/", ""], ["Zen Bridge \u2014 68s fly-in", "sites/zen-bridge/", ""], ["All decks \u2014 Navigation", "nav.html", ""], ["Locations \u2014 smart links", "locations.html", ""], ["Crew book and video", "crew-operations.html", ""], ["Merry Christmas \u2014 Bridge greeting and recording", "christmas.html", ""], ["Email and personalized groups", "groups.html", ""], ["Card Factory \u2014 instant personalized site", "sites/card-factory/", ""], ["Crew org chart", "sites/crew-org/", ""], ["Ani Live \u2014 Comms #3, Grok", "sites/ani-live/", ""], ["Eve + Ani \u2014 Bridge toggle", "sites/crew-toggle/", ""], ["Sites \u2014 subfolder registry", "sites/", ""], ["Ship Hub \u2014 D1 first, hybrid offline", "sites/hub/", ""], ["500 Agents \u2014 pooled definitions", "sites/agents/", ""], ["Mind Map \u2014 whole ship", "sites/mind-map/", ""], ["Commands Wiki \u2014 Dec 16-23", "sites/commands-wiki/", ""], ["Master Template \u2014 new micro-site", "sites/template/", ""], ["Ship's Log", "sites/ships-log/", ""], ["Sandbox \u2014 Hybrid Engine Test", "sites/sandbox/", ""], ["Demo \u2014 Prod, Dev, Subfolder", "sites/demo/", ""], ["Connectors \u2014 Ship Actions", "sites/connectors/", ""], ["Merry Christmas Video \u2014 5 Minutes", "sites/christmas-video-5min/", ""], ["Ship Wiki", "sites/wiki/", ""], ["Owner's Manual", "sites/owners-manual/", ""], ["Music Room", "sites/music-room/", ""], ["Brain \u2014 D1 memory graph", "sites/brain/", ""], ["Acknowledgement and Legal", "sites/legal/", ""], ["Board / Sign in \u2014 standard login", "sites/login/", ""], ["Listen \u2014 gated door, 18+ passcode", "listen-room.html", "gated"]];
 var BASE=(function(){var s=document.currentScript&&document.currentScript.src||"";var i=s.indexOf("ship-menu.js");return i>=0?s.slice(0,i):"";})();
 function render(el){
  var where=el.getAttribute("data-ship-menu")||"public";
@@ -62,6 +30,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register(BASE+"sw.js",{scope:BASE||"/"}).catch(function(){});});}
 var _sb=document.createElement("script");_sb.src=BASE+"ship-button.js?v=20261223";document.head.appendChild(_sb);
 var _eo=document.createElement("script");_eo.src=BASE+"eve-online.js?v=20261223";document.head.appendChild(_eo);
-var _ct=document.createElement("script");_ct.src=BASE+"crew-toggle.js?v=20261223";document.head.appendChild(_ct);
+var _ct=document.createElement("script");_ct.src=BASE+"crew-toggle.js?v=eveai20261223";document.head.appendChild(_ct);
 window.ShipMenu={items:ITEMS.map(function(i){return{label:i[0],href:BASE+i[1]};})};
 })();
