@@ -64,13 +64,8 @@
     speak(a);
   });
   document.getElementById("eveTalk").addEventListener("click", function () {
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { status.textContent = "Talk input not supported here. Type instead."; input.focus(); return; }
-    var r = new SR(); r.lang = "en-US";
     status.textContent = "Listening...";
-    r.onresult = function (ev) { input.value = ev.results[0][0].transcript; form.requestSubmit(); };
-    r.onerror = function () { status.textContent = "Didn't catch that. Type instead."; };
-    r.start();
+    if (!window.ShipMedia || !ShipMedia.listen(function (t) { input.value = t; form.requestSubmit(); }, function () { status.textContent = "Didn't catch that. Type instead."; })) { status.textContent = "Talk input not supported here. Type instead."; input.focus(); }
   });
   document.getElementById("eveStop").addEventListener("click", function () {
     if (window.speechSynthesis) speechSynthesis.cancel();
