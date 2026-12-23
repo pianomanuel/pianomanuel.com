@@ -6,6 +6,7 @@
 var ITEMS=[
  ["Eve — lead AI, Talk / Ask","deck1.html?opening=1#start","Eve"],
  ["Bridge — 3D room","bridge.html",""],
+ ["Ship Map — everything clickable","sites/ship-map/",""],
  ["Zen Bridge — 68s fly-in","sites/zen-bridge/",""],
  ["All decks — Navigation","nav.html",""],
  ["Locations — smart links","locations.html",""],
@@ -14,6 +15,7 @@ var ITEMS=[
  ["Email and personalized groups","groups.html",""],
  ["Card Factory — instant personalized site","sites/card-factory/",""],
  ["Crew org chart","sites/crew-org/",""],
+ ["Ani Live — Comms #3, Grok","sites/ani-live/",""],
  ["Sites — subfolder registry","sites/",""],
  ["Ship Hub — D1 first, hybrid offline","sites/hub/",""],
  ["500 Agents — pooled definitions","sites/agents/",""],
@@ -57,6 +59,7 @@ function render(el){
 function init(){document.querySelectorAll("[data-ship-menu]").forEach(render);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register(BASE+"sw.js",{scope:BASE||"/"}).catch(function(){});});}
+var _sb=document.createElement("script");_sb.src=BASE+"ship-button.js?v=20261223";document.head.appendChild(_sb);
 var _eo=document.createElement("script");_eo.src=BASE+"eve-online.js?v=20261223";document.head.appendChild(_eo);
 window.ShipMenu={items:ITEMS.map(function(i){return{label:i[0],href:BASE+i[1]};})};
 })();
