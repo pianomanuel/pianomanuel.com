@@ -87,13 +87,8 @@
   });
   var talk = document.getElementById("eveSearchTalk");
   if (talk) talk.addEventListener("click", function () {
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { status.textContent = "Talk search not supported here. Type instead."; input.focus(); return; }
-    var r = new SR(); r.lang = "en-US";
     status.textContent = "Listening for search...";
-    r.onresult = function (ev) { input.value = ev.results[0][0].transcript; render(input.value); };
-    r.onerror = function () { status.textContent = "Didn't catch that. Type instead."; };
-    r.start();
+    if (!window.ShipMedia || !ShipMedia.listen(function (t) { input.value = t; render(t); }, function () { status.textContent = "Didn't catch that. Type instead."; })) { status.textContent = "Talk search not supported here. Type instead."; input.focus(); }
   });
   var priv = document.getElementById("eveSearchPrivate");
   if (priv) priv.addEventListener("click", function () {
