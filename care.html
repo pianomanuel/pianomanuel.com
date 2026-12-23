@@ -88,40 +88,135 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #33404d;
 <script>
 (function(){
 "use strict";
-function speak(t){ if(window.ShipMedia&&ShipMedia.speak) return ShipMedia.speak(t); if(window.EveVoice&&EveVoice.speak) return EveVoice.speak(t); }
-function stopAll(){ if(window.ShipMedia&&ShipMedia.stopAll) ShipMedia.stopAll(); if(window.EveVoice&&EveVoice.stop) EveVoice.stop(); }
+/* Storage may be blocked (privacy mode, restricted context): never let it
+   abort initialization — controls and check-in must still come up. */
+function storeGet(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
+function storeSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
+/* Bed state: slider level + calm offset, ducked a further -12 dB under speech. */
+var ctx=null,rainGain=null,padGain=null,nodes=[];
+var calmOffsetDb=0,speechRate=0.94,ducked=false,duckTimer=null;
+function dbToGain(db){return Math.pow(10,db/20);}
+function bedLevel(id){return (+document.getElementById(id).value)+calmOffsetDb-(ducked?12:0);}
+function applyBed(tau){
+  if(!ctx)return;
+  var t=ctx.currentTime;
+  if(rainGain)rainGain.gain.setTargetAtTime(dbToGain(bedLevel("rain")),t,tau);
+  if(padGain)padGain.gain.setTargetAtTime(dbToGain(bedLevel("pad")),t,tau);
+}
+function duck(on){
+  if(ducked===on)return;
+  ducked=on;
+  applyBed(on?0.1:0.27); /* ~300 ms in, ~800 ms out, per the mix table */
+}
+function speak(t){
+  duck(true);
+  var done=false;
+  function restore(){
+    if(done)return;done=true;
+    if(duckTimer){clearTimeout(duckTimer);duckTimer=null;}
+    duck(false);
+  }
+  var opts={rate:speechRate,onend:restore,onerror:restore},r=null;
+  if(window.ShipMedia&&ShipMedia.speak)r=ShipMedia.speak(t,opts);
+  else if(window.EveVoice&&EveVoice.speak)r=EveVoice.speak(t,opts);
+  if(!r){restore();return r;}
+  /* Safety: if the end event never arrives (cancelled or deduped tap),
+     restore the bed after the estimated speech time instead of leaving
+     it ducked. */
+  duckTimer=setTimeout(restore,Math.max(3000,t.length*75/speechRate));
+  return r;
+}
+function stopAll(){
+  if(duckTimer){clearTimeout(duckTimer);duckTimer=null;}
+  duck(false);
+  if(window.ShipMedia&&ShipMedia.stopAll)ShipMedia.stopAll();
+  else if(window.EveVoice&&EveVoice.stop)EveVoice.stop();
+}
 document.getElementById("read").onclick=function(){speak("Welcome to the Music Import and Care Deck, Robert. Scan the sheet music in, organize every letter, set the room calm. Eve's voice clear on top, the soundscape eighteen decibels underneath. Health records stay private, behind the gate, with your permission first. One memory, one relationship, one day at a time.");};
 document.getElementById("stop").onclick=function(){stopAll();bedStop();};
 /* soundscape: generated bed, single AudioContext, released on stop */
-var ctx=null,rainGain=null,padGain=null,nodes=[];
-function dbToGain(db){return Math.pow(10,db/20);}
 function bedStart(){
-  if(ctx) return;
-  var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+  if(ctx){if(ctx.resume)ctx.resume();return;}
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   ctx=new AC();
-  var len=2*ctx.sampleRate, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0), last=0;
-  for(var i=0;i<len;i++){var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.2;} /* pink-ish rain */
-  var src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
-  var lp=ctx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=900;
-  rainGain=ctx.createGain(); rainGain.gain.value=dbToGain(+document.getElementById("rain").value);
-  src.connect(lp); lp.connect(rainGain); rainGain.connect(ctx.destination); src.start(); nodes.push(src);
-  padGain=ctx.createGain(); padGain.gain.value=dbToGain(+document.getElementById("pad").value); padGain.connect(ctx.destination);
-  [196,246.9,293.7].forEach(function(f){var o=ctx.createOscillator();o.type="sine";o.frequency.value=f;o.connect(padGain);o.start();nodes.push(o);});
+  var len=2*ctx.sampleRate,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0),last=0,i;
+  for(i=0;i<len;i++){var w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.2;} /* pink-ish rain */
+  /* Normalize to RMS 1.0 so the slider's dB is the rain's true RMS level,
+     not ~15 dB under it. */
+  var sum=0;for(i=0;i<len;i++)sum+=d[i]*d[i];
+  var rms=Math.sqrt(sum/len);
+  if(rms>0){var scale=1/rms;for(i=0;i<len;i++)d[i]*=scale;}
+  var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+  var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;
+  rainGain=ctx.createGain();rainGain.gain.value=dbToGain(bedLevel("rain"));
+  src.connect(lp);lp.connect(rainGain);rainGain.connect(ctx.destination);src.start();nodes.push(src);
+  padGain=ctx.createGain();padGain.gain.value=dbToGain(bedLevel("pad"));padGain.connect(ctx.destination);
+  /* Three sines staged at 1/sqrt(3) each: pad RMS is 1.0, so its dB
+     slider reads true too. */
+  [196,246.9,293.7].forEach(function(f){
+    var o=ctx.createOscillator();o.type="sine";o.frequency.value=f;
+    var og=ctx.createGain();og.gain.value=0.577;
+    o.connect(og);og.connect(padGain);o.start();nodes.push(o);
+  });
 }
-function bedStop(){ nodes.forEach(function(n){try{n.stop();}catch(e){}}); nodes=[]; if(ctx){ctx.close();ctx=null;} }
+function bedStop(){
+  if(duckTimer){clearTimeout(duckTimer);duckTimer=null;}
+  ducked=false;
+  nodes.forEach(function(n){try{n.stop();}catch(e){}});
+  nodes=[];rainGain=null;padGain=null;
+  if(ctx){ctx.close();ctx=null;}
+}
 document.getElementById("bedOn").onclick=bedStart;
 document.getElementById("bedOff").onclick=bedStop;
-function bind(id,valId,gainRef){var el=document.getElementById(id);el.oninput=function(){document.getElementById(valId).textContent=el.value+" dB";var g=id==="rain"?rainGain:padGain;if(g&&ctx)g.gain.setTargetAtTime(dbToGain(+el.value),ctx.currentTime,0.1);localStorage.setItem("uss.care."+id,el.value);};}
-bind("rain","rainVal"); bind("pad","padVal");
-["rain","pad"].forEach(function(id){var v=localStorage.getItem("uss.care."+id);if(v){document.getElementById(id).value=v;document.getElementById(id+"Val").textContent=v+" dB";}});
-/* baseline check-in, device-local only */
+function bind(id,valId){
+  var el=document.getElementById(id);
+  el.oninput=function(){
+    document.getElementById(valId).textContent=el.value+" dB";
+    applyBed(0.1);
+    storeSet("uss.care."+id,el.value);
+  };
+}
+bind("rain","rainVal");bind("pad","padVal");
+["rain","pad"].forEach(function(id){
+  var v=storeGet("uss.care."+id);
+  if(v!==null&&v!==""&&!isNaN(+v)){
+    document.getElementById(id).value=v;
+    document.getElementById(id+"Val").textContent=document.getElementById(id).value+" dB";
+  }
+});
+/* Baseline check-in, device-local only. The selection is applied, not just
+   saved: low calm lowers the bed 6 dB and slows Eve's pacing; steady and
+   still-water return the bed and pacing to baseline. */
+function applyCalm(n){
+  calmOffsetDb=n<=4?-6:0;
+  speechRate=n<=4?0.85:0.94;
+  applyBed(0.27);
+}
 var mood=document.getElementById("mood"),note=document.getElementById("moodNote");
-for(var m=1;m<=10;m++){(function(n){var b=document.createElement("button");b.textContent=n;b.setAttribute("aria-label","Calm level "+n+" of 10");
-b.onclick=function(){var today=new Date().toISOString().slice(0,10);localStorage.setItem("uss.care.baseline",JSON.stringify({date:today,calm:n}));
-note.textContent="Baseline saved on this device: calm "+n+" of 10, "+today+". "+(n<=4?"Eve lowers the bed, slows pacing, one small step.":n<=7?"Steady. Bed at baseline, normal pacing.":"Still water. Keep the room exactly like this.");};
-mood.appendChild(b);})(m);}
-var prev=localStorage.getItem("uss.care.baseline");
-if(prev){try{var p=JSON.parse(prev);note.textContent="Last baseline: calm "+p.calm+" of 10 on "+p.date+" (this device only).";}catch(e){}}
+for(var m=1;m<=10;m++){(function(n){
+  var b=document.createElement("button");b.textContent=n;
+  b.setAttribute("aria-label","Calm level "+n+" of 10");
+  b.onclick=function(){
+    var today=new Date().toISOString().slice(0,10);
+    storeSet("uss.care.baseline",JSON.stringify({date:today,calm:n}));
+    applyCalm(n);
+    note.textContent="Baseline saved on this device: calm "+n+" of 10, "+today+". "+
+      (n<=4?"Bed lowered 6 dB, Eve's pacing slowed — one small step.":
+       n<=7?"Steady. Bed at baseline, normal pacing.":
+            "Still water. Bed and pacing at baseline — keep the room exactly like this.");
+  };
+  mood.appendChild(b);
+})(m);}
+var prev=storeGet("uss.care.baseline");
+if(prev){
+  try{
+    var p=JSON.parse(prev);
+    if(p&&typeof p.calm==="number"){
+      applyCalm(p.calm);
+      note.textContent="Last baseline: calm "+p.calm+" of 10 on "+p.date+" (this device only). Bed and pacing set to match.";
+    }
+  }catch(e){}
+}
 window.addEventListener("pagehide",bedStop);
 })();
 </script>
