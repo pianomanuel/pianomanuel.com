@@ -326,10 +326,10 @@
       "status": "live"
     },
     {
-      "slug": "thirteen-epics",
-      "name": "Thirteen Epics \u2014 Whole Ship, Allow All 30 Days",
-      "branch": "site/thirteen-epics",
-      "url": "sites/thirteen-epics/",
+      "slug": "mcp-admin",
+      "name": "MCP Admin",
+      "branch": "site/mcp-admin",
+      "url": "sites/mcp-admin/",
       "status": "live"
     }
   ],

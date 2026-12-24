@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP Admin — USS-NIMITZ-FURY</title>
+<style>
+:root{--bg:#101820;--gold:#ffb612;--ink:#f5ecd7;--mut:#c9bfa5;--card:#18222e;--line:#3a4656}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 50% -10%,#3b2a5e,var(--bg));color:var(--ink);font-family:system-ui,-apple-system,sans-serif;padding:20px 16px 90px}
+h1{font-size:clamp(28px,7vw,46px);margin:.2em 0;color:var(--gold)}h2{color:var(--gold);margin-top:1.4em}
+.eq{font-size:clamp(16px,4.5vw,22px);font-weight:700;background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:16px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.num{font-size:26px;color:var(--gold);font-weight:800}
+a.st{display:flex;align-items:center;min-height:56px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:650}
+a.st:focus-visible{outline:3px solid var(--gold);outline-offset:2px}a.st:active{transform:scale(.98)}
+input{width:100%;min-height:56px;border-radius:14px;border:1px solid var(--line);background:#0c1219;color:var(--ink);padding:0 16px;font-size:17px}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}th{color:var(--gold)}
+code{color:#ffd97a;word-break:break-all}.mut{color:var(--mut)}footer{margin-top:28px;color:var(--mut)}
+.ok{color:#7ee2a0}.hold{color:#ffb612}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<p class="mut">USS-NIMITZ-FURY · Robert #1 · Eve #2 · Ani #3 · Engineering</p>
+<h1>🛰️ MCP Admin</h1>
+<div class="eq">Unfinished work → tracked → software. Nothing untracked, nothing steering by hand.</div>
+<p>Robert, Dec 23, 2026: allow all development 30 days, stop asking permission inside ordered scope, create a new MCP connector if the tools do not allow general admin. They did not — so this is the route.</p>
+
+<h2>Admin route status</h2>
+<div class="grid">
+<div class="card"><div class="num ok">LIVE</div>Ship MCP public read-only<br><code>ship-mcp-public.pianomanuel.workers.dev/mcp</code><br>Health verified Dec 23, 2026</div>
+<div class="card"><div class="num">5</div>Read-only tools: overview, locations, search, build law, context. No write tools, by design.</div>
+<div class="card"><div class="num hold">CONNECT</div>Manufact MCP host — not connected yet. One tap connects; then it manages usage, logs, deploys, domains, alerts.</div>
+<div class="card"><div class="num ok">NEW</div>Custom connector <code>custom.ship-mcp-admin</code> — read-only allowlist enforced, verified health + tools + overview call.</div>
+<div class="card"><div class="num">30d</div>Allow-all ordered development through Jan 22, 2027. System cards still Robert's tap.</div>
+<div class="card"><div class="num">18/18</div>Core MCP connectors connected, hourly check. Holds named below.</div>
+</div>
+
+<h2>Stations (tap)</h2>
+<div class="grid">
+<a class="st" href="../../">🏠 Bridge Interior — landing</a>
+<a class="st" href="../dev-control/">🛠️ Dev Control — Engineering</a>
+<a class="st" href="../command-tree/">🌳 Command Tree</a>
+<a class="st" href="../hub/">🧭 Ship Hub — D1 first</a>
+<a class="st" href="../todos/">✅ Todos — all accounts</a>
+<a class="st" href="../sprints/">🏃 Sprints S1–S7</a>
+<a class="st" href="../connectors/">🔌 Connectors — ship actions</a>
+<a class="st" href="../eve-ai/">✨ Eve AI — Helm</a>
+<a class="st" href="../ani-live/">📡 Ani Live — Comms</a>
+<a class="st" href="../../listen-room.html">🔒 Listen — gated door</a>
+</div>
+
+<h2>Unfinished work → software (tracked)</h2>
+<input id="q" type="search" placeholder="Filter unfinished work…" aria-label="Filter unfinished work">
+<table id="t"><thead><tr><th>Unfinished</th><th>Tracked</th><th>Software route</th><th>Status</th></tr></thead><tbody>
+<tr><td>PR #108 verdicts status</td><td>GitHub PR #108 open</td><td>Squash-merge, report</td><td class="hold">Merge card timed out — retry tap</td></tr>
+<tr><td>Jira staged tickets PR112–125 not imported</td><td>CSV staged, source_ref dedupe</td><td>Browser import chunks, parent USS-3685</td><td class="hold">Browser leg owed</td></tr>
+<tr><td>Confluence page per command</td><td>37 + 500 staged</td><td>Pages under index 21626882</td><td class="hold">Browser leg owed</td></tr>
+<tr><td>Swim lanes In Progress 0</td><td>Board 37, P1 Robert 95</td><td>Move verified cards, create S1–S7</td><td>USS-3685 In Progress</td></tr>
+<tr><td>Jira 711 duplicate tickets</td><td>Keep-newest list ready</td><td>Copy parent, then delete</td><td class="hold">Robert pick owed</td></tr>
+<tr><td>Monorepo 22 binary files</td><td>194/216 pushed</td><td>Mac authenticated Git push</td><td class="hold">Robert Mac leg</td></tr>
+<tr><td>Listen playback verdict</td><td>Gate works in app</td><td>iPhone play/pause/stop test</td><td class="hold">Robert verdict owed</td></tr>
+<tr><td>Edge lock, credential rotation</td><td>USS-2678 containment</td><td>Worker Access lock</td><td class="hold">Owed, not discharged</td></tr>
+<tr><td>D1 life/media load</td><td>Staged 46,422 rows</td><td>Batched load at reset</td><td class="hold">Daily limit hit Dec 23</td></tr>
+<tr><td>Contacts backup encryption</td><td>Export verified 2,020</td><td>Robert age key, Drive/OneDrive/iCloud</td><td class="hold">Robert key leg</td></tr>
+<tr><td>Runway / MeltFlex 3D</td><td>Paid / 0 credits</td><td>Custom-code interior (live)</td><td>Free route shipped</td></tr>
+<tr><td>Manufact MCP host</td><td>This page</td><td>One connect tap</td><td class="hold">Robert tap</td></tr>
+<tr><td>GitHub Workflows grant PR #7</td><td>CI staged</td><td>App permission grant</td><td class="hold">Robert leg</td></tr>
+<tr><td>Rovo entitlement reply</td><td>Case CA-4385977</td><td>Reply with entitlement</td><td class="hold">Find E-number</td></tr>
+</tbody></table>
+
+<h2>The law</h2>
+<ol>
+<li>Ordered development runs without re-asking, 30 days, bundled PRs, merges reported.</li>
+<li>Read-only first for every new admin route; write tools only named and gated.</li>
+<li>Every unfinished item lives in this table, a Jira ticket, and a Confluence page — or it does not exist.</li>
+<li>Deletions, sends, purchases, DNS, paid tiers, private exposure: named tap, always.</li>
+<li>Private-absent and gate-present checked separately on every publish. Listen titles never public.</li>
+</ol>
+<footer>One ship. One person. Yours. · <a href="../dev-control/" style="color:var(--gold)">Dev Control</a> · <a href="../command-tree/" style="color:var(--gold)">Command Tree</a></footer>
+<script>
+document.getElementById('q').addEventListener('input',e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('#t tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none')});
+</script>
+</body></html>
