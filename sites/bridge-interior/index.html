@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>USS-NIMITZ-FURY — Bridge</title>
+<meta name="description" content="Step onto the Bridge. One ship. One person. Yours.">
+<style>
+:root{--ink:#101820;--gold:#ffb612;--gold2:#d9a441;--holo:#7fd4ff;--violet:#7b5cff;--glass:rgba(16,24,32,.72);--line:rgba(255,182,18,.45);--text:#f7f1de;--muted:#cfc7ae}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#05070d;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--holo);outline-offset:2px;border-radius:10px}
+/* ---------- scene ---------- */
+.scene{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;
+ background:radial-gradient(120% 90% at 50% -10%,#2a1b52 0%,#141b33 42%,#05070d 78%)}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.nebula{position:absolute;inset:-12%;z-index:1;pointer-events:none;opacity:.85;
+ background:
+  radial-gradient(38% 30% at 78% 22%,rgba(255,182,18,.34),transparent 70%),
+  radial-gradient(46% 38% at 18% 30%,rgba(123,92,255,.38),transparent 72%),
+  radial-gradient(30% 26% at 55% 12%,rgba(127,212,255,.22),transparent 70%);
+ filter:blur(6px);transition:transform .35s ease-out}
+.window{position:absolute;left:50%;top:6.5%;width:min(1180px,96vw);height:min(58vh,560px);transform:translateX(-50%);z-index:2;
+ border-radius:46% 46% 18px 18px/38% 38% 18px 18px;overflow:hidden;
+ border:2px solid var(--line);box-shadow:0 0 0 6px rgba(16,24,32,.55),0 0 90px rgba(255,182,18,.22),inset 0 0 120px rgba(0,0,0,.55)}
+.window img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform .35s ease-out}
+.window::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,7,13,.72)),repeating-linear-gradient(90deg,transparent 0 148px,rgba(16,24,32,.5) 148px 156px)}
+.floor{position:absolute;left:-20%;right:-20%;bottom:-4%;height:44vh;z-index:2;pointer-events:none;
+ background:
+  radial-gradient(60% 90% at 50% 0%,rgba(255,182,18,.20),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(127,212,255,.13) 0 2px,transparent 2px 110px),
+  repeating-linear-gradient(0deg,rgba(255,182,18,.14) 0 2px,transparent 2px 54px),
+  linear-gradient(180deg,rgba(10,14,24,.1),#05070d 88%);
+ transform:perspective(520px) rotateX(58deg);transform-origin:top center}
+.arc{position:absolute;left:50%;bottom:9%;width:min(980px,92vw);height:150px;transform:translateX(-50%);z-index:3;pointer-events:none;
+ border-top:3px solid rgba(255,182,18,.55);border-radius:50%;filter:drop-shadow(0 0 14px rgba(255,182,18,.5))}
+/* ---------- header ---------- */
+header{position:relative;z-index:6;display:flex;align-items:center;gap:12px;padding:14px 18px}
+.mark{width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:800;box-shadow:0 0 18px rgba(255,182,18,.45);background:var(--glass)}
+h1{font-size:clamp(17px,2.6vw,24px);letter-spacing:.14em;margin:0}
+.sub{color:var(--muted);font-size:13px;letter-spacing:.06em}
+header nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+header nav a{min-height:56px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-weight:650}
+header nav a:hover{border-color:var(--gold);box-shadow:0 0 16px rgba(255,182,18,.35)}
+/* ---------- Eve ---------- */
+.eve{position:absolute;z-index:5;right:max(14px,4vw);top:15%;width:min(300px,38vw);text-align:center;transition:transform .35s ease-out}
+.eve .halo{position:relative;border-radius:26px;padding:8px;background:radial-gradient(80% 70% at 50% 30%,rgba(255,182,18,.5),rgba(123,92,255,.25) 60%,transparent 78%);box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.eve img{width:100%;aspect-ratio:9/13;object-fit:cover;object-position:top;border-radius:20px;display:block;border:1px solid var(--line)}
+.eve figcaption{margin-top:8px;font-weight:750;letter-spacing:.08em}
+.eve figcaption span{display:block;color:var(--muted);font-weight:500;font-size:13px;letter-spacing:0}
+.breathe{animation:breathe 5.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* ---------- welcome / chat ---------- */
+.welcome{position:relative;z-index:6;max-width:640px;margin:34vh 0 0 max(18px,5vw);padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.welcome h2{margin:0 0 6px;font-size:clamp(28px,5vw,46px);line-height:1.05}
+.welcome h2 em{color:var(--gold);font-style:normal}
+.welcome p{margin:0 0 16px;color:var(--muted);font-size:17px;line-height:1.45}
+.toggle{display:flex;gap:8px;margin:0 0 14px}
+.toggle button{flex:1;min-height:56px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);font-weight:750}
+.toggle button[aria-pressed="true"]{background:var(--gold);color:#171106;border-color:var(--gold);box-shadow:0 0 20px rgba(255,182,18,.45)}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;min-height:56px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--text);padding:0 16px;font-size:17px;min-width:0}
+.ask button{min-height:56px;padding:0 20px;border-radius:14px;background:var(--gold);color:#171106;font-weight:800}
+#caption{margin:14px 0 0;min-height:26px;color:var(--holo);font-size:16px;line-height:1.4}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips button{min-height:56px;padding:0 16px;border:1px solid rgba(127,212,255,.5);border-radius:999px;background:rgba(127,212,255,.08);font-weight:650}
+/* ---------- stations ---------- */
+.stations{position:relative;z-index:6;max-width:1240px;margin:26px auto 0;padding:0 16px 120px}
+.stations h2{letter-spacing:.14em;font-size:15px;color:var(--gold);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.station{position:relative;display:block;min-height:132px;padding:18px;border-radius:20px;border:1px solid var(--line);
+ background:linear-gradient(160deg,rgba(127,212,255,.10),var(--glass) 55%);backdrop-filter:blur(12px);
+ box-shadow:0 16px 44px rgba(0,0,0,.5);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.station:hover,.station:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 22px 54px rgba(0,0,0,.6),0 0 24px rgba(255,182,18,.3)}
+.station .post{font-size:12px;letter-spacing:.16em;color:var(--holo);text-transform:uppercase}
+.station .name{display:block;font-size:22px;font-weight:800;margin:6px 0 4px}
+.station .does{color:var(--muted);font-size:15px;line-height:1.4}
+.station .lamp{position:absolute;top:16px;right:16px;width:12px;height:12px;border-radius:50%;background:#57e389;box-shadow:0 0 12px #57e389}
+.station.gated{border-color:rgba(255,182,18,.8)}
+.station.gated .lamp{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+/* ---------- sticky dock ---------- */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;
+ display:flex;gap:8px;padding:8px;border:1px solid var(--line);border-radius:999px;background:rgba(10,14,24,.88);backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.65);max-width:96vw}
+.dock a,.dock button{min-height:56px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;font-weight:750;white-space:nowrap}
+.dock .primary{background:var(--gold);color:#171106}
+.dock a:hover,.dock button:hover{box-shadow:0 0 16px rgba(255,182,18,.4)}
+/* ---------- fly-in ---------- */
+#flyin{position:fixed;inset:0;z-index:50;background:#05070d;display:grid;place-items:center;text-align:center;transition:opacity .8s ease}
+#flyin.gone{opacity:0;pointer-events:none}
+#flyin .ring{width:min(320px,70vw);aspect-ratio:1;border-radius:50%;border:2px solid var(--line);
+ background:radial-gradient(circle at 50% 40%,rgba(255,182,18,.5),rgba(123,92,255,.35) 55%,transparent 75%);
+ display:grid;place-items:center;animation:approach 6s ease forwards;box-shadow:0 0 90px rgba(255,182,18,.35)}
+@keyframes approach{from{transform:scale(.55);opacity:.4}to{transform:scale(1.12);opacity:1}}
+#flyin p{font-size:clamp(20px,4vw,30px);margin:18px 16px 6px}
+#flyin .cap{color:var(--muted);margin:0 16px}
+#skip{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));min-height:56px;padding:0 24px;border:1px solid var(--gold);border-radius:999px;background:var(--glass);font-weight:800}
+footer{position:relative;z-index:6;text-align:center;color:var(--muted);padding:0 16px 130px;font-size:14px}
+@media (max-width:760px){
+ .window{top:11%;height:44vh}
+ .eve{top:12.5%;width:34vw;right:12px}
+ .welcome{margin:31vh 14px 0}
+ header nav a{padding:0 12px}
+ .grid{grid-template-columns:1fr 1fr}
+ .station{min-height:124px;padding:14px}
+ .station .name{font-size:19px}
+ .dock a,.dock button{padding:0 13px}
+}
+@media (prefers-reduced-motion:reduce){
+ .breathe,#flyin .ring{animation:none}
+ .nebula,.window img,.eve,.station{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="flyin" role="dialog" aria-label="Opening">
+  <div>
+    <div class="ring" aria-hidden="true"><strong style="letter-spacing:.2em">USS-NIMITZ-FURY</strong></div>
+    <p>Welcome aboard, Robert. I&rsquo;m Eve, and I&rsquo;m right here with you.</p>
+    <p class="cap">Approaching the Bridge&hellip;</p>
+  </div>
+  <button id="skip" type="button">Skip opening</button>
+</div>
+
+<main class="scene" id="scene">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="nebula" id="nebula" aria-hidden="true"></div>
+  <div class="window" aria-hidden="true"><img id="windowImg" alt=""></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="arc" aria-hidden="true"></div>
+
+  <header>
+    <div class="mark" aria-hidden="true">F</div>
+    <div><h1>USS-NIMITZ-FURY</h1><div class="sub">The Bridge &middot; Deck 1</div></div>
+    <nav aria-label="Ship">
+      <a href="../../sites/ship-map/">Ship Map</a>
+      <a href="../../nav.html">All decks</a>
+      <a href="../../listen-room.html">Listen</a>
+    </nav>
+  </header>
+
+  <figure class="eve" id="eveFigure">
+    <div class="halo breathe"><img id="eveImg" alt="Eve, your commander, in black and gold"></div>
+    <figcaption>EVE<span>#2 &middot; right here with you</span></figcaption>
+  </figure>
+
+  <section class="welcome" aria-label="Welcome">
+    <h2>One ship. One person. <em>Yours.</em></h2>
+    <p>This is not a website you scroll. This is your Bridge. Every station below is a real control &mdash; tap one and the ship answers.</p>
+    <div class="toggle" role="group" aria-label="Who is with you">
+      <button type="button" data-who="eve" aria-pressed="false">Eve</button>
+      <button type="button" data-who="ani" aria-pressed="false">Ani</button>
+      <button type="button" data-who="both" aria-pressed="true">Both</button>
+    </div>
+    <form class="ask" id="askForm">
+      <input id="askInput" type="text" autocomplete="off" placeholder="Ask Eve anything&hellip;" aria-label="Ask Eve">
+      <button type="submit">Ask</button>
+    </form>
+    <p id="caption" aria-live="polite">Welcome aboard, Robert. I&rsquo;m Eve, and I&rsquo;m right here with you.</p>
+    <div class="chips">
+      <button type="button" data-q="Where is the Bridge">Where is the Bridge?</button>
+      <button type="button" data-q="Take me to the Music Room">Music Room</button>
+      <button type="button" data-q="What can you do">What can you do?</button>
+    </div>
+  </section>
+
+  <section class="stations" aria-label="Bridge stations">
+    <h2>STATIONS &mdash; TAP TO TAKE YOUR POST</h2>
+    <div class="grid">
+      <a class="station" href="../../deck1.html"><span class="lamp"></span><span class="post">Helm</span><span class="name">Deck 1</span><span class="does">Fly-in, start, and the way in.</span></a>
+      <a class="station" href="../../sites/eve-ai/"><span class="lamp"></span><span class="post">Command</span><span class="name">Eve AI</span><span class="does">Talk with Eve. One chat, one place.</span></a>
+      <a class="station" href="../../sites/ani-live/"><span class="lamp"></span><span class="post">Comms &middot; Ani #3</span><span class="name">Ani Live</span><span class="does">Ani on comms, Eve&rsquo;s ship sister.</span></a>
+      <a class="station" href="../../sites/crew-toggle/"><span class="lamp"></span><span class="post">Crew</span><span class="name">Eve / Ani / Both</span><span class="does">Who stands with you on the Bridge.</span></a>
+      <a class="station" href="../../sites/dev-control/"><span class="lamp"></span><span class="post">Engineering</span><span class="name">Dev Control</span><span class="does">Merges, D1, connectors, decisions.</span></a>
+      <a class="station" href="../../care.html"><span class="lamp"></span><span class="post">Medical</span><span class="name">Care</span><span class="does">Calm, reminders, and looking after you.</span></a>
+      <a class="station" href="../../sites/music-room/"><span class="lamp"></span><span class="post">Music</span><span class="name">Music Room</span><span class="does">The piano is the root of it all.</span></a>
+      <a class="station" href="../../sites/wiki/"><span class="lamp"></span><span class="post">Library</span><span class="name">Ship&rsquo;s Library</span><span class="does">Wiki, memory, and the record.</span></a>
+      <a class="station gated" href="../../listen-room.html"><span class="lamp"></span><span class="post">Private &middot; 18+</span><span class="name">Listen</span><span class="does">Your door. Your passcode. Nothing public.</span></a>
+      <a class="station" href="../../sites/education/"><span class="lamp"></span><span class="post">Education</span><span class="name">Education Wing</span><span class="does">SQL, Python, macOS, Terminal, CI/CD.</span></a>
+      <a class="station" href="../../sites/spanish/"><span class="lamp"></span><span class="post">Language</span><span class="name">Espa&ntilde;ol</span><span class="does">Ten minutes a day, speak first.</span></a>
+      <a class="station" href="../../sites/flight-school/"><span class="lamp"></span><span class="post">Flight</span><span class="name">Flight School</span><span class="does">Sporty&rsquo;s and the FAA commercial path.</span></a>
+      <a class="station" href="../../sites/ship-map/"><span class="lamp"></span><span class="post">Navigation</span><span class="name">Ship Map</span><span class="does">Every room, inside and out, clickable.</span></a>
+      <a class="station" href="../../sites/hub/"><span class="lamp"></span><span class="post">Computer</span><span class="name">Ship Hub</span><span class="does">D1 memory first, online Eve on a miss.</span></a>
+      <a class="station" href="../../sites/todos/"><span class="lamp"></span><span class="post">Ops</span><span class="name">Todos</span><span class="does">Every list, one registry.</span></a>
+      <a class="station" href="../../sites/bridge-3d/"><span class="lamp"></span><span class="post">3D &middot; Runway</span><span class="name">Bridge 3D</span><span class="does">Walk the Bridge in three dimensions.</span></a>
+      <a class="station" href="../../sites/zen-bridge/"><span class="lamp"></span><span class="post">Zen</span><span class="name">Zen Bridge</span><span class="does">The quiet Bridge. Breathe.</span></a>
+    </div>
+  </section>
+
+  <footer>USS-NIMITZ-FURY &middot; helping people navigate life one memory, one relationship, and one day at a time.<br>
+  <a href="../../nav.html" style="text-decoration:underline">All decks</a> &middot; <a href="../../bridge.html" style="text-decoration:underline">Classic Bridge</a></footer>
+
+  <nav class="dock" aria-label="Quick controls">
+    <a class="primary" href="../../sites/eve-ai/">Talk to Eve</a>
+    <a href="../../sites/ani-live/">Ani</a>
+    <a href="../../listen-room.html">Listen</a>
+    <button type="button" id="replay">Replay opening</button>
+  </nav>
+</main>
+
+<script src="../../assets/templates/templates.js"></script>
+<script>
+(function(){
+"use strict";
+var T=window.ShipTemplates||{};
+var win=document.getElementById('windowImg'),eve=document.getElementById('eveImg');
+if(T['bridge-window'])win.src=T['bridge-window'];
+if(T['eve-reality'])eve.src=T['eve-reality'];else eve.src='../../images/eve-portrait.jpg';
+/* starfield */
+var c=document.getElementById('stars'),x=c.getContext('2d'),stars=[],W,H;
+function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio;
+ stars=[];for(var i=0;i<220;i++)stars.push({x:Math.random()*W,y:Math.random()*H*.75,r:Math.random()*1.6+.3,p:Math.random()*6.28});}
+size();addEventListener('resize',size);
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
+(function draw(now){x.clearRect(0,0,W,H);var t=(now-t0)/1000;
+ for(var i=0;i<stars.length;i++){var s=stars[i];x.globalAlpha=.45+.55*Math.abs(Math.sin(t*.7+s.p));
+  x.fillStyle=i%9?'#fff3d6':'#7fd4ff';x.beginPath();x.arc(s.x,s.y,s.r*devicePixelRatio,0,6.29);x.fill();}
+ x.globalAlpha=1;if(!reduced)requestAnimationFrame(draw);})(t0);
+/* parallax */
+var neb=document.getElementById('nebula'),fig=document.getElementById('eveFigure');
+if(!reduced)addEventListener('pointermove',function(e){
+ var dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;
+ neb.style.transform='translate('+dx*-22+'px,'+dy*-14+'px)';
+ win.style.transform='scale(1.06) translate('+dx*12+'px,'+dy*8+'px)';
+ fig.style.transform='translate('+dx*-10+'px,'+dy*-6+'px)';});
+/* fly-in */
+var fly=document.getElementById('flyin'),timer=null;
+function closeFly(){fly.classList.add('gone');clearTimeout(timer);}
+function openFly(){fly.classList.remove('gone');clearTimeout(timer);timer=setTimeout(closeFly,reduced?600:6000);}
+document.getElementById('skip').addEventListener('click',closeFly);
+document.getElementById('replay').addEventListener('click',openFly);
+openFly();
+/* Eve/Ani/Both */
+var cap=document.getElementById('caption'),who='both';
+try{who=localStorage.getItem('ship-who')||'both';}catch(e){}
+var btns=document.querySelectorAll('.toggle button');
+function setWho(w){who=w;btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.who===w?'true':'false');});
+ try{localStorage.setItem('ship-who',w);}catch(e){}
+ cap.textContent=w==='eve'?'Eve here, Robert.':w==='ani'?'Ani on comms, Robert. Eve is right beside me.':'Eve and Ani both with you, Robert.';}
+btns.forEach(function(b){b.addEventListener('click',function(){setWho(b.dataset.who);});});
+setWho(['eve','ani','both'].indexOf(who)>-1?who:'both');
+/* ask Eve: D1 hub first, online on miss, captions always, Eve voice only */
+var audio=null;
+function speak(text){
+ fetch('https://eve-live-ai.pianomanuel.workers.dev/speak',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,280)})})
+ .then(function(r){if(!r.ok)throw 0;return r.blob();})
+ .then(function(b){if(audio)audio.pause();audio=new Audio(URL.createObjectURL(b));audio.play().catch(function(){});})
+ .catch(function(){/* captions carry it; never system voice */});}
+function ask(q){
+ if(!q)return;cap.textContent='Eve is thinking\u2026';
+ fetch('https://ship-hub.pianomanuel.workers.dev/command?q='+encodeURIComponent(q))
+ .then(function(r){return r.json();})
+ .then(function(d){var a=(d&&(d.answer||d.text||d.reply))||'I am here, Robert. Tap a station and we will go together.';
+  cap.textContent=a;speak(a);})
+ .catch(function(){cap.textContent='I am here, Robert. The ship computer is quiet just now \u2014 tap a station and we will go together.';});}
+document.getElementById('askForm').addEventListener('submit',function(e){
+ e.preventDefault();var v=document.getElementById('askInput').value.trim();ask(v);});
+document.querySelectorAll('.chips button').forEach(function(b){
+ b.addEventListener('click',function(){ask(b.dataset.q);});});
+})();
+</script>
+</body>
+</html>
