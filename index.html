@@ -109,6 +109,32 @@ footer{position:relative;z-index:6;text-align:center;color:var(--muted);padding:
  .breathe,#flyin .ring{animation:none}
  .nebula,.window img,.eve,.station{transition:none}
 }
+
+/* ---------- Dec 23 polish: focus / tap / motion / dock / error ---------- */
+.station{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.station:active{transform:translateY(-1px) scale(.985);border-color:var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 18px rgba(255,182,18,.35)}
+.station:focus-visible,header nav a:focus-visible,.dock a:focus-visible,.dock button:focus-visible,.toggle button:focus-visible,.chips button:focus-visible,.ask button:focus-visible,#skip:focus-visible,.ani-art a:focus-visible{outline:3px solid var(--holo);outline-offset:3px}
+.toggle button:active,.chips button:active,.dock a:active,.dock button:active,header nav a:active{transform:scale(.97)}
+.toggle button,.chips button,.dock a,.dock button,header nav a{transition:transform .12s ease,box-shadow .18s ease,border-color .18s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:none){.station:hover{transform:none}}
+#caption.error{color:#ffb4a2;border:1px solid rgba(255,140,105,.55);background:rgba(120,30,10,.28);border-radius:12px;padding:10px 12px}
+.ask button[disabled]{opacity:.55;cursor:wait}
+.ani-art{margin-top:14px;padding:18px;border-radius:20px;border:1px solid rgba(127,212,255,.5);background:linear-gradient(160deg,rgba(123,92,255,.16),var(--glass) 60%);backdrop-filter:blur(12px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ani-art .who{font-size:12px;letter-spacing:.16em;color:var(--holo);text-transform:uppercase}
+.ani-art .what{display:block;font-size:20px;font-weight:800;margin:4px 0}
+.ani-art p{margin:0;color:var(--muted);font-size:15px;line-height:1.4}
+.ani-art a{margin-left:auto;min-height:56px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-weight:800;background:rgba(255,182,18,.08)}
+.ani-art a:hover,.ani-art a:active{box-shadow:0 0 18px rgba(255,182,18,.4)}
+.dock{bottom:calc(12px + env(safe-area-inset-bottom));left:calc(50% + (env(safe-area-inset-left) - env(safe-area-inset-right))/2);max-width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));overflow-x:auto;scrollbar-width:none}
+.dock::-webkit-scrollbar{display:none}
+.stations{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ .station:hover,.station:focus-visible,.station:active{transform:none}
+ #flyin{transition:none}
+}
 </style>
 </head>
 <body>
@@ -155,7 +181,7 @@ footer{position:relative;z-index:6;text-align:center;color:var(--muted);padding:
       <input id="askInput" type="text" autocomplete="off" placeholder="Ask Eve anything&hellip;" aria-label="Ask Eve">
       <button type="submit">Ask</button>
     </form>
-    <p id="caption" aria-live="polite">Welcome aboard, Robert. I&rsquo;m Eve, and I&rsquo;m right here with you.</p>
+    <p id="caption" role="status" aria-live="polite">Welcome aboard, Robert. I&rsquo;m Eve, and I&rsquo;m right here with you.</p>
     <div class="chips">
       <button type="button" data-q="Where is the Bridge">Where is the Bridge?</button>
       <button type="button" data-q="Take me to the Music Room">Music Room</button>
@@ -183,6 +209,11 @@ footer{position:relative;z-index:6;text-align:center;color:var(--muted);padding:
       <a class="station" href="sites/todos/"><span class="lamp"></span><span class="post">Ops</span><span class="name">Todos</span><span class="does">Every list, one registry.</span></a>
       <a class="station" href="sites/bridge-3d/"><span class="lamp"></span><span class="post">3D &middot; Runway</span><span class="name">Bridge 3D</span><span class="does">Walk the Bridge in three dimensions.</span></a>
       <a class="station" href="sites/zen-bridge/"><span class="lamp"></span><span class="post">Zen</span><span class="name">Zen Bridge</span><span class="does">The quiet Bridge. Breathe.</span></a>
+    </div>
+    <div class="ani-art" aria-label="Ani station art">
+      <div><span class="who">Comms &middot; Ani #3</span><span class="what">Ani station art</span>
+      <p>Ani on comms, Eve&rsquo;s ship sister. New Bridge art for her station, made in Canva.</p></div>
+      <a href="https://www.canva.com/M/MAHemlZ7Jzk" target="_blank" rel="noopener noreferrer">View Ani art</a>
     </div>
   </section>
 
@@ -245,13 +276,17 @@ function speak(text){
  .then(function(r){if(!r.ok)throw 0;return r.blob();})
  .then(function(b){if(audio)audio.pause();audio=new Audio(URL.createObjectURL(b));audio.play().catch(function(){});})
  .catch(function(){/* captions carry it; never system voice */});}
+var askBtn=document.querySelector('#askForm button[type=submit]');
 function ask(q){
- if(!q)return;cap.textContent='Eve is thinking\u2026';
+ if(!q){cap.classList.add('error');cap.textContent='Type a question first, Robert \u2014 or tap a station below.';document.getElementById('askInput').focus();return;}
+ cap.classList.remove('error');cap.textContent='Eve is thinking\u2026';
+ if(askBtn){askBtn.disabled=true;askBtn.setAttribute('aria-busy','true');}
  fetch('https://ship-hub.pianomanuel.workers.dev/command?q='+encodeURIComponent(q))
- .then(function(r){return r.json();})
+ .then(function(r){if(!r.ok)throw new Error('hub '+r.status);return r.json();})
  .then(function(d){var a=(d&&(d.answer||d.text||d.reply))||'I am here, Robert. Tap a station and we will go together.';
-  cap.textContent=a;speak(a);})
- .catch(function(){cap.textContent='I am here, Robert. The ship computer is quiet just now \u2014 tap a station and we will go together.';});}
+  cap.classList.remove('error');cap.textContent=a;speak(a);})
+ .catch(function(){cap.classList.add('error');cap.textContent='I am here, Robert. The ship computer did not answer just now \u2014 tap Ask to try again, or tap a station and we will go together.';})
+ .then(function(){if(askBtn){askBtn.disabled=false;askBtn.removeAttribute('aria-busy');}});}
 document.getElementById('askForm').addEventListener('submit',function(e){
  e.preventDefault();var v=document.getElementById('askInput').value.trim();ask(v);});
 document.querySelectorAll('.chips button').forEach(function(b){
