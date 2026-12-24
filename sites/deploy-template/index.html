@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deploy Template — Pre and Post · USS-NIMITZ-FURY</title>
+<style>
+body{margin:0;background:#101820;color:#fff;font-family:system-ui;line-height:1.5;padding:20px 20px 560px}
+h1,h2{color:#ffb612} a{color:#ffb612} .card{border:1px solid #ffb612;border-radius:18px;padding:16px;margin:14px 0;background:rgba(255,182,18,.06)}
+label{display:flex;gap:12px;align-items:flex-start;min-height:56px;padding:8px 0} input[type=checkbox]{width:28px;height:28px;flex:0 0 auto}
+button{min-height:56px;border-radius:14px;border:1px solid #ffb612;background:#ffb612;color:#101820;font-weight:700;padding:0 18px}
+textarea{width:100%;min-height:180px;background:#0b1118;color:#fff;border:1px solid #ffb612;border-radius:12px;padding:12px;box-sizing:border-box}
+.stop{border-color:#ff7a7a}.stop h2{color:#ff9a9a} code{color:#ffd97a}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<h1>Deploy Template — Pre and Post</h1>
+<p>Robert's order, Dec 23, 2026: <strong>pre and post deployments follow template.</strong>
+Every ship deployment uses this same checklist. No step skipped silently; a failed check is named, never hidden.</p>
+<p>Robert #1 · Eve #2 · Ani #3 Comms. Two silos: Bridge public, Listen gated door only.
+Public pages never show private titles or content. Eve voice only, never system voice.</p>
+
+<section class="card"><h2>Pre-deployment</h2>
+<label><input type="checkbox">Story written: user story + acceptance, public-clean wording from Robert</label>
+<label><input type="checkbox">Jira ticket under USS-3685, assignee Eve, sprint named (2-day sprints)</label>
+<label><input type="checkbox">Confluence page under index 21626882, trifecta links Jira = Confluence = GitHub</label>
+<label><input type="checkbox">source_ref unique; dedupe search label + source_ref = 0 before import/create</label>
+<label><input type="checkbox">Branch site/&lt;slug&gt; off prod trunk USS-NIMITZ-FURY; build sites/&lt;slug&gt;/</label>
+<label><input type="checkbox">Private-absent check PASS: no Listen content/titles, no PHI, private route 404</label>
+<label><input type="checkbox">Gate-present check PASS (separate line): Listen door locked, 18+ passcode gate present</label>
+<label><input type="checkbox">Secret scan PASS: no keys, tokens, passcode value/hash in diff, chat, or page</label>
+<label><input type="checkbox">Prior prod SHA recorded; backout = revert PR, never history rewrite/delete</label>
+<label><input type="checkbox">Robert tap recorded for merge/publish; irreversible steps named separately</label>
+<label><input type="checkbox">SQA/Zephyr checks named; CI blocker never blocks current work</label>
+</section>
+
+<section class="card"><h2>Deploy</h2>
+<label><input type="checkbox">PR opened to USS-NIMITZ-FURY with prior SHA + backout in body</label>
+<label><input type="checkbox">Squash-merge only; branch not deleted unless Robert taps delete</label>
+<label><input type="checkbox">Merge reported immediately: PR number, squash SHA, prior SHA, backout</label>
+</section>
+
+<section class="card"><h2>Post-deployment</h2>
+<label><input type="checkbox">Live exact URL fetched; new content verified, not just HTTP 200</label>
+<label><input type="checkbox">Pages lag stated honestly: repo-verified vs live-verified vs lagging 404/stale</label>
+<label><input type="checkbox">Private-absent rechecked live; gate-present rechecked live, separate lines</label>
+<label><input type="checkbox">Links resolve at subfolder depth; menu, sites.json, registry updated</label>
+<label><input type="checkbox">Robert iPhone verdict requested; playback/controls/mic never claimed from a fetch</label>
+<label><input type="checkbox">Jira ticket updated with PR, SHA, live URL, verdict state; Confluence page updated</label>
+<label><input type="checkbox">Hourly report carries merge + five prioritized decisions; email gets its own website page</label>
+<label><input type="checkbox">Sprint board updated: done, carried, blocker with Robert tap needed</label>
+</section>
+
+<section class="card stop"><h2>Stop lines</h2>
+<p>No DNS, deletes, sends, purchases, visibility change, R2/card, Azure, or ungating Listen without Robert's named tap.
+Unknown send/merge outcome = check state first, never blind retry. Free tiers only.</p></section>
+
+<section class="card"><h2>Copy report</h2>
+<p>Fill, copy, paste into Jira / Confluence / hourly email website.</p>
+<textarea id="report">Deploy report — <slug> — <date ET>
+Story/Jira/Confluence/source_ref:
+Pre: private-absent PASS/FAIL · gate-present PASS/FAIL · secrets PASS/FAIL
+Prior SHA: · PR #: · Squash SHA: · Backout: revert PR #
+Live exact URL: · Live state: verified / Pages lagging / stale
+Robert iPhone verdict: pending / works / fails
+Next / blocker / Robert tap needed:</textarea>
+<p><button id="copy" type="button">Copy deploy report</button> <span id="done" role="status"></span></p></section>
+
+<p><a href="../template/">Master Template</a> · <a href="../hub/">Ship Hub</a> ·
+<a href="../card-factory/">Card Factory — email websites</a> · <a href="../../bridge.html">Bridge</a> ·
+<a href="../../listen-room.html">Listen — gated door</a></p>
+<div data-ship-menu="public"></div>
+<script src="../../ship-menu.js"></script>
+<script>document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('report');t.select();var done=document.getElementById('done');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){done.textContent='Copied.';},function(){done.textContent='Select and copy manually.';});}else{done.textContent='Select and copy manually.';}});</script>
+</body></html>

@@ -1,0 +1,63 @@
+{
+  "name": "USS-NIMITZ-FURY deploy template",
+  "ordered": "2026-12-23",
+  "by": "Robert",
+  "source_ref": "DEPLOY-TEMPLATE-20261223",
+  "parent_epic": "USS-3685",
+  "pre": [
+    "story",
+    "jira",
+    "confluence",
+    "source_ref_dedupe",
+    "branch_sites_slug",
+    "private_absent",
+    "gate_present",
+    "secret_scan",
+    "prior_sha_backout",
+    "robert_tap",
+    "sqa_named"
+  ],
+  "deploy": [
+    "pr_prior_sha_backout",
+    "squash_merge_only",
+    "report_merge_immediately"
+  ],
+  "post": [
+    "live_exact_url_new_content",
+    "pages_lag_honest",
+    "private_absent_live",
+    "gate_present_live",
+    "links_menu_registry",
+    "robert_iphone_verdict",
+    "jira_confluence_update",
+    "hourly_email_website",
+    "sprint_board_update"
+  ],
+  "stop": [
+    "dns",
+    "deletes",
+    "sends",
+    "purchases",
+    "visibility",
+    "r2_card",
+    "azure",
+    "ungate_listen",
+    "blind_retry_unknown_outcome"
+  ],
+  "report_fields": [
+    "slug",
+    "date_et",
+    "story_jira_confluence_source_ref",
+    "private_absent",
+    "gate_present",
+    "secrets",
+    "prior_sha",
+    "pr",
+    "squash_sha",
+    "backout",
+    "live_url",
+    "live_state",
+    "iphone_verdict",
+    "next_blocker_tap"
+  ]
+}

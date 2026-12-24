@@ -62,3 +62,15 @@ development. No open-ended decision asks when three taps can carry it.
   built after unlock.
 - Cloudflare clone route: free Pages/Workers/D1, no DNS change until
   Robert taps cutover.
+
+## Deploy template rule (Dec 23, 2026)
+
+Pre and post deployments follow template: `DEPLOY-TEMPLATE.md` +
+`sites/deploy-template/` + `sites/deploy-template/checklist.json`.
+Pre: story, Jira USS-3685, Confluence 21626882, source_ref dedupe,
+private-absent and gate-present as separate checks, secret scan,
+prior SHA, backout, Robert tap. Post: squash-merge report, live
+exact URL with Pages lag stated honestly, Robert iPhone verdict,
+Jira/Confluence update, hourly report with its own email website,
+sprint board update. Sprints are 2-day; email factory pages carry
+the deploy report.
