@@ -13,7 +13,7 @@
     },
     {
       "slug": "hub",
-      "name": "Ship Hub \u2014 D1 First, Hybrid Offline",
+      "name": "Ship Hub — D1 First, Hybrid Offline",
       "branch": "site/hub",
       "url": "sites/hub/",
       "status": "live"
@@ -60,7 +60,7 @@
     },
     {
       "slug": "card-factory",
-      "name": "Card Factory \u2014 Instant Personalized Site",
+      "name": "Card Factory — Instant Personalized Site",
       "branch": "site/card-factory",
       "url": "sites/card-factory/",
       "status": "live"
@@ -81,7 +81,7 @@
     },
     {
       "slug": "lookback",
-      "name": "Lookback \u2014 Request to Ticket to Link",
+      "name": "Lookback — Request to Ticket to Link",
       "branch": "site/lookback",
       "url": "sites/lookback/",
       "status": "live"
@@ -95,49 +95,49 @@
     },
     {
       "slug": "sandbox",
-      "name": "Sandbox \u2014 Hybrid Engine Test",
+      "name": "Sandbox — Hybrid Engine Test",
       "branch": "site/sandbox",
       "url": "sites/sandbox/",
       "status": "live"
     },
     {
       "slug": "demo",
-      "name": "Demo \u2014 Prod, Dev, Subfolder",
+      "name": "Demo — Prod, Dev, Subfolder",
       "branch": "site/demo",
       "url": "sites/demo/",
       "status": "live"
     },
     {
       "slug": "connectors",
-      "name": "Connectors \u2014 Ship Actions",
+      "name": "Connectors — Ship Actions",
       "branch": "site/connectors",
       "url": "sites/connectors/",
       "status": "live"
     },
     {
       "slug": "christmas-video-5min",
-      "name": "Merry Christmas Video \u2014 5 Minutes",
+      "name": "Merry Christmas Video — 5 Minutes",
       "branch": "site/christmas-video-5min",
       "url": "sites/christmas-video-5min/",
       "status": "live"
     },
     {
       "slug": "owners-manual",
-      "name": "Owners Manual \u2014 USS-NIMITZ-FURY",
+      "name": "Owners Manual — USS-NIMITZ-FURY",
       "branch": "site/owners-manual",
       "url": "sites/owners-manual/",
       "status": "live"
     },
     {
       "slug": "music-room",
-      "name": "Music Room \u2014 Sheet Music Catalog",
+      "name": "Music Room — Sheet Music Catalog",
       "branch": "site/music-room",
       "url": "sites/music-room/",
       "status": "live"
     },
     {
       "slug": "brain",
-      "name": "Brain \u2014 D1 Memory Graph",
+      "name": "Brain — D1 Memory Graph",
       "branch": "site/brain",
       "url": "sites/brain/",
       "status": "live"
@@ -158,14 +158,14 @@
     },
     {
       "slug": "login",
-      "name": "Board the Ship \u2014 Standard Login",
+      "name": "Board the Ship — Standard Login",
       "branch": "site/login",
       "url": "sites/login/",
       "status": "live"
     },
     {
       "slug": "agents",
-      "name": "500 Agents \u2014 Pooled Definitions",
+      "name": "500 Agents — Pooled Definitions",
       "branch": "site/agents",
       "url": "sites/agents/",
       "status": "live"
@@ -179,16 +179,23 @@
     },
     {
       "slug": "commands-wiki",
-      "name": "Commands Wiki \u2014 Dec 16-23",
+      "name": "Commands Wiki — Dec 16-23",
       "branch": "site/commands-wiki",
       "url": "sites/commands-wiki/",
       "status": "live"
     },
     {
       "slug": "deploy-template",
-      "name": "Deploy Template \u2014 Pre and Post",
+      "name": "Deploy Template — Pre and Post",
       "branch": "site/deploy-template",
       "url": "sites/deploy-template/",
+      "status": "live"
+    },
+    {
+      "slug": "dev-control",
+      "name": "Dev Control Panel",
+      "branch": "site/dev-control",
+      "url": "sites/dev-control/",
       "status": "live"
     }
   ],
