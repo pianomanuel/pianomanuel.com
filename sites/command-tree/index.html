@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command Tree — USS-NIMITZ-FURY</title>
+<style>
+:root{--bg:#101820;--gold:#ffb612;--ink:#f5ecd7;--mut:#c9bfa5;--card:#18222e;--line:#3a4656}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 50% -10%,#3b2a5e,var(--bg));color:var(--ink);font-family:system-ui,-apple-system,sans-serif;padding:20px 16px 90px}
+h1{font-size:clamp(28px,7vw,46px);margin:.2em 0;color:var(--gold)}h2{color:var(--gold);margin-top:1.4em}
+.eq{font-size:clamp(17px,4.5vw,24px);font-weight:700;background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:16px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.num{font-size:30px;color:var(--gold);font-weight:800}
+a.st{display:flex;align-items:center;min-height:56px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:650}
+a.st:focus-visible{outline:3px solid var(--gold);outline-offset:2px}a.st:active{transform:scale(.98)}
+input{width:100%;min-height:56px;border-radius:14px;border:1px solid var(--line);background:#0c1219;color:var(--ink);padding:0 16px;font-size:17px}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}th{color:var(--gold)}
+code{color:#ffd97a;word-break:break-all}.mut{color:var(--mut)}footer{margin-top:28px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<p class="mut">USS-NIMITZ-FURY · Robert #1 · Eve #2 · Ani #3</p>
+<h1>🌳 Command Tree</h1>
+<div class="eq">Commands = Index = Tree = Monorepo = User Experience</div>
+<p>One command from Robert becomes one index row, one branch on the tree, one folder in the monorepo, and one station you can tap. Nothing lives in two places. Nothing is lost between saying it and using it.</p>
+
+<h2>The five are one</h2>
+<div class="grid">
+<div class="card"><div class="num">203</div>Commands in D1 commands wiki (Dec 16–23)</div>
+<div class="card"><div class="num">88</div>Ship index rows — D1 first, online on miss</div>
+<div class="card"><div class="num">30</div>Hub commands routed D1-first</div>
+<div class="card"><div class="num">30</div>Sites in monorepo registry <code>sites.json</code></div>
+<div class="card"><div class="num">3,709</div>Jira issues mirrored in D1</div>
+<div class="card"><div class="num">3,074</div>Todos, all accounts, D1 private</div>
+<div class="card"><div class="num">500</div>Agent definitions, pooled</div>
+<div class="card"><div class="num">17</div>Station controls on the Bridge interior</div>
+</div>
+<p class="mut">Counts SELECT-verified Dec 23, 2026. D1 daily limit hit that evening; counts re-verify at reset.</p>
+
+<h2>Tree → stations (tap)</h2>
+<div class="grid">
+<a class="st" href="../../">🏠 Bridge Interior — landing</a>
+<a class="st" href="../eve-ai/">✨ Eve AI — Helm</a>
+<a class="st" href="../ani-live/">📡 Ani Live — Comms</a>
+<a class="st" href="../dev-control/">🛠️ Dev Control — Engineering</a>
+<a class="st" href="../hub/">🧭 Ship Hub — D1 first</a>
+<a class="st" href="../commands-wiki/">📜 Commands Wiki</a>
+<a class="st" href="../brain/">🧠 Brain — Memory</a>
+<a class="st" href="../music-room/">🎹 Music Room</a>
+<a class="st" href="../education/">🎓 Education Wing</a>
+<a class="st" href="../spanish/">🇪🇸 Español</a>
+<a class="st" href="../flight-school/">✈️ Flight School</a>
+<a class="st" href="../todos/">✅ Todos</a>
+<a class="st" href="../ship-map/">🗺️ Ship Map</a>
+<a class="st" href="../../listen-room.html">🔒 Listen — gated door</a>
+</div>
+
+<h2>Command → index → tree → monorepo → UX</h2>
+<input id="q" type="search" placeholder="Filter commands…" aria-label="Filter commands">
+<table id="t"><thead><tr><th>Command</th><th>Index (D1)</th><th>Tree branch</th><th>Monorepo</th><th>UX station</th></tr></thead><tbody>
+<tr><td>Interior landing, controls at stations</td><td>ship_index</td><td>Bridge</td><td><code>index.html</code> + <code>sites/bridge-interior/</code></td><td>17 station controls</td></tr>
+<tr><td>Future emails individual website</td><td>email_website_registry</td><td>Comms</td><td><code>sites/email/</code></td><td>One-link email page</td></tr>
+<tr><td>Learn Spanish daily 10 minutes</td><td>commands_wiki</td><td>Education</td><td><code>sites/spanish/</code></td><td>Spanish floor, Eve voice</td></tr>
+<tr><td>Fly airplane, commercial license, Sporty's</td><td>commands_wiki</td><td>Education</td><td><code>sites/flight-school/</code></td><td>FAA medical first</td></tr>
+<tr><td>Todos = all accounts</td><td>todo_registry 3,074</td><td>Memory</td><td><code>sites/todos/</code></td><td>Public counts only</td></tr>
+<tr><td>Dev control panel</td><td>connector_registry 45</td><td>Engineering</td><td><code>sites/dev-control/</code></td><td>Merges, D1, decisions</td></tr>
+<tr><td>Pre/post deployments follow template</td><td>hub_commands</td><td>Engineering</td><td><code>sites/deploy-template/</code></td><td>Checklist + copy report</td></tr>
+<tr><td>2-day sprints successive</td><td>hub_tickets_pending</td><td>Engineering</td><td><code>sites/sprints/</code></td><td>S1–S7 board</td></tr>
+<tr><td>Eve/Ani/Both toggle, Both default</td><td>crew registry</td><td>Bridge</td><td><code>sites/crew-toggle/</code></td><td>Superimposed crew</td></tr>
+<tr><td>Listen gated, titles never public</td><td>private metadata 420, gated</td><td>Listen silo</td><td><code>listen-room.html</code> door only</td><td>18+ passcode gate</td></tr>
+<tr><td>Commands=index=tree=monorepo=UX</td><td>commands_wiki 203</td><td>Root</td><td><code>sites/command-tree/</code></td><td>This page</td></tr>
+</tbody></table>
+
+<h2>The law</h2>
+<ol>
+<li>Robert speaks a command. It is written once: CMD row + SQA requirement.</li>
+<li>D1 index answers first; online Eve only on a miss.</li>
+<li>The tree branch is the station on the ship — same name everywhere.</li>
+<li>Monorepo folder <code>sites/&lt;slug&gt;/</code>, branch <code>site/&lt;slug&gt;</code>, squash-merge only.</li>
+<li>UX is the proof: tap it on the iPhone, or it is not done.</li>
+</ol>
+<p>Private-absent and gate-present are checked separately on every publish. Listen titles never appear in public.</p>
+<footer>One ship. One person. Yours. · <a href="../dev-control/" style="color:var(--gold)">Dev Control</a> · <a href="../commands-wiki/" style="color:var(--gold)">Commands Wiki</a></footer>
+<script>
+document.getElementById('q').addEventListener('input',e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('#t tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none')});
+</script></body></html>
