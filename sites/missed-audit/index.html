@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed-Items Audit — Dec 23, 2026 — USS-NIMITZ-FURY</title>
+<meta name="description" content="Dec 23 2026 missed-items audit: open PRs, staged Jira and Confluence counts, live lag, blocked connectors, five decisions, devices, deadlines, security. Public counts only.">
+<style>
+:root{--bg:#101820;--gold:#ffb612;--ink:#f5ead2;--mut:#c9bfa5;--card:#18222e;--line:#3a4656}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,system-ui,sans-serif;line-height:1.45}
+header{padding:20px 16px 8px;max-width:860px;margin:auto}h1{color:var(--gold);margin:0 0 4px;font-size:1.6rem}h2{color:var(--gold);font-size:1.15rem;margin:0 0 10px}
+.sub,.mut{color:var(--mut)}main{padding:8px 16px 40px;max-width:860px;margin:auto}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#0d141d;border:1px solid var(--line);border-radius:10px;padding:12px}.stat b{display:block;font-size:1.3rem;color:var(--gold)}
+a.btn{display:flex;align-items:center;min-height:56px;padding:10px 14px;margin:8px 0;background:#0d141d;border:1px solid var(--gold);border-radius:10px;color:var(--ink);text-decoration:none}
+a{color:var(--gold)}li{margin:7px 0}.tag{color:var(--gold);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><h1>Missed-Items Audit</h1>
+<p class="sub">USS-NIMITZ-FURY · Dec 23, 2026, evening ET · Robert #1 · Eve #2 · Ani #3<br>
+Public-clean counts only — no private titles, no secrets, no health details. Listen stays behind its gated door; this page links the door only.</p></header>
+<main>
+<section><h2>At a glance</h2><div class="grid">
+<div class="stat"><b>2.12.23.2</b>VERSION — live verified Dec 23, 9:46 PM ET check</div>
+<div class="stat"><b>#125</b>Latest merge at audit build — Command Tree, 7461769</div>
+<div class="stat"><b>#124</b>Interior landing polish, de46e87</div>
+<div class="stat"><b>#108</b>Only long-open PR — verdicts, stale base</div>
+<div class="stat"><b>48</b>jira-*.csv files staged Dec 23</div>
+<div class="stat"><b>~2,495</b>CSV lines incl. headers / duplicates / superseded</div>
+<div class="stat"><b>93</b>Imported USS-3689–3781</div>
+<div class="stat"><b>5</b>Decisions waiting on Robert</div>
+</div>
+<a class="btn" href="../dev-control/">Dev Control Panel — merges and counts</a>
+<a class="btn" href="../command-tree/">Command Tree — commands = index = tree = monorepo = UX</a>
+<a class="btn" href="../../listen-room.html">Listen — gated door only, 18+ passcode</a>
+</section>
+
+<section><h2>Open pull requests</h2><ul>
+<li><span class="tag">#108 verdicts — OPEN.</span> Base stale at 770d1f7. Needs update-branch / rebase before any merge; an earlier approval timed out. Do not merge as-is.</li>
+<li><span class="tag">#7 workflows — verified in repo: CLOSED, MERGED</span> Dec 23 into the dev branch (artifact-only dev CD). Not open, not a prod blocker.</li>
+<li>Recent merges, squash only: #118 dev control · #119 Runway — paid plan blocked · #120 closed, superseded · #121 hourly email page, now live · #122 MeltFlex — 0 credits · #123 interior landing, live · #124 interior polish · #125 Command Tree.</li>
+</ul></section>
+
+<section><h2>Staged Jira / Confluence — dedupe first</h2><ul>
+<li>48 jira-*.csv files from Dec 23, ~2,495 lines including headers, duplicates, and superseded rows. Imported so far: USS-3689–3781 (93 tickets).</li>
+<li>Still staged: D1HUB 500 · sprints 16 · card factory 7 · lookback 13 · Christmas/groups 6 · singletons for education, Spanish, flight, dev-control, deploy, email, Xcode, bridge-interior, bridge-3D.</li>
+<li>Confluence staged: 37 command pages + 500 D1HUB docs + 5 extra source pages to copy under master index 21626882.</li>
+<li><span class="tag">Rule:</span> dedupe by source_ref first. Any hit, stop — no duplicate imports.</li>
+</ul></section>
+
+<section><h2>Live lag — resolved / still owed</h2><ul>
+<li>Dec 23, 9:46 PM ET check: VERSION 2.12.23.2 live · dev-control live · 9:18 PM hourly email page live · root interior mirror live.</li>
+<li>Root was lagging pre-#124 at last check — repo-merged is not the same as live; exact URL decides.</li>
+<li><span class="tag">iPhone verdict still owed:</span> Listen playback, fly-in, mic, and controls. Gate working is not playback working.</li>
+</ul></section>
+
+<section><h2>Connectors blocked</h2><ul>
+<li>Runway — paid plan required; 382 credits unusable for video.</li>
+<li>MeltFlex — 0 credits. Animates Ani — paid plan. xAI — key rejected.</li>
+<li>Klaviyo — reauth needed. PopRouter — disconnected.</li>
+<li>Desktop Commander — 401; paired-Mac files route works instead.</li>
+<li>Atlassian — browser-only route. Krea/FLUX — not connected. WebCAD — not connected, wrong tool.</li>
+<li>Cloudflare D1 — daily limit hit 8:45 PM ET; resumes at reset.</li>
+</ul></section>
+
+<section><h2>Five decisions — Robert</h2><ol>
+<li>PR #108 — update branch and merge, or hold?</li>
+<li>Jira duplicates — copy parent linkage, then delete; or keep oldest?</li>
+<li>Rovo entitlement — find it, reply with none, or hold? No reply on record yet.</li>
+<li>Christmas drafts — send or hold? Did the 4:18 and 6:18 hourly emails arrive?</li>
+<li>Security me / not-me remaining — plus contacts: 238 candidates, delete or encrypt the backup?</li>
+</ol></section>
+
+<section><h2>Devices and backups</h2><ul>
+<li>MacBook online; Time Machine running 9:39 PM ET, in progress. Big mirror 29.57 GB — delete only after Time Machine completes.</li>
+<li>Small mirrors deleted, 2.06 GB. Dedupe trash emptied on VM, 10.76 GB; Mac trash emptied by Robert.</li>
+<li>iPhone offline 8:35 PM ET; iPad offline since Dec 20.</li>
+<li>Contacts backup is unencrypted — needs Robert's age key. Monorepo: 22 binary files still need a Mac git push.</li>
+<li>iCloud storage readings conflict — needs a fresh reading before any action.</li>
+</ul></section>
+
+<section><h2>Deadlines</h2><ul>
+<li>Dec 24 — Christmas Eve service 6:00 PM ET, leave 5:00.</li>
+<li>Dec 27 — Copeland viewing. Dec 28 — Diane's funeral.</li>
+<li>Jan 6, 2027 — King's deadline. Jan 7 — New Music USA deadline.</li>
+<li>Jan 11 — family appointment (details private). Jan 14 — cancel X Premium by this date.</li>
+<li>Dec 26, 4:26 AM GMT — Cloudflare invite expires.</li>
+<li>Feb 21, 2027 — Atlassian source sites: restore by this date or permanent delete.</li>
+</ul></section>
+
+<section><h2>Security — USS-2678 containment</h2><ul>
+<li>Still owed: edge lock · credential rotation from the Dec 13 alerts · flagged branches · evidence gate.</li>
+<li>Gate remember-device is a standing risk to review.</li>
+<li>Security me / not-me answers still remaining.</li>
+<li>Outlook phishing lookalikes — do not open.</li>
+<li>Private-absent and gate-present are separate checks, every publish, stated separately.</li>
+</ul>
+<a class="btn" href="https://pianomanuel.atlassian.net/browse/USS-2678">Jira USS-2678 — privacy containment</a>
+<a class="btn" href="../">Sites registry</a>
+<a class="btn" href="../../nav.html">All decks — navigation</a>
+</section>
+<p class="mut">Backout for this page: revert its PR. Squash-merge only. Merged is not live until the exact URL returns this page.</p>
+</main>
+<script src="../../ship-menu.js" defer></script>
+</body></html>
