@@ -1,0 +1,14 @@
+{
+  "pattern": "sites/email/<slug>/",
+  "rule": "One future Eve email = one individual public-clean website + exactly one link in email",
+  "ordered": "2026-12-23",
+  "entries": [
+    {
+      "slug": "standing-rule-2026-12-23",
+      "title": "Future emails \u2014 individual website",
+      "date": "2026-12-23",
+      "status": "live-pending-pages",
+      "url": "https://pianomanuel.com/sites/email/standing-rule-2026-12-23/"
+    }
+  ]
+}

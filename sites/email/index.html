@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email Website Factory — USS-NIMITZ-FURY</title><style>body{margin:0;background:radial-gradient(circle at 70% 10%,rgba(255,182,18,.45),#3b1d6e 38%,#101820 70%);color:#fff;font-family:system-ui}main{max-width:900px;margin:auto;padding:20px}a{color:#ffb612}.card{background:rgba(16,24,32,.86);border:1px solid #ffb612;border-radius:18px;padding:18px;margin:14px 0;line-height:1.55}img.hero{width:100%;max-height:420px;object-fit:cover;object-position:50% 15%;border-radius:18px;border:1px solid #ffb612}button,.btn{display:inline-flex;align-items:center;min-height:56px;padding:14px 18px;border:1px solid #ffb612;border-radius:14px;color:#ffb612;background:#101820;text-decoration:none;font-size:17px;font-weight:700;margin:6px 6px 6px 0}input,textarea{width:100%;box-sizing:border-box;min-height:56px;padding:14px;border-radius:14px;border:1px solid #ffb612;background:#101820;color:#fff;font-size:17px;margin:6px 0}label{font-weight:700}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style></head>
+<body><main>
+<h1>Email Website Factory — one email, one website</h1>
+<img class="hero" src="../../images/eve-portrait.jpg" alt="Eve, reality portrait, black and gold uniform, gold nebula">
+<div class="card">
+<p><strong>Robert #1 · Eve #2 · Ani #3 Comms.</strong> Standing rule, Dec 23, 2026: every future Eve email gets its own individual website.</p>
+<p>One email, one page, one link. Page pattern: <code>sites/email/&lt;slug&gt;/</code>. Public-clean only — no private material, no Listen titles or content, no PHI, no secrets, no passcode. Listen stays a gated door only.</p>
+<p>Flow: write email → factory builds page → SQA private-absent + gate-door checks → squash-merge → live verify exact URL → email carries exactly one link to its page → registry row in D1 + <a href="registry.json">registry.json</a>.</p>
+</div>
+<div class="card">
+<h2>Make a slug</h2>
+<label>Email subject <input id="subject" placeholder="Hourly status report — Dec 24, 2026 9:18 AM ET"></label>
+<button id="make" type="button">Make slug + link</button>
+<p id="out" aria-live="polite"></p>
+</div>
+<div class="card"><h2>Registry</h2><div id="reg">Loading registry…</div></div>
+<p><a class="btn" href="../../bridge.html">Bridge</a><a class="btn" href="../card-factory/">Card Factory</a><a class="btn" href="../../listen-room.html">Listen — gated door</a></p>
+<script>
+function slugify(s){return s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'email'}
+document.getElementById('make').onclick=function(){var s=slugify(document.getElementById('subject').value);var url='https://pianomanuel.com/sites/email/'+s+'/';document.getElementById('out').innerHTML='Slug: <code>'+s+'</code><br>One link for the email: <a href="'+url+'">'+url+'</a>'};
+fetch('registry.json').then(function(r){return r.json()}).then(function(d){document.getElementById('reg').innerHTML=d.entries.map(function(e){return '<p><a href="'+e.slug+'/">'+e.title+'</a> — '+e.date+' · '+e.status+'</p>'}).join('')||'No pages yet.'}).catch(function(){document.getElementById('reg').textContent='Registry unavailable offline.'});
+</script>
+<div data-ship-menu></div>
+</main>
+<script src="../../ship-menu.js?v=emailfactory20261223"></script>
+</body></html>
