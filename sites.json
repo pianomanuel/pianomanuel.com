@@ -219,6 +219,13 @@
       "branch": "site/command-tree",
       "url": "sites/command-tree/",
       "status": "live"
+    },
+    {
+      "slug": "mcp-admin",
+      "name": "MCP Admin",
+      "branch": "site/mcp-admin",
+      "url": "sites/mcp-admin/",
+      "status": "live"
     }
   ],
   "rule": "Every new site created from within the ship publishes as a subfolder sites/<slug>/ (branch site/<slug>, build sites/<slug>/, verify, squash-merge), hybrid online+offline (public cache only, gated never cached), D1-first command path (Requirements = Commands = D1 hub; online only on D1 miss). Top-level originals of older decks stay working. Pre and post deployments follow DEPLOY-TEMPLATE.md / sites/deploy-template/ (Dec 23, 2026)."
