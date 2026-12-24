@@ -183,7 +183,14 @@
       "branch": "site/commands-wiki",
       "url": "sites/commands-wiki/",
       "status": "live"
+    },
+    {
+      "slug": "deploy-template",
+      "name": "Deploy Template \u2014 Pre and Post",
+      "branch": "site/deploy-template",
+      "url": "sites/deploy-template/",
+      "status": "live"
     }
   ],
-  "rule": "Every new site created from within the ship publishes as a subfolder sites/<slug>/ (branch site/<slug>, build sites/<slug>/, verify, squash-merge), hybrid online+offline (public cache only, gated never cached), D1-first command path (Requirements = Commands = D1 hub; online only on D1 miss). Top-level originals of older decks stay working."
+  "rule": "Every new site created from within the ship publishes as a subfolder sites/<slug>/ (branch site/<slug>, build sites/<slug>/, verify, squash-merge), hybrid online+offline (public cache only, gated never cached), D1-first command path (Requirements = Commands = D1 hub; online only on D1 miss). Top-level originals of older decks stay working. Pre and post deployments follow DEPLOY-TEMPLATE.md / sites/deploy-template/ (Dec 23, 2026)."
 }
