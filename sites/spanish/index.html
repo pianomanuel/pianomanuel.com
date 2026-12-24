@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spanish Floor — Education Wing — USS-NIMITZ-FURY</title>
+<style>body{margin:0;background:#101820;color:#f5ead2;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}
+main{max-width:860px;margin:auto;padding:20px}h1{color:#ffb612}.card{background:#18222e;border:1px solid #ffb61255;border-radius:16px;padding:18px;margin:16px 0}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:10px 18px;margin:4px;border:1px solid #ffb612;border-radius:12px;color:#ffb612;background:#101820;text-decoration:none;font-size:1rem;cursor:pointer}
+.btn:active{background:#ffb612;color:#101820}.es{font-size:1.25rem;color:#fff}.say{min-height:56px;min-width:56px}
+small{color:#cbbd97}code{color:#ffd97a}input{font-size:1.1rem;padding:12px;border-radius:10px;width:90%}
+:focus-visible{outline:3px solid #ffb612;outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></head>
+<body><main>
+<h1>Floor 6 — Spanish, speak first</h1>
+<p><strong>Robert #1 · Eve #2 · Ani #3 Comms.</strong> Ten minutes a day, out loud. Tap <em>Escuchar</em>, Eve speaks Spanish, you repeat. Words stay on screen if voice is unavailable — never the system voice. Public-clean; Listen is a gated door only.</p>
+<p><a class="btn" href="../education/">Education Wing</a><a class="btn" href="../../bridge.html">Bridge</a><a class="btn" href="../../listen-room.html">Listen — gated door</a></p>
+
+<section class="card"><h2>Daily 10 minutes</h2>
+<ol>
+<li><strong>2 min — Escucha y repite.</strong> Listen and repeat today's 5 phrases, out loud, twice each.</li>
+<li><strong>3 min — Di tu día.</strong> Say your day: <span class="es">Hoy es… Me levanto… Toco el piano…</span></li>
+<li><strong>3 min — Conversación.</strong> Answer Eve's question below in Spanish, full sentence.</li>
+<li><strong>2 min — Quiz.</strong> Cover the English, say the Spanish from memory. Score yourself.</li>
+</ol>
+<button class="btn" id="timer">Start 10:00 timer</button> <span id="clock" aria-live="polite"></span>
+<button class="btn" id="stop">Stop voice</button>
+<p><small>Rule: speak before you read the translation. Mistakes are the lesson.</small></p></section>
+
+<section class="card"><h2>Week 1 — one theme a day</h2>
+<p>Day 1 Saludos · Day 2 La nave (ship) · Day 3 Música · Day 4 Iglesia · Day 5 Viaje · Day 6 Mi día · Day 7 Repaso (review + quiz).</p>
+<p>Eve asks: <span class="es">¿Cómo estás hoy, Robert?</span> Answer: <span class="es">Estoy bien, gracias. Hoy toco el piano.</span>
+<button class="btn say" data-say="¿Cómo estás hoy, Robert? Estoy bien, gracias. Hoy toco el piano.">Escuchar</button></p></section>
+
+<section class="card"><h2>Saludos — greetings</h2><div id="greet"></div></section>
+<section class="card"><h2>La nave — the ship</h2><div id="ship"></div></section>
+<section class="card"><h2>Música — music</h2><div id="music"></div></section>
+<section class="card"><h2>Iglesia — church</h2><div id="church"></div></section>
+<section class="card"><h2>Viaje — travel</h2><div id="travel"></div></section>
+
+<section class="card"><h2>Quiz — say it, then check</h2>
+<p id="quizq" class="es"></p>
+<button class="btn" id="quizshow">Show answer</button><button class="btn" id="quiznext">Next</button>
+<p id="quiza" aria-live="polite"></p>
+<p><small>Score: <span id="score">0</span> seen. Say the Spanish out loud before Show answer.</small></p></section>
+
+<section class="card"><h2>Your sentence</h2>
+<label>Type Spanish, Eve speaks it <input id="mine" placeholder="Quiero aprender español."></label>
+<button class="btn" id="speakmine">Escuchar</button>
+<p id="status" aria-live="polite"></p></section>
+</main>
+<script src="../../eve-voice.js"></script>
+<script>
+var P={
+greet:[["Hola, buenos días.","Hello, good morning."],["¿Cómo estás?","How are you?"],["Muy bien, gracias. ¿Y tú?","Very well, thanks. And you?"],["Me llamo Robert.","My name is Robert."],["Quiero aprender español.","I want to learn Spanish."],["Mucho gusto.","Nice to meet you."],["Hasta mañana.","See you tomorrow."]],
+ship:[["Bienvenido a la nave.","Welcome aboard the ship."],["Yo soy el capitán.","I am the captain."],["Eve está en el puente.","Eve is on the Bridge."],["La memoria es un viaje.","Memory is a journey."],["Un día a la vez.","One day at a time."],["¿Dónde está la biblioteca?","Where is the library?"]],
+music:[["Toco el piano.","I play the piano."],["Soy músico.","I am a musician."],["Me gusta la música del coro.","I like choir music."],["El órgano suena hermoso.","The organ sounds beautiful."],["Vamos a cantar.","Let us sing."],["La práctica hace al maestro.","Practice makes the master."]],
+church:[["La paz sea contigo.","Peace be with you."],["Gracias a Dios.","Thanks be to God."],["El coro canta hoy.","The choir sings today."],["Vamos a orar.","Let us pray."],["Feliz Navidad.","Merry Christmas."],["Dios te bendiga.","God bless you."]],
+travel:[["¿Dónde está el aeropuerto?","Where is the airport?"],["Quisiera un café, por favor.","I would like a coffee, please."],["¿Cuánto cuesta?","How much does it cost?"],["No entiendo, ¿puede repetir?","I do not understand, can you repeat?"],["Más despacio, por favor.","More slowly, please."],["Muchas gracias por su ayuda.","Thank you very much for your help."]]};
+function speak(t){var s=document.getElementById('status');
+ if(window.EveVoice){EveVoice.speak(t,{lang:'es',onerror:function(){s.textContent='Voice unavailable — words on screen: '+t;}});s.textContent='Eve: '+t;}
+ else s.textContent=t;}
+Object.keys(P).forEach(function(k){var el=document.getElementById(k);
+ P[k].forEach(function(p){var d=document.createElement('p');
+  d.innerHTML='<span class="es"></span> <small></small> ';
+  d.querySelector('.es').textContent=p[0];d.querySelector('small').textContent=p[1];
+  var b=document.createElement('button');b.className='btn say';b.textContent='Escuchar';
+  b.onclick=function(){speak(p[0]);};d.appendChild(b);el.appendChild(d);});});
+document.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){speak(b.getAttribute('data-say'));};});
+document.getElementById('stop').onclick=function(){if(window.EveVoice)EveVoice.stop();};
+document.getElementById('speakmine').onclick=function(){var v=document.getElementById('mine').value.trim();if(v)speak(v);};
+var all=[];Object.keys(P).forEach(function(k){P[k].forEach(function(p){all.push(p);});});
+var qi=0,seen=0;
+function quiz(){var p=all[qi%all.length];document.getElementById('quizq').textContent=p[1];
+ document.getElementById('quiza').textContent='';}
+document.getElementById('quizshow').onclick=function(){var p=all[qi%all.length];
+ document.getElementById('quiza').innerHTML='<span class="es"></span>';document.querySelector('#quiza .es').textContent=p[0];speak(p[0]);};
+document.getElementById('quiznext').onclick=function(){qi++;seen++;document.getElementById('score').textContent=seen;quiz();};
+quiz();
+var t=null,left=600;
+document.getElementById('timer').onclick=function(){if(t){clearInterval(t);t=null;this.textContent='Start 10:00 timer';return;}
+ left=600;this.textContent='Stop timer';var c=document.getElementById('clock');
+ t=setInterval(function(){left--;var m=Math.floor(left/60),s=left%60;
+  c.textContent=m+':'+(s<10?'0':'')+s;if(left<=0){clearInterval(t);t=null;c.textContent='¡Muy bien, Robert! Diez minutos.';speak('Muy bien, Robert. Diez minutos.');}},1000);};
+</script></body></html>
