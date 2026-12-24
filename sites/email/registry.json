@@ -14,8 +14,15 @@
       "slug": "hourly-status-report-wed-dec-23-2026-9-18-pm-et",
       "title": "Hourly status report \u2014 Wed Dec 23, 2026 9:18 PM ET",
       "date": "2026-12-23",
-      "status": "built-pending-live-verify",
+      "status": "live-verified-2026-12-23-22-18-et",
       "url": "https://pianomanuel.com/sites/email/hourly-status-report-wed-dec-23-2026-9-18-pm-et/"
+    },
+    {
+      "slug": "hourly-status-report-wed-dec-23-2026-10-18-pm-et",
+      "title": "Hourly status report \u2014 Wed Dec 23, 2026 10:18 PM ET",
+      "date": "2026-12-23",
+      "status": "built-pending-live-verify",
+      "url": "https://pianomanuel.com/sites/email/hourly-status-report-wed-dec-23-2026-10-18-pm-et/"
     }
   ]
 }
