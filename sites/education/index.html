@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Education Wing — USS-NIMITZ-FURY</title><style>
+body{margin:0;background:radial-gradient(circle at 75% 5%,rgba(255,182,18,.45),#3b1d6e 35%,#101820 72%);color:#fff;font-family:system-ui;line-height:1.55}
+main{max-width:980px;margin:auto;padding:20px}a{color:#ffb612}code,pre{background:#0a0f14;border:1px solid #5a4a1f;border-radius:10px}code{padding:2px 6px}pre{padding:14px;overflow:auto}
+.card{background:rgba(16,24,32,.88);border:1px solid #ffb612;border-radius:18px;padding:18px;margin:14px 0}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:12px 16px;border:1px solid #ffb612;border-radius:14px;color:#ffb612;background:#101820;text-decoration:none;font-weight:700;margin:5px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #5a4a1f;padding:9px;text-align:left;vertical-align:top}input{width:100%;box-sizing:border-box;min-height:56px;padding:14px;border-radius:14px;border:1px solid #ffb612;background:#101820;color:#fff;font-size:17px}
+button{min-height:56px;padding:12px 18px;border-radius:14px;border:1px solid #ffb612;background:#101820;color:#ffb612;font-weight:700;font-size:17px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Education Wing — learn by doing, Robert</h1>
+<p><strong>Robert #1 · Eve #2 · Ani #3 Comms.</strong> Five floors, small lessons, one exercise each. Public-clean; Listen is a gated door only.</p>
+<p><a class="btn" href="#sql">Floor 1 SQL</a><a class="btn" href="#python">Floor 2 Python</a><a class="btn" href="#macos">Floor 3 macOS</a><a class="btn" href="#terminal">Floor 4 Terminal</a><a class="btn" href="#cicd">Floor 5 CI/CD</a><a class="btn" href="#links">Trifecta links</a><a class="btn" href="#ask">Ask Eve AI + D1</a></p>
+
+<section class="card" id="sql"><h2>Floor 1 — SQL / D1</h2>
+<p>Think table = spreadsheet, row = ticket, column = field. Read first, write second, delete last (and only with a tap).</p>
+<pre>SELECT key, summary, status
+FROM jira_issues
+WHERE project = 'USS' AND status != 'Done'
+ORDER BY key DESC
+LIMIT 10;</pre>
+<p>Lesson: <code>WHERE</code> filters, <code>ORDER BY</code> sorts, <code>LIMIT</code> protects you. Count before you change:</p>
+<pre>SELECT status, COUNT(*) AS n FROM jira_issues GROUP BY status;</pre>
+<p><strong>Exercise:</strong> predict the count, run it, compare. D1 is SQLite-flavored; our trunk tables include <code>ship_index</code>, <code>hub_commands</code>, <code>jira_issues</code>.</p></section>
+
+<section class="card" id="python"><h2>Floor 2 — Python</h2>
+<pre>rows = [{"key":"USS-3685","status":"To Do"},{"key":"USS-3686","status":"To Do"}]
+open_rows = [r for r in rows if r["status"] != "Done"]
+print(len(open_rows), open_rows[0]["key"])</pre>
+<p>Lesson: name things plainly, small functions, print evidence. Read a file safely:</p>
+<pre>from pathlib import Path
+text = Path("notes.md").read_text(encoding="utf-8")
+print(len(text))</pre>
+<p><strong>Exercise:</strong> change one status to Done, rerun, explain the new count before looking.</p></section>
+
+<section class="card" id="macos"><h2>Floor 3 — macOS</h2>
+<ul><li>Spotlight: Cmd+Space. Screenshots: Cmd+Shift+4. Force quit: Cmd+Option+Esc.</li>
+<li>Finder path bar: View → Show Path Bar. Go to folder: Cmd+Shift+G.</li>
+<li>Xcode run: Cmd+R. Stop: Cmd+.</li><li>Time Machine: System Settings → General → Time Machine.</li></ul>
+<p><strong>Exercise:</strong> find your MYMemoryBoxAI project with Spotlight, then reveal it in Finder.</p></section>
+
+<section class="card" id="terminal"><h2>Floor 4 — Terminal</h2>
+<pre>pwd          # where am I
+ls -la       # what is here
+cd ~/Desktop # move
+open .       # Finder here
+history | tail -20</pre>
+<p>Lesson: read-only first (<code>pwd/ls/cat</code>), writes second, <code>rm</code> never without a list + backup + tap. Straight quotes only.</p>
+<p><strong>Exercise:</strong> <code>pwd</code>, <code>ls</code>, then say in one sentence where you are.</p></section>
+
+<section class="card" id="cicd"><h2>Floor 5 — CI, CD, publish, deployment (our ship)</h2>
+<table><tr><th>Word</th><th>Meaning here</th><th>Example</th></tr>
+<tr><td>CI</td><td>Automatic checks on every change: links, private-absent, gate-present, secrets. Blocked today by GitHub Workflows grant (PR #7); local SQA runs meanwhile.</td><td>Check, do not ship.</td></tr>
+<tr><td>Publish</td><td>Robert's decision/tap that a verified increment may go to prod.</td><td>“Deploy monorepo public.”</td></tr>
+<tr><td>CD</td><td>Automatic delivery after merge: GitHub Pages serves the trunk; Workers deploy separately.</td><td>Merge → Pages catches up.</td></tr>
+<tr><td>Deployment</td><td>One concrete release event with prior SHA, squash commit, live verify, backout.</td><td>PR #110, prior e7021eb, revert to back out.</td></tr></table>
+<p>Order: story → Jira → build → CI/SQA → publish tap → squash-merge → CD/Pages → live verify exact URL → report merge. Pages lag is not failure; never call it live from repo alone.</p>
+<p><strong>Exercise:</strong> label each step of the last merge CI, publish, CD, or deployment.</p></section>
+
+<section class="card" id="links"><h2>Trifecta link queue — craft and link these</h2>
+<p>Rule: every work item = Jira ticket + new Confluence page under index 21626882 + GitHub PR/link. Dedupe by source_ref first; any hit, stop and reuse that key.</p>
+<table><tr><th>Work</th><th>Jira</th><th>Confluence</th><th>GitHub</th><th>source_ref</th></tr>
+<tr><td>Epic curb/complete</td><td><a href="https://pianomanuel.atlassian.net/browse/USS-3685">USS-3685</a></td><td><a href="https://pianomanuel.atlassian.net/wiki/spaces/USSDOCS/pages/21626882">Index 21626882</a></td><td><a href="https://github.com/pianomanuel/pianomanuel.com">pianomanuel.com</a></td><td>EPIC</td></tr>
+<tr><td>Containment</td><td><a href="https://pianomanuel.atlassian.net/browse/USS-2678">USS-2678</a></td><td>New page owed</td><td><a href="https://github.com/pianomanuel/USS-NIMITZ-FURY">USS-NIMITZ-FURY</a></td><td>USS-2678</td></tr>
+<tr><td>Education Wing</td><td>Import staged CSV</td><td>New page owed</td><td><a href="https://pianomanuel.com/sites/education/">sites/education/</a></td><td>EDUCATION-WING-20261223</td></tr>
+<tr><td>Email Factory</td><td>Import staged</td><td>New page owed</td><td><a href="https://github.com/pianomanuel/pianomanuel.com/pull/110">PR #110</a></td><td>EMAIL-WEBSITE-FACTORY-20261223</td></tr>
+<tr><td>Card Factory x7</td><td>Import staged</td><td>7 pages owed</td><td><a href="https://pianomanuel.com/sites/card-factory/">Card Factory</a></td><td>CARD-*-20261223</td></tr>
+<tr><td>D1 Hub x500</td><td>Import 5x100</td><td>500 docs staged</td><td><a href="https://pianomanuel.com/sites/hub/">Hub</a></td><td>D1HUB-001..500</td></tr>
+<tr><td>Commands x37</td><td>Chunks imported part</td><td>37 pages staged</td><td><a href="https://pianomanuel.com/sites/trifecta-index/">Trifecta</a></td><td>CMD-20261223-*</td></tr>
+<tr><td>Squish transfer</td><td><a href="https://pianomanuel.atlassian.net/browse/USS-3756">USS-3756..3781</a></td><td>5 pages copy owed</td><td><a href="https://github.com/pianomanuel/pianomanuel.com/pull/109">PR #109</a></td><td>SQUISH-*-20261223</td></tr>
+</table></section>
+
+<section class="card" id="ask"><h2>Ask Eve — D1 first, online second</h2>
+<p>Checked Dec 23, 2026: hub health ok (30 commands, 88 index rows); ship question answered from D1; general question answered by Workers AI. Any question: D1 ship memory first, online Eve on miss, offline queue honest fallback. Private/Listen never indexed.</p>
+<label>Your question <input id="q" placeholder="Where is the Bridge? or What is SQL?"></label>
+<p><button id="askbtn" type="button">Ask Eve</button></p>
+<p id="ans" aria-live="polite"></p></section>
+
+<p><a class="btn" href="../../bridge.html">Bridge</a><a class="btn" href="../../education.html">Education Floor</a><a class="btn" href="../hub/">D1 Hub</a><a class="btn" href="../../listen-room.html">Listen — gated door</a></p>
+<div data-ship-menu></div></main>
+<script src="../../ship-menu.js?v=education20261223"></script>
+<script>
+document.getElementById('askbtn').onclick=async function(){
+ var q=document.getElementById('q').value.trim(), out=document.getElementById('ans');
+ if(!q){out.textContent='Type a question first, Robert.';return}
+ out.textContent='Asking Eve…';
+ try{
+  var r=await fetch('https://ship-hub.pianomanuel.workers.dev/command?q='+encodeURIComponent(q));
+  var d=await r.json();
+  out.textContent=(d.source==='d1'?'From ship D1: ':'From online Eve: ')+(d.text||'No answer returned.');
+ }catch(e){out.textContent='Offline or hub unreachable — question kept here, try again when connected.'}
+};
+</script></body></html>
