@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev Control Panel — USS-NIMITZ-FURY</title>
+<meta name="description" content="Dev control panel: merges, version, Jira, Confluence, GitHub, Cloudflare D1 counts, connectors, sprints, deploy template, decisions. Public counts and links only.">
+<style>
+:root{--bg:#101820;--gold:#ffb612;--ink:#f5ead2;--mut:#c9bfa5;--card:#18222e;--line:#3a4656}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,system-ui,sans-serif;line-height:1.45}
+header{padding:20px 16px 8px}h1{color:var(--gold);margin:0 0 4px;font-size:1.6rem}h2{color:var(--gold);font-size:1.15rem;margin:0 0 10px}
+.sub{color:var(--mut)}main{padding:8px 16px 40px;max-width:860px;margin:auto}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#0d141d;border:1px solid var(--line);border-radius:10px;padding:12px}.stat b{display:block;font-size:1.35rem;color:var(--gold)}
+a.btn{display:flex;align-items:center;min-height:56px;padding:10px 14px;margin:8px 0;background:#0d141d;border:1px solid var(--gold);border-radius:10px;color:var(--ink);text-decoration:none}
+a.btn:active{background:#243447}.tag{color:var(--gold);font-weight:700}.mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+input{width:100%;min-height:56px;font-size:1rem;padding:12px;border-radius:10px;border:1px solid var(--gold);background:#0d141d;color:var(--ink)}
+button{min-height:56px;width:100%;font-size:1rem;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#101820;font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><h1>Dev Control Panel</h1>
+<p class="sub">USS-NIMITZ-FURY · Dec 23, 2026 · Robert #1 · Eve #2 · Ani #3 · Public counts and links only — no private titles, no secrets.</p></header>
+<main>
+<section><h2>Status at a glance</h2><div class="grid">
+<div class="stat"><b>2.12.23.2</b>Version (repo trunk; live Pages was lagging 2.12.23.1 at last check)</div>
+<div class="stat"><b>#117</b>Latest merge — version publish</div>
+<div class="stat"><b>#108</b>Open PR — iPhone verdicts</div>
+<div class="stat"><b>3,709</b>D1 jira_issues rows</div>
+<div class="stat"><b>3,074</b>D1 todo_registry rows (private titles)</div>
+<div class="stat"><b>37 / 45</b>Connectors connected at sweep</div>
+<div class="stat"><b>18 / 18</b>Core connectors, hourly check</div>
+<div class="stat"><b>P1</b>Sprint P1 Robert, Dec 22–24, 2026</div>
+</div>
+<button id="copy" type="button">Copy status report</button><p class="mut" id="copied" aria-live="polite"></p></section>
+
+<section><h2>Merges — report each merge</h2><table>
+<tr><th>PR</th><th>What</th><th>State</th></tr>
+<tr><td><a href="https://github.com/pianomanuel/pianomanuel.com/pull/117">#117</a></td><td>Version 2.12.23.2 test + publish</td><td class="tag">Merged 52a0fb4</td></tr>
+<tr><td><a href="https://github.com/pianomanuel/pianomanuel.com/pull/116">#116</a></td><td>Todos registry counts</td><td class="tag">Merged a63262e</td></tr>
+<tr><td><a href="https://github.com/pianomanuel/pianomanuel.com/pull/115">#115</a></td><td>Flight School — Sporty's / FAA commercial</td><td class="tag">Merged e68fdf3</td></tr>
+<tr><td><a href="https://github.com/pianomanuel/pianomanuel.com/pull/114">#114</a></td><td>Spanish Floor — daily 10 minutes</td><td class="tag">Merged 03c1e02</td></tr>
+<tr><td><a href="https://github.com/pianomanuel/pianomanuel.com/pull/113">#113</a></td><td>Education Wing — SQL/Python/macOS/Terminal/CI-CD</td><td class="tag">Merged 30e77b6</td></tr>
+<tr><td><a href="https://github.com/pianomanuel/pianomanuel.com/pull/112">#112</a></td><td>Pre/post deployment template</td><td class="tag">Merged 8832985</td></tr>
+<tr><td><a href="https://github.com/pianomanuel/pianomanuel.com/pull/108">#108</a></td><td>Robert iPhone verdicts status</td><td class="tag">OPEN — Robert tap</td></tr>
+</table><p class="mut">Squash-merge only. Backout = revert the PR. Repo-verified, live-verified, and Pages-lagging are stated separately, never blended.</p></section>
+
+<section><h2>Trifecta — Jira = Confluence = GitHub</h2>
+<a class="btn" href="https://pianomanuel.atlassian.net/browse/USS-3685">Jira USS-3685 — curb / complete epic</a>
+<a class="btn" href="https://pianomanuel.atlassian.net/browse/USS-2678">Jira USS-2678 — privacy containment</a>
+<a class="btn" href="https://pianomanuel.atlassian.net/wiki/spaces/USSDOCS/pages/21626882">Confluence master index 21626882</a>
+<a class="btn" href="https://github.com/pianomanuel/pianomanuel.com">GitHub pianomanuel.com — prod trunk USS-NIMITZ-FURY</a>
+<a class="btn" href="https://github.com/pianomanuel/USS-NIMITZ-FURY">GitHub USS-NIMITZ-FURY — public monorepo</a>
+<a class="btn" href="../trifecta-index/">Trifecta index page</a>
+<a class="btn" href="../atlassian-transfer/">Atlassian transfer record (26 tickets USS-3756–3781)</a>
+<p class="mut">Jira imported through USS-3781. Every work item: new Jira ticket, new Confluence page under 21626882, GitHub link. Dedupe source_ref first; any hit, stop.</p></section>
+
+<section><h2>Cloudflare D1 counts</h2><div class="grid">
+<div class="stat"><b>3,709</b>jira_issues</div><div class="stat"><b>3,074</b>todo_registry</div>
+<div class="stat"><b>2,484</b>bookmarks (private)</div><div class="stat"><b>500</b>agent definitions</div>
+<div class="stat"><b>420</b>private file metadata rows, gated, counts only</div>
+<div class="stat"><b>203</b>commands wiki</div><div class="stat"><b>88</b>ship_index rows</div>
+<div class="stat"><b>45</b>connector registry / ship actions</div><div class="stat"><b>30</b>hub commands, D1-first</div>
+</div>
+<a class="btn" href="../hub/">Ship Hub — D1 first, online on miss</a>
+<a class="btn" href="../connectors/">Connectors — ship actions</a>
+<p class="mut">D1 main, MSSQL linked secondary, no Azure, free tier. Binary files never in D1 — metadata and pointers only.</p></section>
+
+<section><h2>Sprints + deploy law</h2>
+<a class="btn" href="../sprints/">Successive 2-day sprints S1–S7</a>
+<a class="btn" href="../deploy-template/">Pre/post deployment template</a>
+<a class="btn" href="../lookback/">Lookback — request to ticket to link</a>
+<p>S1 Dec 27–28 Contain/Clean · S2 Dec 29–30 Bridge/Eve/Ani verdicts · S3 Dec 31–Jan 1 Listen gate + email websites · S4 Jan 2–3 Xcode + Zephyr · S5 Jan 4–5 backlog/Confluence · S6 Jan 6–7 deadlines/containment · S7 Jan 8–9 polish/release · Retro Jan 10, 2027.</p>
+<p class="mut">Order: story/Confluence → Jira → build sites/&lt;slug&gt;/ → SQA → squash-merge → live exact-URL verify → report merge → Robert iPhone verdict. Private-absent PASS and gate-present PASS are separate checks, always.</p></section>
+
+<section><h2>Five decisions — Robert tap</h2><ol>
+<li>PR #108 verdicts — merge / hold / keep building</li>
+<li>Jira 711 duplicate titles — copy parent then delete / delete anyway / keep oldest</li>
+<li>Atlassian Rovo CA-4385977 — find entitlement / reply no entitlement / hold</li>
+<li>Christmas drafts Robert + Jim — send tap / hold (never sent by Eve)</li>
+<li>Email security alerts — me / not-me (GitLab verify already confirmed: Robert)</li>
+</ol></section>
+
+<section><h2>All wings</h2>
+<input id="q" type="search" placeholder="Filter wings…" aria-label="Filter wings">
+<div id="wings">
+<a class="btn" href="../../deck1.html">Deck 1 — Start, 68-second zen fly-in</a>
+<a class="btn" href="../../bridge.html">Bridge</a>
+<a class="btn" href="../zen-bridge/">Zen Bridge</a>
+<a class="btn" href="../ship-map/">Ship Map — clickable interior/exterior</a>
+<a class="btn" href="../eve-ai/">Eve AI — overlay bottom right</a>
+<a class="btn" href="../eve-live/">Eve Live</a>
+<a class="btn" href="../ani-live/">Ani Live — #3 Comms, Grok station</a>
+<a class="btn" href="../crew-toggle/">Crew Toggle — Eve / Ani / Both</a>
+<a class="btn" href="../crew-org/">Crew Org — Robert #1 Eve #2 Ani #3</a>
+<a class="btn" href="../../listen-room.html">Listen — gated door only</a>
+<a class="btn" href="../education/">Education Wing</a>
+<a class="btn" href="../spanish/">Spanish Floor — daily 10 minutes</a>
+<a class="btn" href="../flight-school/">Flight School — Sporty's / FAA</a>
+<a class="btn" href="../todos/">Todos — counts only</a>
+<a class="btn" href="../email/">Email Website Factory</a>
+<a class="btn" href="../card-factory/">Card Factory</a>
+<a class="btn" href="../agents/">500 Agents</a>
+<a class="btn" href="../mind-map/">Mind Map</a>
+<a class="btn" href="../commands-wiki/">Commands Wiki</a>
+<a class="btn" href="../brain/">Brain</a>
+<a class="btn" href="../wiki/">Wiki</a>
+<a class="btn" href="../music-room/">Music Room</a>
+<a class="btn" href="../owners-manual/">Owner's Manual</a>
+<a class="btn" href="../legal/">Legal</a>
+<a class="btn" href="../groups/">Groups</a>
+<a class="btn" href="../../locations.html">Locations + smart links</a>
+<a class="btn" href="../../nav.html">All decks — navigation</a>
+<a class="btn" href="../../build-status.html">Build status</a>
+</div></section>
+</main>
+<script>
+var q=document.getElementById('q');
+q.addEventListener('input',function(){var v=q.value.toLowerCase();
+document.querySelectorAll('#wings a').forEach(function(a){a.style.display=a.textContent.toLowerCase().includes(v)?'flex':'none';});});
+document.getElementById('copy').addEventListener('click',function(){
+var t='Dev Control Panel Dec 23, 2026: version 2.12.23.2 repo, merges #112-#117 squash-merged, #108 open, D1 jira 3709 todos 3074, connectors 37/45, sprint P1 Robert. https://pianomanuel.com/sites/dev-control/';
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){document.getElementById('copied').textContent='Copied.';});}
+else{document.getElementById('copied').textContent=t;}});
+</script>
+<script src="../../ship-menu.js" defer></script>
+</body></html>
