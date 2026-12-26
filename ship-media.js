@@ -15,7 +15,7 @@
   function stopListening() { recGen++; if (rec) { try { rec.abort(); } catch (e) {} rec = null; } }
   function speak(text, opts) {
     var now = Date.now();
-    if (text === lastSpeak && now - lastSpeakAt < 800) return true; /* duplicate tap, one call */
+    if (text === lastSpeak && now - lastSpeakAt < 800 && !(opts && (opts.onend || opts.onerror))) return true; /* duplicate tap, one call; callback callers always get their own call */
     lastSpeak = text; lastSpeakAt = now;
     stopListening();
     /* Eve live AI voice only — never the system voice (Dec 23 2026). */

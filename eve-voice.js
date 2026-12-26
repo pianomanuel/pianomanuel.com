@@ -47,6 +47,7 @@
       audio.playbackRate = Math.min(1.05, Math.max(0.8, item.rate || PROFILE.rate)) / 0.94;
       audio.onended = function () { URL.revokeObjectURL(url); if (gen === callGen) playNext(gen); };
       audio.onerror = function () { URL.revokeObjectURL(url); finish(gen, new Error("audio_error")); };
+      if (paused) return; /* paused while fetching: resume() starts it */
       var p = audio.play();
       if (p && p.catch) p.catch(function (e) { finish(gen, e); });
     }).catch(function (e) { finish(gen, e); });
@@ -72,8 +73,8 @@
     if (audio) { try { audio.pause(); audio.removeAttribute("src"); } catch (e) {} audio = null; }
     pauseMedia();
   }
-  function pause() { if (audio && playing) { audio.pause(); paused = true; } }
-  function resume() { if (audio && paused) { paused = false; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
+  function pause() { if (playing) { paused = true; if (audio) audio.pause(); } }
+  function resume() { if (paused) { paused = false; if (audio) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } } }
   function speaking() { return playing && !paused; }
   var api = { profile: PROFILE, speak: speak, stop: stop, pause: pause, resume: resume, speaking: speaking, pauseMedia: pauseMedia, endpoint: ENDPOINT, systemVoice: false };
   if (root) root.EveVoice = api;
