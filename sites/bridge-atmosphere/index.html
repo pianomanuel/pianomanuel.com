@@ -1,0 +1,18 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bridge Atmosphere — USS-NIMITZ-FURY</title>
+<link rel=manifest href=manifest.webmanifest><meta name=theme-color content="#101820">
+<style>body{margin:0;background:#101820;color:#fffaf0;font-family:system-ui}canvas{position:fixed;inset:0;width:100%;height:100%}.ui{position:relative;z-index:2;padding:20px;max-width:960px;margin:auto}.card{background:rgba(16,24,32,.82);border:1px solid #c9a227;border-radius:18px;padding:18px;margin:14px 0}h1{color:#ffb612}button,.btn{background:#ffb612;color:#101820;border:0;border-radius:12px;padding:12px 16px;font-weight:700;text-decoration:none;display:inline-block;margin:4px}label{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #333}input{width:28px;height:28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}@media(max-width:600px){.ui{padding:12px}h1{font-size:28px}}</style>
+<canvas id=c></canvas><main class=ui><h1>Bridge Atmosphere</h1><p>After fly-in, after login: your Bridge. One ship. One person. Yours.</p>
+<section class=card><h2>Control Panel</h2><div id=switches></div></section>
+<section class=card><h2>Stations</h2><div class=grid><a class=btn href="/">Bridge</a><a class=btn href="/sites/studio-room/">Studio</a><a class=btn href="/sites/s1/">S1</a><a class=btn href="/sites/s2/">S2</a><a class=btn href="/listen-room.html">Private · 18+ Listen</a></div><p>Memories, conversations, artifacts and TTS stay private/gated — door only here, no titles/media public.</p></section>
+<section class=card><h2>Crew</h2><p>Robert #1 · Eve #2 · Ani #3 Comms. Eve/Ani/Both toggle in Bridge.</p></section></main>
+<script>
+const names=['Nebula','Stars','Gold glow','Motion','Sound-ready','Eve overlay','Ani overlay','Hourly automation'];
+const box=document.getElementById('switches');let state=JSON.parse(localStorage.bridgeSwitches||'{}');
+names.forEach(n=>{let l=document.createElement('label');l.innerHTML=`<span>${n}</span>`;let i=document.createElement('input');i.type='checkbox';i.checked=state[n]!==false;i.onchange=()=>{state[n]=i.checked;localStorage.bridgeSwitches=JSON.stringify(state)};l.append(i);box.append(l)});
+const cv=document.getElementById('c'),x=cv.getContext('2d');let stars=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.3,s:Math.random()*.02}));
+function draw(t){cv.width=innerWidth;cv.height=innerHeight;let g=x.createRadialGradient(cv.width*.7,cv.height*.25,50,cv.width*.5,cv.height*.5,cv.width);g.addColorStop(0,'#3b1d5e');g.addColorStop(.55,'#101820');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);
+if(state['Gold glow']!==false){g=x.createRadialGradient(cv.width*.78,cv.height*.2,10,cv.width*.78,cv.height*.2,420);g.addColorStop(0,'rgba(255,182,18,.45)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height)}
+if(state.Stars!==false)stars.forEach(s=>{x.fillStyle='#fffaf0';x.beginPath();x.arc((s.x+(state.Motion===false?0:t*s.s/100000))%1*cv.width,s.y*cv.height,s.r,0,7);x.fill()});
+requestAnimationFrame(draw)}requestAnimationFrame(draw);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></html>
