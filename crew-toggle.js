@@ -14,7 +14,7 @@ var base=(document.currentScript&&document.currentScript.src||"").replace(/crew-
 var mode="both";try{mode=localStorage.getItem("crew-toggle-mode")||"both";}catch(e){}
 if(["eve","ani","both"].indexOf(mode)<0)mode="both";
 var css=document.createElement("style");css.textContent=
-"#crewToggle{position:fixed;right:10px;bottom:10px;z-index:9998;width:min(430px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;background:rgba(16,24,32,.96);border:1px solid #ffb612;border-radius:18px;padding:12px;color:#fff;font-family:system-ui;box-sizing:border-box;box-shadow:0 0 34px rgba(255,182,18,.35)}"+
+"#crewToggle{position:fixed;right:10px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:19;width:min(360px,calc(100vw - 20px));max-height:min(52dvh,520px);overflow:auto;background:rgba(16,24,32,.96);border:1px solid #ffb612;border-radius:18px;padding:12px;color:#fff;font-family:system-ui;box-sizing:border-box;box-shadow:0 0 34px rgba(255,182,18,.35)}"+
 "#crewToggle .bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}"+
 "#crewToggle button{min-height:56px;border-radius:14px;border:1px solid #ffb612;background:#101820;color:#ffb612;font-size:16px;font-weight:700;cursor:pointer}"+
 "#crewToggle button:focus-visible,#crewToggle input:focus-visible{outline:3px solid #fff;outline-offset:2px}"+
@@ -22,7 +22,7 @@ var css=document.createElement("style");css.textContent=
 "#crewToggle .stage{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}"+
 "#crewToggle .stage.solo{grid-template-columns:1fr}"+
 "#crewToggle figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,182,18,.6);background:radial-gradient(circle at 50% 30%,rgba(255,182,18,.75),rgba(88,28,135,.65) 55%,#101820)}"+
-"#crewToggle img{width:100%;height:190px;object-fit:cover;object-position:50% 15%;display:block;animation:crewBreathe 4s ease-in-out infinite}"+
+"#crewToggle img{width:100%;height:120px;object-fit:cover;object-position:50% 15%;display:block;animation:crewBreathe 4s ease-in-out infinite}"+
 "#crewToggle figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px;background:rgba(16,24,32,.82);color:#ffb612;font-weight:700}"+
 "#crewToggle .speaking img{animation:crewSpeak .45s ease-in-out infinite}"+
 "#crewToggle .listening{outline:3px solid #ffb612}"+
