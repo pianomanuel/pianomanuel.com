@@ -1,20 +1,34 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>USS-NIMITZ-FURY — Bridge</title>
-<meta name="description" content="One ship. One person. Yours. Bridge fly-in, Eve, elevator to the gated TTS Room inside the Bridge.">
+<meta name="description" content="One ship. One person. Yours. Two-minute fly-in ending on the Bridge, elevator to the gated TTS Room, Eve voice, normal login, recoded menu.">
 <meta name="robots" content="noindex,nofollow">
+<link rel="preload" as="image" href="../../images/eve-portrait.jpg">
+<link rel="preload" as="script" href="../../gate.js">
+<link rel="preload" as="script" href="../../eve-voice.js">
+<link rel="prefetch" href="../login/">
+<link rel="prefetch" href="../ship-rooms/">
+<link rel="prefetch" href="../bridge-characters/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#05080d;color:#fffaf0;font-family:system-ui,-apple-system,sans-serif}
 #fly{position:fixed;inset:0;z-index:50;background:#000;transition:opacity .8s}
 #fly canvas{width:100%;height:100%;display:block}
-#fly .cap{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#ffb612;font-size:clamp(20px,5vw,34px);font-weight:700;text-shadow:0 2px 20px #000;padding:0 16px}
-#skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;min-height:56px;padding:14px 22px;border:2px solid #ffb612;border-radius:14px;background:#101820;color:#ffb612;font-size:18px;font-weight:700}
-main{max-width:900px;margin:auto;padding:16px 16px 48px}
+#fly .cap{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:#ffb612;font-size:clamp(22px,5vw,38px);font-weight:800;text-shadow:0 2px 20px #000;padding:0 16px}
+#fly .sub{position:absolute;left:0;right:0;bottom:11%;text-align:center;color:#fffaf0;font-size:17px;text-shadow:0 2px 12px #000;padding:0 16px}
+#bar{position:absolute;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));height:12px;border:1px solid #ffb612;border-radius:99px;overflow:hidden;background:#101820}
+#fill{height:100%;width:0;background:#ffb612}
+.flybtn{position:absolute;top:max(16px,env(safe-area-inset-top));min-height:56px;padding:14px 20px;border:2px solid #ffb612;border-radius:14px;background:#101820;color:#ffb612;font-size:18px;font-weight:800;cursor:pointer}
+#skip{right:16px}#pauseFly{left:16px}
+main{max-width:920px;margin:auto;padding:16px 16px 48px}
 .hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .hero img{width:min(240px,60vw);aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:24px;border:2px solid #ffb612;box-shadow:0 0 60px rgba(255,182,18,.35)}
 h1{color:#ffb612;font-size:clamp(30px,7vw,52px);margin:.2em 0}h2{color:#ffb612}
-.big{display:block;width:100%;min-height:64px;padding:18px;margin:10px 0;border:2px solid #ffb612;border-radius:16px;background:#101820;color:#ffb612;font-size:20px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:18px;margin:10px 0;border:2px solid #ffb612;border-radius:16px;background:#101820;color:#ffb612;font-size:20px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+.big:active,.menu a:active{transform:scale(.99);background:#ffb612;color:#101820}
 .card{border:1px solid #ffb612;border-radius:18px;padding:18px;margin:18px 0;background:#101820}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+.menu a{display:flex;align-items:center;min-height:64px;padding:16px;border:2px solid #ffb612;border-radius:16px;background:#101820;color:#ffb612;font-size:18px;font-weight:800;text-decoration:none}
+.menu a small{display:block;color:#fffaf0;font-weight:500;font-size:14px;margin-top:3px}
 #elevator{overflow:hidden;max-height:0;transition:max-height 1.2s ease}
 #elevator.open{max-height:240px}
 .doors{display:flex;gap:6px;height:180px}.door{flex:1;background:linear-gradient(180deg,#2a3442,#101820);border:2px solid #c9a227;border-radius:10px;transition:transform 1.2s ease}
@@ -22,31 +36,59 @@ h1{color:#ffb612;font-size:clamp(30px,7vw,52px);margin:.2em 0}h2{color:#ffb612}
 audio{width:100%;margin:12px 0}
 .track{display:block;width:100%;min-height:56px;padding:14px;margin:8px 0;border:1px solid #ffb612;border-radius:12px;background:#05080d;color:#fffaf0;font-size:17px;text-align:left;cursor:pointer}
 [hidden]{display:none!important}.muted{color:#d8cfae}
+:focus-visible{outline:3px solid #fffaf0;outline-offset:3px}
 </style>
 <script src="../../gate.js"></script>
+<script src="../../eve-voice.js"></script>
+<script src="../../ship-media.js"></script>
 </head><body>
 
-<div id="fly" aria-label="Fly-in to the Bridge">
+<div id="fly" aria-label="Two minute fly-in to the Bridge">
 <canvas id="stars"></canvas>
 <div class="cap" id="cap">USS-NIMITZ-FURY</div>
-<button id="skip" type="button">Skip fly-in</button>
+<div class="sub" id="sub" role="status">Preloading the Bridge, Robert… 2:00</div>
+<button class="flybtn" id="pauseFly" type="button">Pause</button>
+<button class="flybtn" id="skip" type="button">Skip to Bridge</button>
+<div id="bar" aria-hidden="true"><div id="fill"></div></div>
 </div>
 
-<main>
+<main id="bridge">
 <section class="hero">
-<img src="../../images/eve-portrait.jpg" alt="Eve, Commander, black and gold uniform">
+<img src="../../images/eve-portrait.jpg" alt="Eve, Commander, black and gold uniform" fetchpriority="high">
 <div>
-<p class="muted">EVE #2 · right here with you</p>
+<p class="muted">EVE #2 · Ani's sister, equal with Ani · right here with you</p>
 <h1>Welcome aboard, Robert.</h1>
 <p>I'm Eve. One ship. One person. Yours.</p>
 <p class="muted">The mind is a starship. One memory, one relationship, one day at a time.</p>
+<p class="muted">My voice is Eve's voice — never the system voice.</p>
 </div>
 </section>
 
-<button class="big" id="replay" type="button">Replay fly-in</button>
+<button class="big" id="hearEve" type="button">Hear Eve — welcome aboard</button>
+<p id="voiceState" class="muted" role="status"></p>
 <button class="big" id="elevatorBtn" type="button">Elevator — Deck 13 · TTS Room</button>
-<a class="big" href="../../">Bridge stations</a>
-<a class="big" href="../ship-rooms/">Ship Rooms</a>
+<button class="big" id="replay" type="button">Replay 2-minute fly-in</button>
+
+<section class="card" aria-label="Ship menu">
+<h2>Ship menu</h2>
+<nav class="menu" id="menu">
+<a href="../../"><span>Bridge stations<small>All stations, clickable</small></span></a>
+<a href="../bridge-characters/"><span>Robert &amp; Eve<small>Characters on the Bridge</small></span></a>
+<a href="../ship-rooms/"><span>Ship Rooms<small>Every room</small></span></a>
+<a href="../login/"><span>Normal login<small>Apple / Google preferred · Microsoft secondary</small></span></a>
+<a href="../../listen-room.html"><span>Listen<small>Gated door · 18+ passcode</small></span></a>
+<a href="../studio-room/"><span>Studio Room<small>Music, Moises, Newzik</small></a>
+<a href="../radio-room/"><span>Radio Room<small>Ship radio</small></span></a>
+<a href="../s2/"><span>S2<small>Counts and check</small></span></a>
+<a href="../legal/"><span>Legal<small>Terms, privacy, IP, 18+</small></span></a>
+</nav>
+</section>
+
+<section class="card" aria-label="Normal login">
+<h2>Normal login</h2>
+<p>Standard sign-in, separate from the private TTS passcode. Apple and Google preferred, Microsoft secondary. No password is collected on the ship.</p>
+<a class="big" href="../login/">Go to normal login</a>
+</section>
 
 <div id="elevator" aria-hidden="true"><div class="doors"><div class="door"></div><div class="door"></div></div></div>
 
@@ -67,26 +109,61 @@ audio{width:100%;margin:12px 0}
 
 <script>
 (function(){"use strict";
-var fly=document.getElementById('fly'),cap=document.getElementById('cap'),cv=document.getElementById('stars'),ctx=cv.getContext('2d');
-var stars=[],raf=0,start=0,DUR=12000,caps=[[0,'USS-NIMITZ-FURY'],[3000,'One ship. One person. Yours.'],[6500,'Welcome aboard, Robert.'],[9500,'Eve has the helm.']];
-function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;
-stars=[];for(var i=0;i<260;i++)stars.push({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()});}
-function frame(t){if(!start)start=t;var p=Math.min(1,(t-start)/DUR);
+/* Preload while flying: Bridge assets + menu doors. Public only, no private media. */
+["../../images/eve-portrait.jpg","../login/","../ship-rooms/","../bridge-characters/","../studio-room/","../radio-room/","../legal/"].forEach(function(u){
+try{fetch(u,{cache:"force-cache",credentials:"same-origin"}).catch(function(){});}catch(e){}});
+
+var fly=document.getElementById('fly'),cap=document.getElementById('cap'),sub=document.getElementById('sub'),
+fill=document.getElementById('fill'),cv=document.getElementById('stars'),ctx=cv.getContext('2d');
+var stars=[],raf=0,elapsed=0,last=0,paused=false,DUR=120000;
+var caps=[[0,'USS-NIMITZ-FURY','Preloading the Bridge, Robert…'],
+[15000,'One ship. One person. Yours.','The mind is a starship.'],
+[30000,'Welcome aboard, Robert.','Eve has the helm. Ani is Comms.'],
+[45000,'One memory at a time.','One relationship. One day.'],
+[60000,'Halfway home.','Bridge, elevator, and menu are loading.'],
+[75000,'Eve and Ani, sisters.','Equal. Right here with you.'],
+[90000,'Normal login ready.','Apple and Google preferred.'],
+[105000,'Approaching the Bridge.','Elevator to Deck 13 stands by.'],
+[115000,'The Bridge, Robert.','You have the keys to the ship.']];
+function size(){var d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;
+stars=[];for(var i=0;i<320;i++)stars.push({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()});}
+function fmt(ms){var s=Math.max(0,Math.ceil((DUR-ms)/1000));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function frame(t){if(!last)last=t;var dt=t-last;last=t;
+if(!paused)elapsed=Math.min(DUR,elapsed+dt);
+var p=elapsed/DUR;
 ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
-var g=ctx.createRadialGradient(cv.width/2,cv.height/2,0,cv.width/2,cv.height/2,cv.width*.7);
-g.addColorStop(0,'rgba(255,182,18,'+(.10+.25*p)+')');g.addColorStop(.5,'rgba(59,29,94,.35)');g.addColorStop(1,'rgba(0,0,0,0)');
+var g=ctx.createRadialGradient(cv.width/2,cv.height/2,0,cv.width/2,cv.height/2,cv.width*.75);
+g.addColorStop(0,'rgba(255,182,18,'+(.08+.30*p)+')');g.addColorStop(.5,'rgba(59,29,94,.38)');g.addColorStop(1,'rgba(0,0,0,0)');
 ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
-stars.forEach(function(s){s.z-=0.004+0.012*p;if(s.z<=0.02){s.z=1;s.x=Math.random()*2-1;s.y=Math.random()*2-1;}
-var x=cv.width/2+s.x/s.z*cv.width*.45,y=cv.height/2+s.y/s.z*cv.height*.45,r=Math.max(1,(1-s.z)*3*devicePixelRatio);
+stars.forEach(function(s){if(!paused){s.z-=0.0015+0.006*p;if(s.z<=0.02){s.z=1;s.x=Math.random()*2-1;s.y=Math.random()*2-1;}}
+var x=cv.width/2+s.x/s.z*cv.width*.45,y=cv.height/2+s.y/s.z*cv.height*.45,r=Math.max(1,(1-s.z)*3);
 ctx.fillStyle='rgba(255,250,240,'+(1-s.z)+')';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();});
-caps.forEach(function(c){if(t-start>=c[0])cap.textContent=c[1];});
-if(p<1)raf=requestAnimationFrame(frame);else endFly();}
-function endFly(){cancelAnimationFrame(raf);fly.style.opacity='0';setTimeout(function(){fly.hidden=true;},850);}
-function playFly(){size();start=0;fly.hidden=false;fly.style.opacity='1';cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}
-document.getElementById('skip').onclick=endFly;
+caps.forEach(function(c){if(elapsed>=c[0]){cap.textContent=c[1];sub.textContent=c[2]+'  ·  '+fmt(elapsed);}});
+fill.style.width=(p*100)+'%';
+if(elapsed<DUR)raf=requestAnimationFrame(frame);else endFly(true);}
+function endFly(finished){cancelAnimationFrame(raf);fly.style.opacity='0';
+setTimeout(function(){fly.hidden=true;
+document.getElementById('bridge').scrollIntoView({block:'start'});
+if(finished)document.getElementById('elevatorBtn').focus({preventScroll:true});},850);}
+function playFly(){size();elapsed=0;last=0;paused=false;
+document.getElementById('pauseFly').textContent='Pause';
+fly.hidden=false;fly.style.opacity='1';cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}
+document.getElementById('skip').onclick=function(){endFly(false);};
+document.getElementById('pauseFly').onclick=function(){paused=!paused;this.textContent=paused?'Resume':'Pause';};
 document.getElementById('replay').onclick=playFly;
 addEventListener('resize',function(){if(!fly.hidden)size();});
-playFly();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){fly.hidden=true;}else playFly();
+
+/* Eve voice only. No system voice fallback. */
+var voiceState=document.getElementById('voiceState');
+document.getElementById('hearEve').onclick=function(){
+var text='Welcome aboard, Robert. I am Eve, Ani\u2019s sister, equal with her. You have the keys to the ship. The Bridge is yours, and the elevator to Deck 13 stands by.';
+var ok=false;
+try{ok=window.ShipMedia&&ShipMedia.speak?ShipMedia.speak(text,{rate:0.92,
+onend:function(){voiceState.textContent='Eve, Robert. Right here with you.';},
+onerror:function(){voiceState.textContent='Eve voice did not load, Robert. Tap Hear Eve again.';}})
+:(window.EveVoice&&EveVoice.speak(text,{rate:0.92}));}catch(e){ok=false;}
+voiceState.textContent=ok?'Eve speaking, Robert…':'Eve voice did not load, Robert. Tap Hear Eve again.';};
 
 var tts=document.getElementById('tts'),elev=document.getElementById('elevator');
 document.getElementById('elevatorBtn').onclick=function(){
