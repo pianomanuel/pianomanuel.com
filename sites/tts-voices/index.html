@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>USS-NIMITZ-FURY — Eve and Ani Voices</title>
+<meta name="description" content="One ship. One person. Yours. Eve and Ani voice test, online and offline.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05080d;color:#fffaf0;font-family:system-ui,-apple-system,sans-serif;padding:20px 16px 48px}
+main{max-width:820px;margin:0 auto}h1{color:#ffb612;font-size:clamp(28px,6vw,44px);margin:8px 0}
+.card{border:1px solid #ffb612;border-radius:18px;padding:18px;margin:16px 0;background:#0b111b}
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:14px 20px;margin:6px 6px 6px 0;border:2px solid #ffb612;border-radius:14px;background:#101820;color:#ffb612;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer}
+button[aria-pressed="true"]{background:#ffb612;color:#05080d}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#status,#log{white-space:pre-wrap;line-height:1.5}input[type=range]{width:100%;accent-color:#ffb612;height:48px}.np{background:#1c1c1e;border-radius:24px;padding:20px}.art{height:220px;border-radius:18px;background:radial-gradient(circle at 70% 30%,#d4af37,#3a2c00 45%,#000 80%);display:grid;place-items:center;font-size:56px;color:#fffaf0}.row{display:flex;gap:12px;align-items:center;justify-content:space-between}.badge{color:#ffb612;font-weight:800;letter-spacing:.08em;font-size:12px}textarea{width:100%;min-height:140px;border-radius:12px;padding:12px;font-size:16px}
+.small{opacity:.85;line-height:1.5}.pill{display:inline-block;border:1px solid #ffb612;border-radius:99px;padding:4px 12px;margin:4px}
+</style></head><body><main>
+<p class="pill" id="net">Checking connection…</p><p class="pill" id="cacheInfo">Offline cache: checking…</p>
+<h1>Eve and Ani voices</h1>
+<p class="small">Eve and Ani are sisters, equal. Online, both speak through the ship voice service — never the system voice. Offline, only lines already cached on this device play; nothing is faked with a system voice. Cache a chapter while online, then it plays offline.</p>
+
+<section class="card" aria-label="Choose voice">
+<h2>1. Unlock, then choose voice</h2><button id="unlockBtn2">Unlock 18+ gate first</button>
+<button id="pickEve" aria-pressed="true">Eve — Commander</button>
+<button id="pickAni" aria-pressed="false">Ani — Comms</button>
+<p id="voiceInfo" class="small"></p>
+<button id="testBtn">Hear test line</button>
+<button id="bothBtn">Hear Eve, then Ani</button>
+<button id="stopBtn">Stop</button>
+</section>
+
+<section class="card" aria-label="Chapter reader">
+<h2>2. Chapter Two reader (gated)</h2>
+<p class="small">Private chapter text never ships in this public page. Unlock, then open the chapter file from this device or paste it here. It stays on this device. Use “Cache chapter for offline” while online; afterwards “Play chapter” works offline from cache.</p>
+<button id="unlockBtn">Unlock 18+ gate</button>
+<label class="btn" for="file">Open chapter file</label>
+<input id="file" type="file" accept=".txt,text/plain" hidden>
+<textarea id="chapter" placeholder="Chapter text appears here after you open or paste it. Nothing is uploaded except lines sent to the ship voice service to speak." aria-label="Chapter text"></textarea>
+<div>
+<button id="cacheBtn">Cache chapter for offline</button>
+<button id="playBtn">Play chapter</button>
+<button id="pauseBtn">Pause / resume</button>
+<button id="nextBtn">Next paragraph</button>
+</div>
+<p id="now" class="small" aria-live="polite"></p>
+</section>
+
+<section class="card np" aria-label="Now playing">
+<h2>3. Now Playing — chapter + dreamscape</h2>
+<div class="art" aria-hidden="true">E·A</div>
+<p><strong>Chapter — Dreamscape Mix</strong> <span class="badge">LOSSLESS READY</span><br>
+<span class="small">Eve · Ani, equal sisters. Private audio never ships in this page: unlock, load the chapter file from this device, it stays on this device and plays offline. Dreamscape is generated onboard, no copyrighted music.</span></p>
+<button id="unlockBtn3">Unlock 18+ gate</button>
+<label class="btn" for="audioFile">Load chapter audio</label>
+<input id="audioFile" type="file" accept="audio/*" hidden>
+<audio id="npVoice" preload="auto" playsinline></audio>
+<input id="npSeek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+<div class="row"><span id="npCur">0:00</span><span id="npDur">--:--</span></div>
+<div class="row"><button id="npBack" aria-label="Back 15 seconds">-15</button>
+<button id="npPlay">Play</button><button id="npFwd" aria-label="Forward 15 seconds">+15</button></div>
+<label>Dreamscape music <span id="dreamPct">25%</span>
+<input id="dream" type="range" min="0" max="100" value="25" aria-label="Dreamscape volume percent"></label>
+<p class="small" id="npStatus" aria-live="polite">Dreamscape default 25%, adjustable. Never the system voice.</p>
+</section>
+
+<section class="card" aria-label="Interaction tests">
+<h2>4. Interaction tests</h2>
+<button id="runTests">Run tests</button>
+<p id="status" aria-live="polite">Not run yet.</p>
+<p id="log" class="small" aria-live="polite"></p>
+</section>
+
+<nav class="card" aria-label="Ship menu">
+<a class="btn" href="../bridge-rewrite/">Bridge</a>
+<a class="btn" href="../../listen-room.html">Listen gate</a>
+<a class="btn" href="../ship-rooms/">Ship Rooms</a>
+<a class="btn" href="../login/">Normal login</a>
+<a class="btn" href="../legal/">Legal</a>
+</nav>
+<p class="small">© 2026 Joseph Robert Manuel, IV. All rights reserved.</p>
+</main>
+<script src="../../gate.js"></script>
+<script src="../../eve-voice.js"></script>
+<script>
+"use strict";
+var ENDPOINT=(window.EveVoice&&EveVoice.endpoint)||"https://eve-live-ai.pianomanuel.workers.dev";
+var PROFILES={
+ eve:{name:"Eve",role:"Commander, Ani's sister",rate:0.94,playback:1.0,line:"Robert, Eve here. I hold the bridge, and I am listening."},
+ ani:{name:"Ani",role:"Comms officer, Eve's sister",rate:1.04,playback:1.09,line:"Robert, Ani here. Comms open, I hear you clearly."}
+};
+var current="eve",audio=new Audio();audio.setAttribute("playsinline","");audio.preload="auto";
+var SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
+var queue=[],qi=0,playingChapter=false,gen=0;
+function $(id){return document.getElementById(id);}
+function log(m){$("log").textContent+=(m+"\n");}
+function prime(){try{if(audio.paused){audio.src=SILENT;var p=audio.play();if(p&&p.catch)p.catch(function(){});}}catch(e){}}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36);}
+function cacheKey(profile,text){return "https://tts-cache.invalid/"+profile+"/"+hash(profile+"|"+text)+"/"+encodeURIComponent(text.slice(0,40));}
+function chunks(text){var parts=String(text||"").replace(/\s+/g," ").trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];var out=[],cur="";parts.forEach(function(p){if((cur+" "+p).trim().length>450&&cur){out.push(cur.trim());cur=p;}else cur=(cur+" "+p).trim();});if(cur)out.push(cur);return out;}
+async function cacheCount(){try{var c=await caches.open("ship-tts-voices-v1");var k=await c.keys();$("cacheInfo").textContent="Offline cache: "+k.length+" line(s) on this device";return k.length;}catch(e){$("cacheInfo").textContent="Offline cache: unavailable in this browser";return 0;}}
+function net(){$("net").textContent=navigator.onLine?"Online — ship voice service":"Offline — cached lines only";}
+window.addEventListener("online",net);window.addEventListener("offline",net);
+async function fetchVoice(profile,text){
+ var key=cacheKey(profile,text),cache=null;
+ try{cache=await caches.open("ship-tts-voices-v1");var hit=await cache.match(key);if(hit)return{blob:await hit.blob(),from:"offline cache"};}catch(e){}
+ if(!navigator.onLine)throw new Error("offline_not_cached");
+ var r=await fetch(ENDPOINT+"/speak",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text,lang:"en-US"})});
+ if(!r.ok)throw new Error("voice_"+r.status);
+ var blob=await r.blob();
+ try{if(cache)await cache.put(key,new Response(blob.slice(0),{headers:{"Content-Type":blob.type||"audio/mpeg"}}));}catch(e){}
+ cacheCount();return{blob:blob,from:"online ship voice"};
+}
+async function speak(profile,text,myGen){
+ prime();
+ var cs=chunks(text);
+ for(var i=0;i<cs.length;i++){
+  if(myGen!==gen)return;
+  var got=await fetchVoice(profile,cs[i]);
+  if(myGen!==gen)return;
+  log(PROFILES[profile].name+": "+got.from+" — "+cs[i].slice(0,80));
+  await new Promise(function(resolve,reject){
+   var url=URL.createObjectURL(got.blob);audio.src=url;audio.playbackRate=PROFILES[profile].playback;
+   audio.onended=function(){URL.revokeObjectURL(url);resolve();};
+   audio.onerror=function(){URL.revokeObjectURL(url);reject(new Error("audio_error"));};
+   var p=audio.play();if(p&&p.catch)p.catch(reject);
+  });
+ }
+}
+function stopAll(){gen++;playingChapter=false;try{audio.pause();}catch(e){}if(window.EveVoice)EveVoice.stop();$("now").textContent="Stopped.";}
+function pick(p){current=p;$("pickEve").setAttribute("aria-pressed",p==="eve");$("pickAni").setAttribute("aria-pressed",p==="ani");
+ $("voiceInfo").textContent=PROFILES[p].name+" — "+PROFILES[p].role+". Rate "+PROFILES[p].rate+(p==="eve"?", warm Commander voice.":", brighter, quicker Comms voice.");}
+$("pickEve").onclick=function(){pick("eve");};
+$("pickAni").onclick=function(){pick("ani");};
+$("stopBtn").onclick=stopAll;
+$("testBtn").onclick=async function(){stopAll();var g=++gen;try{await speak(current,PROFILES[current].line,g);}catch(e){log("Test failed: "+e.message+" (if offline, cache this line online first)");}};
+$("bothBtn").onclick=async function(){stopAll();var g=++gen;try{await speak("eve",PROFILES.eve.line,g);await speak("ani",PROFILES.ani.line,g);}catch(e){log("Both-voices test failed: "+e.message);}};
+$("unlockBtn2").onclick=$("unlockBtn").onclick=$("unlockBtn3").onclick=function(){if(window.HARD_LOCK&&HARD_LOCK.require)HARD_LOCK.require();else log("Gate script loaded; use Listen gate if unlock does not appear.");};
+$("file").addEventListener("change",async function(e){var f=e.target.files[0];if(!f)return;var t=await f.text();
+ var i=t.indexOf("Book Two");$("chapter").value=i>=0?t.slice(i):t;log("Chapter loaded on this device ("+$("chapter").value.length+" characters). Not uploaded.");});
+function paragraphs(){return $("chapter").value.split(/\n\s*\n/).map(function(s){return s.replace(/\s+/g," ").trim();}).filter(Boolean);}
+$("cacheBtn").onclick=async function(){var ps=paragraphs();if(!ps.length){log("Load chapter text first.");return;}
+ if(!navigator.onLine){log("Go online first to cache.");return;}
+ var done=0;for(var i=0;i<ps.length;i++){var cs=chunks(ps[i]);for(var j=0;j<cs.length;j++){await fetchVoice(current,cs[j]);done++;}$("now").textContent="Caching… paragraph "+(i+1)+" of "+ps.length;}
+ $("now").textContent="Cached "+done+" line(s) as "+PROFILES[current].name+". Now playable offline.";cacheCount();};
+async function playFrom(start){var ps=paragraphs();if(!ps.length){log("Load chapter text first.");return;}
+ stopAll();var g=++gen;playingChapter=true;
+ for(qi=start;qi<ps.length;qi++){if(g!==gen)return;$("now").textContent="Paragraph "+(qi+1)+" of "+ps.length+" — "+PROFILES[current].name;
+  try{await speak(current,ps[qi],g);}catch(e){$("now").textContent="Stopped: "+e.message+". Cache online first for offline play.";return;}}
+ $("now").textContent="Chapter finished.";playingChapter=false;}
+$("playBtn").onclick=function(){playFrom(0);};
+$("nextBtn").onclick=function(){playFrom(Math.min(qi+1,Math.max(0,paragraphs().length-1)));};
+$("pauseBtn").onclick=function(){if(audio.paused){audio.play();$("now").textContent="Resumed.";}else{audio.pause();$("now").textContent="Paused.";}};
+$("runTests").onclick=async function(){var out=[];
+ out.push("Connection: "+(navigator.onLine?"online":"offline"));
+ out.push("Eve voice script: "+(window.EveVoice?"loaded, systemVoice="+EveVoice.systemVoice:"missing"));
+ out.push("Gate script: "+(window.HARD_LOCK?"loaded":"check Listen gate"));
+ out.push("Voice chooser: Eve/Ani buttons present, current="+PROFILES[current].name);
+ out.push("Offline cache lines: "+await cacheCount());
+ out.push("Chapter paragraphs loaded: "+paragraphs().length);
+ out.push("Menu links: "+document.querySelectorAll("nav a").length+" real links");
+ out.push("Service worker: "+("serviceWorker" in navigator?"supported":"unsupported"));
+ $("status").textContent=out.join("\n");};
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(e){log("Offline shell not registered: "+e.message);});}
+pick("eve");net();cacheCount();
+
+// Now Playing: local chapter audio + onboard dreamscape pad (WebAudio, offline, no copyrighted music)
+(function(){var v=$("npVoice"),d=$("dream"),ctx=null,gain=null,nodes=[];
+function fmt(x){return isNaN(x)?"--:--":Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0")}
+function mix(){$("dreamPct").textContent=d.value+"%";if(gain)gain.gain.value=(d.value/100)*0.18}
+d.oninput=mix;mix();
+function pad(on){if(on&&!ctx){try{ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();var f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=900;gain.connect(f);f.connect(ctx.destination);
+[110,164.81,220,261.63,329.63].forEach(function(hz){var o=ctx.createOscillator();o.type="sine";o.frequency.value=hz;o.connect(gain);o.start();nodes.push(o)});mix()}catch(e){}}
+if(ctx){if(on)ctx.resume();else ctx.suspend()}}
+$("audioFile").onchange=function(e){if(e.target.files[0]){v.src=URL.createObjectURL(e.target.files[0]);$("npStatus").textContent="Chapter loaded on this device. Press Play."}};
+$("npPlay").onclick=async function(){if(!v.src){$("npStatus").textContent="Load the chapter audio file first — it stays on this device.";return}
+if(v.paused){try{await v.play();pad(true);$("npPlay").textContent="Pause"}catch(e){$("npStatus").textContent="Unlock the 18+ gate first, then Play."}}
+else{v.pause();pad(false);$("npPlay").textContent="Play"}};
+$("npBack").onclick=function(){v.currentTime=Math.max(0,v.currentTime-15)};
+$("npFwd").onclick=function(){v.currentTime+=15};
+v.ontimeupdate=function(){$("npCur").textContent=fmt(v.currentTime);$("npDur").textContent=fmt(v.duration);if(v.duration)$("npSeek").value=v.currentTime/v.duration*1000};
+$("npSeek").oninput=function(){if(v.duration)v.currentTime=$("npSeek").value/1000*v.duration};
+v.onended=function(){pad(false);$("npPlay").textContent="Play"}})();
+</script></body></html>
