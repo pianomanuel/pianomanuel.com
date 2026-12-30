@@ -318,8 +318,8 @@ function ask(q){
 document.getElementById('askForm').addEventListener('submit',function(e){
  e.preventDefault();var v=document.getElementById('askInput').value.trim();ask(v);});
 document.querySelectorAll('.chips button').forEach(function(b){
- b.addEventListener('click',function(){ask(b.dataset.q);});});
+ b.addEventListener('click',function(){if(b.dataset.q)ask(b.dataset.q);});});
 })();
 </script>
-</body>
+<script src="click-fix.js?v=20261230" defer></script></body>
 </html>
