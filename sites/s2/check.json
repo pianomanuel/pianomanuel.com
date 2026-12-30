@@ -1,0 +1,21 @@
+{
+  "check": "s2-clean-testable",
+  "version": "2.12.30.1",
+  "bookmarks_total": 2438,
+  "categories": {
+    "Other / Review": 605,
+    "Code & Dev": 406,
+    "Music & Audio": 346,
+    "Work & SQA": 309,
+    "Family & Personal": 220,
+    "Home & Services": 190,
+    "Ship & ManuelOps": 133,
+    "Devices & Software": 118,
+    "Video & Streaming": 62,
+    "Church & Faith": 49
+  },
+  "categories_sum": 2438,
+  "tree_nodes": 709,
+  "private_titles_public": false,
+  "listen_pointer": "/listen-room.html"
+}
