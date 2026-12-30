@@ -9,6 +9,7 @@
 <link rel="prefetch" href="../login/">
 <link rel="prefetch" href="../ship-rooms/">
 <link rel="prefetch" href="../bridge-characters/">
+<link rel="prefetch" href="../tts-voices/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#05080d;color:#fffaf0;font-family:system-ui,-apple-system,sans-serif}
 #fly{position:fixed;inset:0;z-index:50;background:#000;transition:opacity .8s}
@@ -77,6 +78,7 @@ audio{width:100%;margin:12px 0}
 <a href="../ship-rooms/"><span>Ship Rooms<small>Every room</small></span></a>
 <a href="../login/"><span>Normal login<small>Apple / Google preferred · Microsoft secondary</small></span></a>
 <a href="../../listen-room.html"><span>Listen<small>Gated door · 18+ passcode</small></span></a>
+<a href="../tts-voices/"><span>Eve &amp; Ani Voices<small>Onboard TTS · offline / online · gated</small></span></a>
 <a href="../studio-room/"><span>Studio Room<small>Music, Moises, Newzik</small></a>
 <a href="../radio-room/"><span>Radio Room<small>Ship radio</small></span></a>
 <a href="../s2/"><span>S2<small>Counts and check</small></span></a>
@@ -96,6 +98,8 @@ audio{width:100%;margin:12px 0}
 <h2>TTS Room — inside the Bridge</h2>
 <p id="state" role="status">Private door. 18+ and Captain passcode required. Nothing inside is shown before unlock.</p>
 <button class="big" id="unlock" type="button">Unlock — 18+ passcode</button>
+<a class="big" href="../tts-voices/">Eve &amp; Ani Voices — onboard TTS live</a>
+<p class="muted">Offline / online TTS. Unlock there, choose Eve or Ani, cache a chapter online, play it offline. Never the system voice.</p>
 <div id="player" hidden>
 <audio id="audio" controls preload="none" playsinline></audio>
 <p id="now" class="muted">Pick a track, Robert. Sound starts on your tap.</p>
@@ -110,7 +114,7 @@ audio{width:100%;margin:12px 0}
 <script>
 (function(){"use strict";
 /* Preload while flying: Bridge assets + menu doors. Public only, no private media. */
-["../../images/eve-portrait.jpg","../login/","../ship-rooms/","../bridge-characters/","../studio-room/","../radio-room/","../legal/"].forEach(function(u){
+["../../images/eve-portrait.jpg","../login/","../ship-rooms/","../bridge-characters/","../tts-voices/","../studio-room/","../radio-room/","../legal/"].forEach(function(u){
 try{fetch(u,{cache:"force-cache",credentials:"same-origin"}).catch(function(){});}catch(e){}});
 
 var fly=document.getElementById('fly'),cap=document.getElementById('cap'),sub=document.getElementById('sub'),
