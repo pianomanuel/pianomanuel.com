@@ -1,5 +1,8 @@
 # USS-NIMITZ-FURY — pianomanuel.com
 
+## v2.12.29.2 — 2026-12-29
+Minor-minor. Fly-in/graphics phone fixes: Eve clear of Welcome card, stronger gold nebula, readable footer, dock wraps (Replay visible), version pill unclipped, crew overlay above dock/smaller, Ani Listen portrait + Ani station art preview, Replay in Welcome chips. Private gated, playback verdict owed.
+
 ## v2.12.29.1 — 2026-12-29
 Minor-minor. S1 at sites/s1/ (was site/sites/s1/, 404), S2 verdicts page, programs card.
 CI triggers dev+prod, gate-check in pipeline, CD dev artifact + www/prod live verify.

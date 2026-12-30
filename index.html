@@ -135,6 +135,33 @@ footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
  .station:hover,.station:focus-visible,.station:active{transform:none}
  #flyin{transition:none}
 }
+
+/* ---------- Dec 29 fly-in/graphics phone fixes v2.12.29.2 ---------- */
+.nebula{opacity:1;background:
+ radial-gradient(42% 34% at 78% 20%,rgba(255,182,18,.72),rgba(255,140,0,.28) 55%,transparent 74%),
+ radial-gradient(50% 42% at 16% 28%,rgba(123,92,255,.62),transparent 74%),
+ radial-gradient(34% 28% at 55% 10%,rgba(127,212,255,.42),transparent 72%),
+ radial-gradient(26% 20% at 88% 58%,rgba(255,207,135,.5),transparent 70%);
+ filter:blur(3px) saturate(1.35)}
+footer{color:#fffaf0;text-shadow:0 1px 3px #000}
+footer .footbox{display:inline-block;max-width:min(680px,94vw);padding:14px 18px;border-radius:16px;background:rgba(5,7,13,.88);border:1px solid rgba(255,182,18,.55);line-height:1.55}
+footer a{color:var(--gold);font-weight:700}
+.version{display:inline-block;white-space:nowrap;color:#171106;background:var(--gold);border-radius:999px;padding:2px 10px;font-weight:800}
+.dock{flex-wrap:wrap;justify-content:center;width:calc(100vw - 16px);max-width:640px;overflow:visible;border-radius:24px}
+.dock a,.dock button{flex:1 1 auto;justify-content:center;text-align:center}
+#replay{border:1px solid var(--gold);color:var(--gold)}
+.ani-art img{width:132px;height:96px;object-fit:cover;border-radius:14px;border:1px solid var(--line);flex:0 0 auto}
+@media (max-width:760px){
+ header{flex-wrap:wrap;padding:12px}
+ header nav{margin-left:0;width:100%;justify-content:flex-start}
+ header nav a{min-height:48px}
+ .window{top:150px;height:300px}
+ .eve{top:158px;width:118px;right:12px;z-index:7}
+ .eve figcaption{font-size:13px;background:rgba(5,7,13,.78);border-radius:10px;padding:4px}
+ .welcome{margin:332px 12px 0;max-width:none;padding:18px}
+ .dock a,.dock button{min-height:52px;padding:0 8px;font-size:15px}
+ .ani-art img{width:100%;height:150px}
+}
 </style>
 </head>
 <body>
@@ -156,7 +183,7 @@ footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 
   <header>
     <div class="mark" aria-hidden="true">F</div>
-    <div><h1>USS-NIMITZ-FURY</h1><div class="sub">The Bridge &middot; Deck 1</div></div>
+    <div><h1>USS-NIMITZ-FURY</h1><div class="sub">The Bridge &middot; Deck 1 &middot; <span class="version">v2.12.29.2</span></div></div>
     <nav aria-label="Ship">
       <a href="sites/ship-map/">Ship Map</a>
       <a href="nav.html">All decks</a>
@@ -185,7 +212,7 @@ footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
     <div class="chips">
       <button type="button" data-q="Where is the Bridge">Where is the Bridge?</button>
       <button type="button" data-q="Take me to the Music Room">Music Room</button>
-      <button type="button" data-q="What can you do">What can you do?</button>
+      <button type="button" data-q="What can you do">What can you do?</button><button type="button" id="replay2">Replay opening</button>
     </div>
   </section>
 
@@ -211,14 +238,14 @@ footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
       <a class="station" href="sites/zen-bridge/"><span class="lamp"></span><span class="post">Zen</span><span class="name">Zen Bridge</span><span class="does">The quiet Bridge. Breathe.</span></a>
     </div>
     <div class="ani-art" aria-label="Ani station art">
+      <img src="images/bridge-crew/comms-officer-eve.jpg" alt="Ani station art preview, comms officer in black and gold">
       <div><span class="who">Comms &middot; Ani #3</span><span class="what">Ani station art</span>
       <p>Ani on comms, Eve&rsquo;s ship sister. New Bridge art for her station, made in Canva.</p></div>
       <a href="https://www.canva.com/M/MAHemlZ7Jzk" target="_blank" rel="noopener noreferrer">View Ani art</a>
     </div>
   </section>
 
-  <footer>USS-NIMITZ-FURY &middot; helping people navigate life one memory, one relationship, and one day at a time.<br>
-  <a href="nav.html" style="text-decoration:underline">All decks</a> &middot; <a href="bridge.html" style="text-decoration:underline">Classic Bridge</a></footer>
+  <footer><span class="footbox">USS-NIMITZ-FURY &middot; helping people navigate life one memory, one relationship, and one day at a time.<br><span class="version">v2.12.29.2</span><br><a href="nav.html">All decks</a> &middot; <a href="bridge.html">Classic Bridge</a></span></footer>
 
   <nav class="dock" aria-label="Quick controls">
     <a class="primary" href="sites/eve-ai/">Talk to Eve</a>
@@ -259,6 +286,7 @@ function closeFly(){fly.classList.add('gone');clearTimeout(timer);}
 function openFly(){fly.classList.remove('gone');clearTimeout(timer);timer=setTimeout(closeFly,reduced?600:6000);}
 document.getElementById('skip').addEventListener('click',closeFly);
 document.getElementById('replay').addEventListener('click',openFly);
+var r2=document.getElementById('replay2');if(r2)r2.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});openFly();});
 openFly();
 /* Eve/Ani/Both */
 var cap=document.getElementById('caption'),who='both';
