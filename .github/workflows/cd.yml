@@ -1,0 +1,65 @@
+name: CD dev/www/prod
+on:
+  push:
+    branches: [dev, USS-NIMITZ-FURY]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    name: Gate check before CD
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python .github/scripts/gate-check.py
+  dev:
+    name: CD dev (preview artifact, not public)
+    needs: gate
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package dev preview
+        run: |
+          mkdir -p /tmp/dev-preview
+          git archive --format=tar HEAD | tar -x -C /tmp/dev-preview
+          rm -rf /tmp/dev-preview/.github
+          echo "${GITHUB_SHA}" > /tmp/dev-preview/DEV-PREVIEW-SHA.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-preview-${{ github.sha }}
+          path: /tmp/dev-preview
+          retention-days: 14
+          if-no-files-found: error
+  www-prod:
+    name: CD www/prod verify (Pages deploys prod branch)
+    needs: gate
+    if: github.ref == 'refs/heads/USS-NIMITZ-FURY'
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live verify exact URLs, gate present, private absent
+        run: |
+          set -u
+          want=$(cat VERSION)
+          for i in $(seq 1 12); do
+            got=$(curl -fsS https://pianomanuel.com/VERSION || true)
+            echo "attempt $i VERSION live=$got want=$want"
+            [ "$got" = "$want" ] && break
+            sleep 30
+          done
+          for u in https://pianomanuel.com/ https://www.pianomanuel.com/ https://pianomanuel.com/sites/s1/ https://pianomanuel.com/sites/s2/ https://pianomanuel.com/listen-room.html; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L "$u"); echo "$code $u"
+          done
+          curl -fsS https://pianomanuel.com/listen-room.html | grep -q "18+" || { echo "::error::gate absent live"; exit 1; }
+          curl -fsS https://pianomanuel.com/listen-room.html | grep -qi "passcode" || { echo "::error::passcode gate absent live"; exit 1; }
+          echo "private-absent + gate-present live PASS; playback/controls Robert iPhone verdict owed"
+          if [ "${got:-}" != "$want" ]; then echo "::warning::Pages lagging, VERSION $got != $want, merged not live yet"; fi

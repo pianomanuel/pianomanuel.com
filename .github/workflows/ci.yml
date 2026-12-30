@@ -1,34 +1,30 @@
 name: CI
-
 on:
   push:
-    branches: [USS-NIMITZ-FURY]
+    branches: [USS-NIMITZ-FURY, dev]
   pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   ci:
-    name: Site checks and Jira link
+    name: Site checks, gate, Jira link
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Validate site files
         run: |
           test -f index.html
           test -f CNAME
-          test -f .github/scripts/jira-link.py
-          python -m py_compile .github/scripts/jira-link.py
-
+          test -f VERSION
+          test -f sites/s1/index.html
+          test -f sites/s2/index.html
+          python -m py_compile .github/scripts/jira-link.py .github/scripts/gate-check.py
+      - name: Publish gate (private-absent + gate-present)
+        run: python .github/scripts/gate-check.py
       - name: Link Jira issues (USS)
         if: always()
         env:
