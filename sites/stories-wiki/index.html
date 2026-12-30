@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stories Wiki — USS-NIMITZ-FURY</title>
+<style>body{margin:0;background:#101820;color:#fffaf0;font-family:system-ui,sans-serif;padding:24px}h1{color:#ffb612}a{color:#7fd4ff}input{width:100%;padding:14px;font-size:18px;border-radius:12px;border:2px solid #c9a227;background:#1a2433;color:#fff}.card{background:#1a2433;border:1px solid #c9a227;border-radius:16px;padding:16px;margin:14px 0}.tag{color:#ffcf87}</style></head>
+<body><h1>Stories Wiki</h1><p>Eve: Search the ship library by category. Story titles and media stay behind the 18+ Listen / TTS door.</p>
+<input id="q" type="search" placeholder="Search stories, rooms, connectors…" aria-label="Search wiki">
+<div id="list"></div>
+<div class="card"><h2>TTS Room</h2><p>Private, gated. No titles shown here.</p><a href="/listen/">Open Listen / TTS door (18+ passcode)</a></div>
+<p><a href="/">Bridge</a> · <a href="/sites/ship-rooms/">Ship Rooms</a> · <a href="/sites/studio-room/">Studio Room</a> · <a href="/sites/radio-room/">Radio Room</a></p>
+<script>
+const items=[
+{t:"Stories — Memory",c:"story memory recall life timeline",d:"Gated in Listen/TTS. Index count in D1 only."},
+{t:"Stories — Music",c:"story music piano vocal score",d:"Studio Room + gated Listen."},
+{t:"Stories — Family",c:"story family private",d:"Gated only, never public."},
+{t:"Stories — Ship / SQA",c:"story ship sqa jira confluence github",d:"Board 37, wiki index, repo links."},
+{t:"Connector — GitHub",c:"connector github repo pr merge",d:"pianomanuel.com single website system."},
+{t:"Connector — Atlassian",c:"connector jira confluence atlassian",d:"USS board 37, Confluence index 21626882."},
+{t:"Connector — Cloudflare D1",c:"connector cloudflare d1 database pages",d:"D1 hub index, counts only public."},
+{t:"Connector — Google",c:"connector google docs drive gmail calendar contacts",d:"Docs index private in D1."},
+{t:"Connector — Moises / Newzik",c:"connector moises newzik music ai score stems",d:"Studio Room workflow, Robert tap to publish."},
+{t:"Connector — Notion / Dropbox / Outlook",c:"connector notion dropbox outlook microsoft",d:"Indexed, private gated."},
+{t:"TTS Room",c:"tts listen audio voice room 13 gated",d:"18+ passcode door only."}];
+const list=document.getElementById('list'),q=document.getElementById('q');
+function render(s=''){list.innerHTML=items.filter(i=>(i.t+' '+i.c).toLowerCase().includes(s.toLowerCase())).map(i=>`<div class="card"><h2>${i.t}</h2><p>${i.d}</p><p class="tag">${i.c}</p></div>`).join('')||'<p>No match.</p>'}
+q.oninput=()=>render(q.value);render();
+</script></body></html>
