@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #f
 <h2>3. Now Playing — chapter + dreamscape</h2>
 <div class="art" aria-hidden="true">E·A</div>
 <p><strong>Chapter — Dreamscape Mix</strong> <span class="badge">LOSSLESS READY</span><br>
-<span class="small">Eve · Ani, equal sisters. Private audio never ships in this page: unlock, load the chapter file from this device, it stays on this device and plays offline. Dreamscape is generated onboard, no copyrighted music.</span></p>
+<span class="small">Eve · Ani, equal sisters. Private audio never ships in this page: unlock, load the chapter file from this device, it stays on this device and plays offline. Dreamscape is an MP3 soundscape (not MIDI), original, no copyrighted music.</span></p>
 <button id="unlockBtn3">Unlock 18+ gate</button>
 <label class="btn" for="audioFile">Load chapter audio</label>
 <input id="audioFile" type="file" accept="audio/*" hidden>
@@ -79,12 +79,13 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #f
 </main>
 <script src="../../gate.js"></script>
 <script src="../../eve-voice.js"></script>
+<script src="./dreamscape-data.js"></script>
 <script>
 "use strict";
 var ENDPOINT=(window.EveVoice&&EveVoice.endpoint)||"https://eve-live-ai.pianomanuel.workers.dev";
 var PROFILES={
  eve:{name:"Eve",role:"Commander, Ani's sister",rate:0.94,playback:1.0,line:"Robert, Eve here. I hold the bridge, and I am listening."},
- ani:{name:"Ani",role:"Comms officer, Eve's sister",rate:1.04,playback:1.09,line:"Robert, Ani here. Comms open, I hear you clearly."}
+ ani:{name:"Ani",role:"Comms officer, Eve's sister",rate:0.94,playback:1.0,line:"Robert, Ani here. Comms open, I hear you clearly."}
 };
 var current="eve",audio=new Audio();audio.setAttribute("playsinline","");audio.preload="auto";
 var SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
@@ -126,7 +127,7 @@ async function speak(profile,text,myGen){
 }
 function stopAll(){gen++;playingChapter=false;try{audio.pause();}catch(e){}if(window.EveVoice)EveVoice.stop();$("now").textContent="Stopped.";}
 function pick(p){current=p;$("pickEve").setAttribute("aria-pressed",p==="eve");$("pickAni").setAttribute("aria-pressed",p==="ani");
- $("voiceInfo").textContent=PROFILES[p].name+" — "+PROFILES[p].role+". Rate "+PROFILES[p].rate+(p==="eve"?", warm Commander voice.":", brighter, quicker Comms voice.");}
+ $("voiceInfo").textContent=PROFILES[p].name+" — "+PROFILES[p].role+". Rate "+PROFILES[p].rate+(p==="eve"?", warm Commander voice.":", matching Ani's live voice, no speed-up.");}
 $("pickEve").onclick=function(){pick("eve");};
 $("pickAni").onclick=function(){pick("ani");};
 $("stopBtn").onclick=stopAll;
@@ -161,14 +162,12 @@ $("runTests").onclick=async function(){var out=[];
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(e){log("Offline shell not registered: "+e.message);});}
 pick("eve");net();cacheCount();
 
-// Now Playing: local chapter audio + onboard dreamscape pad (WebAudio, offline, no copyrighted music)
-(function(){var v=$("npVoice"),d=$("dream"),ctx=null,gain=null,nodes=[];
+// Now Playing: local chapter audio + MP3 dreamscape soundscape (not MIDI/WebAudio; cached offline, no copyrighted music)
+(function(){var v=$("npVoice"),d=$("dream"),bed=new Audio(window.DREAMSCAPE_MP3||"dreamscape.mp3");bed.loop=true;bed.preload="auto";
 function fmt(x){return isNaN(x)?"--:--":Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0")}
-function mix(){$("dreamPct").textContent=d.value+"%";if(gain)gain.gain.value=(d.value/100)*0.18}
+function mix(){$("dreamPct").textContent=d.value+"%";bed.volume=d.value/100}
 d.oninput=mix;mix();
-function pad(on){if(on&&!ctx){try{ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();var f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=900;gain.connect(f);f.connect(ctx.destination);
-[110,164.81,220,261.63,329.63].forEach(function(hz){var o=ctx.createOscillator();o.type="sine";o.frequency.value=hz;o.connect(gain);o.start();nodes.push(o)});mix()}catch(e){}}
-if(ctx){if(on)ctx.resume();else ctx.suspend()}}
+function pad(on){mix();if(on){bed.play().catch(function(){})}else{bed.pause()}}
 $("audioFile").onchange=function(e){if(e.target.files[0]){v.src=URL.createObjectURL(e.target.files[0]);$("npStatus").textContent="Chapter loaded on this device. Press Play."}};
 $("npPlay").onclick=async function(){if(!v.src){$("npStatus").textContent="Load the chapter audio file first — it stays on this device.";return}
 if(v.paused){try{await v.play();pad(true);$("npPlay").textContent="Pause"}catch(e){$("npStatus").textContent="Unlock the 18+ gate first, then Play."}}
