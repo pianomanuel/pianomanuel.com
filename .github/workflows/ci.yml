@@ -1,30 +1,52 @@
 name: CI
 on:
   push:
-    branches: [USS-NIMITZ-FURY, dev]
   pull_request:
-  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   ci:
-    name: Site checks, gate, Jira link
+    name: Install, check, build, test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate site files
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
         run: |
-          test -f index.html
-          test -f CNAME
-          test -f VERSION
-          test -f sites/s1/index.html
-          test -f sites/s2/index.html
+          python --version
+          node --version
           python -m py_compile .github/scripts/jira-link.py .github/scripts/gate-check.py
-      - name: Publish gate (private-absent + gate-present)
+          bash -n .github/scripts/build-site.sh
+          bash -n .github/scripts/smoke-check.sh
+      - name: Lint and syntax-check
+        run: |
+          # No ESLint, Ruff, or TypeScript config is in this repo.
+          # Check the JavaScript the site actually ships.
+          fail=0
+          while IFS= read -r file; do
+            node --check "$file" || fail=1
+          done < <(git ls-files '*.js')
+          exit "$fail"
+      - name: Build static site
+        run: bash .github/scripts/build-site.sh dist
+      - name: Test publish gate
         run: python .github/scripts/gate-check.py
+      - name: Upload build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist-${{ github.sha }}
+          path: dist
+          retention-days: 3
+          if-no-files-found: error
       - name: Link Jira issues (USS)
         if: always()
         env:
