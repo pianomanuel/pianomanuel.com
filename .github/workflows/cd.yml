@@ -50,16 +50,69 @@ jobs:
         run: |
           set -u
           want=$(cat VERSION)
+          # Custom domain is Cloudflare-proxied. GitHub-hosted runners receive
+          # cf-mitigated: challenge (HTTP 403) even when the site is up.
+          # Verify the same paths on the Pages origin DNS already targets,
+          # and do not treat a bot challenge as a missing gate.
+          origin=https://pianomanuel-com.pages.dev
+          challenged=0
+          probe() {
+            local url=$1 out=$2 hdr=$3
+            local code
+            code=$(curl -sS -D "$hdr" -o "$out" -w '%{http_code}' -L --max-time 30 "$url" || true)
+            if grep -qi '^cf-mitigated: challenge' "$hdr"; then
+              echo "challenge $code $url"
+              return 2
+            fi
+            echo "$code $url"
+            [ "$code" = "200" ]
+          }
+          got=""
           for i in $(seq 1 12); do
-            got=$(curl -fsS https://pianomanuel.com/VERSION || true)
-            echo "attempt $i VERSION live=$got want=$want"
+            if probe https://pianomanuel.com/VERSION /tmp/version.txt /tmp/version.hdr; then
+              got=$(tr -d '\r' < /tmp/version.txt)
+            else
+              rc=$?
+              if [ "$rc" = "2" ]; then challenged=1; fi
+              got=""
+            fi
+            echo "attempt $i VERSION live=${got:-} want=$want challenged=$challenged"
             [ "$got" = "$want" ] && break
+            if [ "$challenged" = "1" ]; then break; fi
             sleep 30
           done
-          for u in https://pianomanuel.com/ https://www.pianomanuel.com/ https://pianomanuel.com/sites/s1/ https://pianomanuel.com/sites/s2/ https://pianomanuel.com/listen-room.html; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -L "$u"); echo "$code $u"
+          base=https://pianomanuel.com
+          if [ "$challenged" = "1" ] || [ "${got:-}" != "$want" ]; then
+            echo "Custom domain probe did not return VERSION. Checking Pages origin $origin"
+            probe "$origin/VERSION" /tmp/version.txt /tmp/version.hdr
+            got=$(tr -d '\r' < /tmp/version.txt)
+            echo "origin VERSION live=$got want=$want"
+            base=$origin
+          fi
+          fail=0
+          for path in / /sites/s1/ /sites/s2/ /listen-room.html; do
+            if ! probe "$base$path" /tmp/page.txt /tmp/page.hdr; then
+              echo "::error::live URL failed $base$path"
+              fail=1
+            fi
           done
-          curl -fsS https://pianomanuel.com/listen-room.html | grep -q "18+" || { echo "::error::gate absent live"; exit 1; }
-          curl -fsS https://pianomanuel.com/listen-room.html | grep -qi "passcode" || { echo "::error::passcode gate absent live"; exit 1; }
+          if ! probe https://www.pianomanuel.com/ /tmp/www.txt /tmp/www.hdr; then
+            if grep -qi '^cf-mitigated: challenge' /tmp/www.hdr; then
+              echo "www challenged the Actions runner; apex/origin check covers the same Pages deployment"
+            else
+              echo "::error::www live URL failed"
+              fail=1
+            fi
+          fi
+          probe "$base/listen-room.html" /tmp/listen.txt /tmp/listen.hdr || true
+          grep -q "18+" /tmp/listen.txt || { echo "::error::gate absent live"; fail=1; }
+          grep -qi "passcode" /tmp/listen.txt || { echo "::error::passcode gate absent live"; fail=1; }
+          if [ "${got:-}" != "$want" ]; then
+            echo "::error::VERSION live=${got:-} want=$want"
+            fail=1
+          fi
+          if [ "$fail" != "0" ]; then exit 1; fi
           echo "private-absent + gate-present live PASS; playback/controls Robert iPhone verdict owed"
-          if [ "${got:-}" != "$want" ]; then echo "::warning::Pages lagging, VERSION $got != $want, merged not live yet"; fi
+          if [ "$challenged" = "1" ]; then
+            echo "::warning::pianomanuel.com returned a Cloudflare challenge to this runner; content verified on $origin"
+          fi
