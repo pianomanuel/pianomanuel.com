@@ -1,5 +1,6 @@
-/* flyin-2min.js — calm 2-minute approach from outer space at about 20 degrees.
-   Skippable. Reduced motion uses a short still frame, then continues. */
+/* flyin-2min.js — calm approach from outer space at about 20 degrees.
+   Exactly 2 minutes. Skippable. Reuses the existing canvas fly-in pattern.
+   Reduced motion keeps a still frame; Skip remains available. */
 (function () {
   "use strict";
   var DURATION_MS = 120000;
@@ -10,6 +11,13 @@
 
   function el(id) { return document.getElementById(id); }
 
+  function clock(remainMs) {
+    var sec = Math.max(0, Math.ceil(remainMs / 1000));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
   function mount() {
     if (el("fly2")) return;
     root = document.createElement("div");
@@ -17,12 +25,14 @@
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-label", "Two minute fly-in from outer space");
     root.innerHTML =
+      '<div class="fly2-nebula" aria-hidden="true"></div>' +
       '<canvas aria-hidden="true"></canvas>' +
       '<button type="button" class="fly2-skip" id="fly2Skip">Skip fly-in</button>' +
       '<div class="fly2-hud">' +
       '<div class="fly2-phase" id="fly2Phase">Outer space</div>' +
-      '<div class="fly2-cap" id="fly2Cap">A slow approach, about twenty degrees. Skip any time.</div>' +
+      '<div class="fly2-cap" id="fly2Cap">A slow approach, about twenty degrees. Two minutes. Skip any time.</div>' +
       '<div class="fly2-bar"><div class="fly2-fill" id="fly2Fill"></div></div>' +
+      '<div class="fly2-time" id="fly2Time">2:00 remaining</div>' +
       "</div>";
     document.body.appendChild(root);
     canvas = root.querySelector("canvas");
@@ -51,8 +61,10 @@
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(ANGLE);
+    ctx.shadowColor = "rgba(255, 182, 18, 0.55)";
+    ctx.shadowBlur = Math.max(8, u * 0.18);
     ctx.fillStyle = "#2a3542";
-    ctx.strokeStyle = "#e3b93e";
+    ctx.strokeStyle = "#ffb612";
     ctx.lineWidth = Math.max(1.5, u * 0.04);
     ctx.beginPath();
     ctx.ellipse(0, 0, u * 1.8, u * 0.48, 0, 0, Math.PI * 2);
@@ -62,6 +74,7 @@
     ctx.ellipse(0, -u * 0.38, u * 0.55, u * 0.3, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
+    ctx.shadowBlur = 0;
     ctx.fillStyle = "#ffe9b0";
     for (var i = -5; i <= 5; i++) {
       ctx.beginPath();
@@ -71,19 +84,19 @@
     ctx.restore();
   }
 
-  function draw(p) {
+  function draw(p, remainMs) {
     var W = canvas.width, H = canvas.height;
-    var g = ctx.createRadialGradient(W / 2, H * 0.4, 8, W / 2, H / 2, Math.max(W, H) * 0.7);
-    g.addColorStop(0, "#122033");
-    g.addColorStop(0.55, "#070b14");
-    g.addColorStop(1, "#02040a");
+    var g = ctx.createRadialGradient(W / 2, H * 0.38, 8, W / 2, H / 2, Math.max(W, H) * 0.72);
+    g.addColorStop(0, "#1a2740");
+    g.addColorStop(0.5, "#0a1220");
+    g.addColorStop(1, "#03060b");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
     var t = reduced ? 0 : p;
     stars.forEach(function (s) {
       var y = (s.y + t * 0.08) % 1;
       ctx.globalAlpha = 0.35 + 0.5 * Math.abs(Math.sin((reduced ? 0 : p * 8) + s.p));
-      ctx.fillStyle = "#f4ead0";
+      ctx.fillStyle = s.r > 1.2 ? "#ffe9b0" : "#f4ead0";
       ctx.beginPath();
       ctx.arc(s.x * W, y * H, s.r * (W / 400), 0, Math.PI * 2);
       ctx.fill();
@@ -97,7 +110,9 @@
     var phase = el("fly2Phase");
     var cap = el("fly2Cap");
     var fill = el("fly2Fill");
+    var time = el("fly2Time");
     if (fill) fill.style.width = Math.round(p * 100) + "%";
+    if (time) time.textContent = clock(remainMs) + " remaining";
     if (p < 0.35) {
       if (phase) phase.textContent = "Outer space";
       if (cap) cap.textContent = "Coming in from far away, about twenty degrees.";
@@ -112,9 +127,9 @@
 
   function tick() {
     if (done) return;
-    var dur = reduced ? 2500 : DURATION_MS;
-    var p = Math.min((performance.now() - startAt) / dur, 1);
-    draw(p);
+    var elapsed = performance.now() - startAt;
+    var p = Math.min(elapsed / DURATION_MS, 1);
+    draw(p, DURATION_MS - elapsed);
     if (p >= 1) finish(false);
   }
 
@@ -132,7 +147,7 @@
     startAt = performance.now();
     cancelAnimationFrame(raf);
     if (timer) clearInterval(timer);
-    draw(0);
+    draw(0, DURATION_MS);
     raf = requestAnimationFrame(loop);
     timer = setInterval(tick, 200);
   }
