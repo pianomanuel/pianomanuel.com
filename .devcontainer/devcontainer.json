@@ -1,0 +1,32 @@
+{
+  "name": "pianomanuel.com",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    }
+  },
+  "postCreateCommand": "bash .github/scripts/build-site.sh dist && python .github/scripts/gate-check.py",
+  "postStartCommand": "python3 -m http.server 8080 --bind 0.0.0.0 --directory dist",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Static preview",
+      "onAutoForward": "notify",
+      "protocol": "http"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "yzhang.markdown-all-in-one"
+      ]
+    }
+  }
+}
