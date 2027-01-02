@@ -5,7 +5,8 @@
   'use strict';
   var PUBLIC_DECKS = ['bridge.html','captains-chair.html','control.html','memorybox.html',
     'journey.html','music.html','crew.html','library.html','mission.html','all-previous.html',
-    'chat.html','login.html','tree.html','files.html','d1.html','opening.html'];
+    'chat.html','login.html','tree.html','files.html','d1.html','opening.html',
+    'room.html','health-import.html'];
 
   /* Prefetch public decks only — runs during the 45s fly-in on opening.html
      and idle on Bridge. Never Listen/private/gated. Respects save-data/2G. */

@@ -1,0 +1,17 @@
+SYNTHETIC SAMPLE RECORD — not a real person, not PHI
+Record label: Sample Patient A
+Source: public demo file for pianomanuel.com
+Visit history
+2026-01-12  Clinic visit  Routine check  Resting pulse 68
+2026-03-04  Lab visit     Basic panel   Glucose 92
+2026-06-18  Follow-up     Sleep review  Hours slept 7
+2026-09-02  Clinic visit  Walk plan     Steps 4200
+2026-11-20  Follow-up     Sleep review  Hours slept 6
+Lifestyle notes
+Walks most mornings. Piano practice twice a week. Prefers quiet rooms.
+Odd place note: one late walk logged at 2:10 AM on 2026-08-09, then a short night of 3 hours sleep.
+Stats
+Visits: 5
+Average resting pulse: 68
+Average sleep hours: 6.5
+Last recorded steps: 4200

@@ -1,0 +1,44 @@
+.meadow-stage {
+  position: relative;
+  border: 1px solid #c9b48a;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #dfe8c8;
+  min-height: 280px;
+}
+.meadow-stage canvas {
+  display: block;
+  width: 100%;
+  height: min(52vh, 420px);
+}
+.scene-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+.scene-form input {
+  flex: 1 1 220px;
+  min-height: 48px;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  border: 1px solid #8a9a62;
+  border-radius: 10px;
+  background: #f7f3e6;
+  color: #2a2618;
+}
+.scene-form button, .room-actions a, .room-actions button {
+  min-height: 48px;
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  font-weight: 700;
+  border: 1px solid #6d7d48;
+  border-radius: 10px;
+  background: #eef3dc;
+  color: #243018;
+  text-decoration: none;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .meadow-stage canvas { filter: none; }
+}

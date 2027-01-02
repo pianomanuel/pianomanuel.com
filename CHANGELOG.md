@@ -1,5 +1,8 @@
 # USS-NIMITZ-FURY — pianomanuel.com
 
+## v3.0.0 — 2027-01-02
+Major lean release. Room tree from one config file. Quiet Meadow as the calm default patient room. Two-minute fly-in before and after login. Client-side health import for PDF, text, and Office exports, synthetic sample only. Pointer-only reader for existing public data files. No secrets in this release.
+
 ## v2.12.29.2 — 2026-12-29
 Minor-minor. Fly-in/graphics phone fixes: Eve clear of Welcome card, stronger gold nebula, readable footer, dock wraps (Replay visible), version pill unclipped, crew overlay above dock/smaller, Ani Listen portrait + Ani station art preview, Replay in Welcome chips. Private gated, playback verdict owed.
 
