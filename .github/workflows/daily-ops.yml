@@ -1,0 +1,134 @@
+name: Daily ops
+on:
+  schedule:
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: daily-ops
+  cancel-in-progress: true
+jobs:
+  health:
+    name: Read-only health checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build static site
+        run: bash .github/scripts/build-site.sh dist
+      - name: Run gate check
+        run: python .github/scripts/gate-check.py
+      - name: Check live URLs
+        id: live
+        run: |
+          set -u
+          ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          prod_origin=https://pianomanuel-com.pages.dev
+          challenged_prod=0
+          challenged_dev=0
+          fail=0
+
+          probe() {
+            local url=$1 out=$2 hdr=$3
+            local code
+            code=$(curl -sS -A "$ua" -D "$hdr" -o "$out" -w '%{http_code}' -L --max-time 30 "$url" || true)
+            if grep -qi '^cf-mitigated: challenge' "$hdr"; then
+              echo "challenge $code $url"
+              return 2
+            fi
+            echo "$code $url"
+            [ "$code" = "200" ]
+          }
+
+          version_ok() {
+            local file=$1
+            local got
+            got=$(tr -d '\r\n' < "$file")
+            echo "$got" | grep -Eq '^[0-9]+(\.[0-9]+)+$'
+          }
+
+          prod_version=""
+          if probe https://pianomanuel.com/VERSION /tmp/prod-version.txt /tmp/prod-version.hdr; then
+            if version_ok /tmp/prod-version.txt; then
+              prod_version=$(tr -d '\r\n' < /tmp/prod-version.txt)
+            else
+              echo "::error::pianomanuel.com/VERSION did not return a version string"
+              fail=1
+            fi
+          else
+            rc=$?
+            if [ "$rc" = "2" ]; then
+              challenged_prod=1
+              echo "Custom domain challenged this runner. Checking Pages origin $prod_origin/VERSION"
+              if probe "$prod_origin/VERSION" /tmp/prod-version.txt /tmp/prod-version.hdr && version_ok /tmp/prod-version.txt; then
+                prod_version=$(tr -d '\r\n' < /tmp/prod-version.txt)
+              else
+                echo "::error::production origin VERSION check failed"
+                fail=1
+              fi
+            else
+              echo "::error::pianomanuel.com/VERSION check failed"
+              fail=1
+            fi
+          fi
+
+          if probe https://pianomanuel-dev.pages.dev /tmp/dev-home.txt /tmp/dev-home.hdr; then
+            echo "dev host returned 200"
+          else
+            rc=$?
+            if [ "$rc" = "2" ]; then
+              challenged_dev=1
+              echo "::warning::pianomanuel-dev.pages.dev returned a Cloudflare challenge to this runner"
+            else
+              echo "::error::pianomanuel-dev.pages.dev check failed"
+              fail=1
+            fi
+          fi
+
+          {
+            echo "prod_version=${prod_version}"
+            echo "challenged_prod=${challenged_prod}"
+            echo "challenged_dev=${challenged_dev}"
+            echo "live_fail=${fail}"
+          } >> "$GITHUB_OUTPUT"
+
+          if [ "$fail" != "0" ]; then exit 1; fi
+          echo "live checks PASS prod_version=${prod_version:-unknown} challenged_prod=$challenged_prod challenged_dev=$challenged_dev"
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo "## Daily ops"
+            echo
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Build: static site written to \`dist/\`"
+            echo "- Gate check: existing \`.github/scripts/gate-check.py\`"
+            echo "- Production VERSION: ${{ steps.live.outputs.prod_version || 'unavailable' }}"
+            echo "- Production challenge: ${{ steps.live.outputs.challenged_prod || 'unknown' }}"
+            echo "- Dev host challenge: ${{ steps.live.outputs.challenged_dev || 'unknown' }}"
+            echo "- Live check failed: ${{ steps.live.outputs.live_fail || 'unknown' }}"
+            echo
+            echo "This workflow is read-only. It does not deploy."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # D1 export is disabled. It would need these repository secrets:
+  # CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_D1_DATABASE_ID
+  # d1-export:
+  #   name: D1 export
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - run: echo "Enable only after the D1 secrets above are added."
+
+  # Email report is disabled. It would need these repository secrets:
+  # EMAIL_API_TOKEN, EMAIL_FROM_ADDRESS, EMAIL_TO_ADDRESS
+  # email-report:
+  #   name: Email report
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - run: echo "Enable only after the email secrets above are added."
