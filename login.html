@@ -25,6 +25,7 @@
   .check{display:flex;gap:.7rem;align-items:flex-start;margin:.8rem 0}.check input{width:26px;height:26px;flex:none}
   #loginStatus{min-height:1.5em}
 </style>
+<link rel="stylesheet" href="flyin-2min.css" />
 </head>
 <body>
 <div class="wrap">
@@ -55,15 +56,17 @@
 
     <h2>Two doors, one key</h2>
     <div class="doors">
-      <a class="btn" id="doorPublic" href="deck1.html">Public door — Deck 1 Start</a>
+      <a class="btn" id="doorPublic" href="room.html?id=meadow">Public door — Quiet Meadow</a>
       <button type="button" class="btn ghost" id="doorPrivate" style="width:auto">Private door — gated</button>
     </div>
     <p class="muted">Private door: 18+ plus Captain passcode gate, then Listen.
-    Public door: Deck 1 start page after fly-in, Eve live onboard. Clean and professional.</p>
+    Public door: a calm two-minute fly-in, then the Quiet Meadow. Deck 1 stays available from the Bridge.</p>
+    <p><button type="button" class="ghost" id="replayFly">Replay fly-in</button></p>
     <p id="loginStatus" class="muted" aria-live="polite"></p>
   </div>
 </div>
 <script src="gate.js?v=16.16.0"></script>
+<script src="flyin-2min.js"></script>
 <script>
 (function(){
   "use strict";
@@ -73,6 +76,12 @@
     if(!document.getElementById("identity").checked){status.textContent="Confirm identity boarding first.";return false;}
     return true;
   }
+  function playFly(done){
+    if(window.FlyIn2Min) FlyIn2Min.play(done);
+    else if(done) done();
+  }
+  playFly();
+  document.getElementById("replayFly").addEventListener("click",function(){playFly();});
   document.getElementById("emailForm").addEventListener("submit",function(e){
     e.preventDefault();
     var email=document.getElementById("email").value.trim();
@@ -85,7 +94,10 @@
     });
   });
   document.getElementById("doorPublic").addEventListener("click",function(e){
-    if(!ready())e.preventDefault();
+    e.preventDefault();
+    if(!ready())return;
+    status.textContent="Fly-in after boarding. Skip any time.";
+    playFly(function(){ location.href="room.html?id=meadow"; });
   });
   document.getElementById("doorPrivate").addEventListener("click",function(){
     if(!ready())return;

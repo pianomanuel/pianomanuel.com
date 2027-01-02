@@ -1,0 +1,92 @@
+{
+  "version": "3.0.0",
+  "entry": "bridge",
+  "defaultPatientRoom": "meadow",
+  "helper": {
+    "name": "Mira",
+    "role": "Room helper",
+    "greeting": "Hello. I am Mira. I will keep this simple and kind.",
+    "bridgeHint": "Every room opens from the Bridge. Tap a room, then tap Bridge to come back."
+  },
+  "rooms": [
+    {
+      "id": "bridge",
+      "title": "The Bridge",
+      "href": "bridge.html",
+      "from": null,
+      "kind": "existing",
+      "lede": "Start here. Every room opens from the Bridge."
+    },
+    {
+      "id": "meadow",
+      "title": "Quiet Meadow",
+      "href": "room.html?id=meadow",
+      "from": "bridge",
+      "kind": "serene",
+      "scene": "meadow",
+      "lede": "A calm meadow. Soft light, slow grass, and room to breathe."
+    },
+    {
+      "id": "health",
+      "title": "Health Records",
+      "href": "health-import.html",
+      "from": "bridge",
+      "kind": "health",
+      "lede": "Import a record on this device. Sample data only in this public site."
+    },
+    {
+      "id": "care",
+      "title": "Care Deck",
+      "href": "care.html",
+      "from": "bridge",
+      "kind": "existing",
+      "lede": "Calm, reminders, and looking after you."
+    },
+    {
+      "id": "library",
+      "title": "Library",
+      "href": "library.html",
+      "from": "bridge",
+      "kind": "existing",
+      "lede": "Memory, wiki, and the written record."
+    },
+    {
+      "id": "music",
+      "title": "Music",
+      "href": "music.html",
+      "from": "bridge",
+      "kind": "existing",
+      "lede": "The piano is the root of it all."
+    },
+    {
+      "id": "journey",
+      "title": "Journey",
+      "href": "journey.html",
+      "from": "bridge",
+      "kind": "existing",
+      "lede": "One memory at a time."
+    },
+    {
+      "id": "crew",
+      "title": "Crew",
+      "href": "crew.html",
+      "from": "bridge",
+      "kind": "existing",
+      "lede": "The people who stand with you."
+    },
+    {
+      "id": "listen",
+      "title": "Listen",
+      "href": "listen-room.html",
+      "from": "bridge",
+      "kind": "gated",
+      "lede": "Gated door only. Nothing private is listed here."
+    }
+  ],
+  "scenes": [
+    { "id": "meadow", "title": "Quiet meadow", "words": ["meadow", "grass", "field", "flowers"] },
+    { "id": "lakeside", "title": "Still lake", "words": ["lake", "water", "shore", "pond"] },
+    { "id": "garden", "title": "Garden path", "words": ["garden", "path", "roses", "walk"] },
+    { "id": "orchard", "title": "Quiet orchard", "words": ["orchard", "trees", "apple", "grove"] }
+  ]
+}

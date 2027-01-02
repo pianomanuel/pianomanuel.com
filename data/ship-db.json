@@ -1,0 +1,18 @@
+{
+  "version": "3.0.0",
+  "mode": "pointer-only",
+  "writes": false,
+  "server": false,
+  "note": "Reads existing public files already in this repo. No new tables. No private rows.",
+  "sources": [
+    { "id": "catalog", "path": "data/public-main-catalog.json", "kind": "json" },
+    { "id": "knowledge", "path": "knowledge.json", "kind": "json" },
+    { "id": "lookback", "path": "lookback.json", "kind": "json" },
+    { "id": "rooms", "path": "data/rooms.json", "kind": "json" },
+    { "id": "sites", "path": "sites.json", "kind": "json" },
+    { "id": "health-sample", "path": "data/health-sample.txt", "kind": "text" },
+    { "id": "health-sample-pdf", "path": "data/health-sample.pdf", "kind": "bin" },
+    { "id": "health-sample-docx", "path": "data/health-sample.docx", "kind": "bin" },
+    { "id": "health-sample-xlsx", "path": "data/health-sample.xlsx", "kind": "bin" }
+  ]
+}
